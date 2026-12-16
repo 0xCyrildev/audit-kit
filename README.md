@@ -51,4 +51,4 @@ answered, and the triager confirmed it - that gate is inside Streatham.
 
 Engagements live in `engagements/` and are never committed.
 
-Engine licenses: zen MIT, fv-skills MIT, rouge-kali-oxjade Apache-2.0.
+Engine licenses: zen MIT, fv-skills MIT, zed Apache-2.0.
