@@ -1,14 +1,18 @@
 TARGET ?= engagements/example/target
+INTENSITY ?= max
 OUT ?= engagements/example
 PIPELINE := pipeline/bin/audit.py
 
-.PHONY: status plan formal differential package
+.PHONY: status plan hunt formal differential package
 
 status:
 	python3 $(PIPELINE) status
 
 plan:
 	python3 $(PIPELINE) plan $(TARGET)
+
+hunt:
+	python3 $(PIPELINE) run $(TARGET) --out $(OUT) --intensity $(INTENSITY)
 
 formal:
 	python3 $(PIPELINE) formal --target $(TARGET) --out $(OUT)/formal

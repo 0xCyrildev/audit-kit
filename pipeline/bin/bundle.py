@@ -55,7 +55,10 @@ Makefile             plan / formal / differential / package helpers
 
 ## Quick start
 
+Say **"I want to hunt this target with max intensity"** (or use the commands):
+
 ```bash
+make hunt TARGET=/path/to/target    # one command: target in, report + zip out
 make status                       # engines and sandbox images
 make plan TARGET=engagements/x/target
 make formal TARGET=engagements/x/target
@@ -79,16 +82,20 @@ node_modules/
 """
 
 MAKEFILE = """TARGET ?= engagements/example/target
+INTENSITY ?= max
 OUT ?= engagements/example
 PIPELINE := pipeline/bin/audit.py
 
-.PHONY: status plan formal differential package
+.PHONY: status plan hunt formal differential package
 
 status:
 \tpython3 $(PIPELINE) status
 
 plan:
 \tpython3 $(PIPELINE) plan $(TARGET)
+
+hunt:
+\tpython3 $(PIPELINE) run $(TARGET) --out $(OUT) --intensity $(INTENSITY)
 
 formal:
 \tpython3 $(PIPELINE) formal --target $(TARGET) --out $(OUT)/formal

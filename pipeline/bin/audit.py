@@ -28,6 +28,7 @@ import formal_stage  # noqa: E402
 import package_engagement  # noqa: E402
 import pashov_bundles  # noqa: E402
 import route as router  # noqa: E402
+import run_audit  # noqa: E402
 
 HOME = Path.home()
 HUNT = HOME / "hunt"
@@ -96,6 +97,10 @@ def cmd_bundle(args) -> int:
     if args.init_repo:
         argv.append("--init-repo")
     return bundler.main(argv)
+
+
+def cmd_run(args) -> int:
+    return run_audit.main([args.target, "--out", args.out, "--intensity", args.intensity])
 
 
 def cmd_package(args) -> int:
@@ -175,6 +180,12 @@ def main(argv=None) -> int:
     p.add_argument("--copy", action="store_true")
     p.add_argument("--init-repo", action="store_true")
     p.set_defaults(func=cmd_bundle)
+
+    p = sub.add_parser("run", help="one command: target in, report + zip out")
+    p.add_argument("target")
+    p.add_argument("--out", required=True)
+    p.add_argument("--intensity", choices=["standard", "intense", "max"], default="max")
+    p.set_defaults(func=cmd_run)
 
     p = sub.add_parser("package", help="zip one engagement")
     p.add_argument("--engagement", required=True)

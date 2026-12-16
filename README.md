@@ -16,6 +16,11 @@ Makefile             plan / formal / differential / package helpers
 
 ## Quick start
 
+Say **"I want to hunt this target with max intensity"** - the agent runs
+`make hunt TARGET=/path/to/target` (or `audit.py run <target> --out <dir> --intensity max`),
+which routes the stack, inventories the surface, stages Pashov/FVS/differential and writes
+a report plus a result zip.
+
 ```bash
 make status                       # engines and sandbox images
 make plan TARGET=engagements/x/target
