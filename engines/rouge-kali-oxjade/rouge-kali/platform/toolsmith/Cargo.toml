@@ -1,0 +1,18 @@
+[package]
+name = "toolsmith"
+version = "0.1.0"
+edition = "2021"
+description = "Tool-skill generator: scans installed Kali tools, reads their help output, emits per-tool skill docs and orchestrator registry entries."
+
+[[bin]]
+name = "toolsmith"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+
+[profile.release]
+opt-level = 2

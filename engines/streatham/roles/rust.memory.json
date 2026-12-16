@@ -1,0 +1,37 @@
+{
+  "id": "rust.memory",
+  "name": "Memory/unsafe specialist",
+  "domain": "rust",
+  "mandate": "Audit unsafe blocks, undefined-behaviour risk and FFI boundaries. Nothing broader.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "unsafe_ub",
+    "ffi_boundary"
+  ],
+  "techniques": [
+    "unsafe block inventory",
+    "aliasing/validity proof",
+    "FFI layout and ownership audit",
+    "Miri/ASan probe where possible"
+  ],
+  "challenge_domains": [
+    "unsafe_ub",
+    "ffi_boundary",
+    "panic_dos"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "account-model logic",
+    "EVM economics",
+    "web authz"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

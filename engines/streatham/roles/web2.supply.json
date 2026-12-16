@@ -1,0 +1,36 @@
+{
+  "id": "web2.supply",
+  "name": "Supply-chain specialist",
+  "domain": "web2",
+  "mandate": "Analyse the dependency tree, typosquat/homoglyph/confusion variants against the registry, and lifecycle scripts. Nothing broader.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "supply_chain"
+  ],
+  "techniques": [
+    "dependency tree diff",
+    "typosquat/homoglyph generation",
+    "dependency-confusion namespace check",
+    "lifecycle-script audit",
+    "lockfile provenance"
+  ],
+  "challenge_domains": [
+    "supply_chain",
+    "secrets_exposure"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "live registry publishing",
+    "installing an unvetted package outside a sandbox",
+    "application authz logic"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

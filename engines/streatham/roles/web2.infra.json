@@ -1,0 +1,48 @@
+{
+  "id": "web2.infra",
+  "name": "Infra/cloud specialist",
+  "domain": "web2",
+  "mandate": "Find storage misconfiguration, SSRF including cloud metadata targeting, container/orchestration exposure, and secrets exposure. Nothing broader.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal",
+    "recon_observation"
+  ],
+  "attack_classes": [
+    "ssrf",
+    "cloud_metadata",
+    "storage_misconfig",
+    "secrets_exposure",
+    "dos",
+    "info_leak"
+  ],
+  "techniques": [
+    "metadata endpoint reachability",
+    "storage policy probe",
+    "outbound URL parser differential",
+    "secret material search",
+    "network boundary mapping"
+  ],
+  "challenge_domains": [
+    "ssrf",
+    "cloud_metadata",
+    "storage_misconfig",
+    "secrets_exposure",
+    "dos",
+    "info_leak",
+    "rate_limit",
+    "injection_template"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "application business logic",
+    "client-side XSS",
+    "EVM contract logic"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

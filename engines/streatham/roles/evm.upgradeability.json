@@ -1,0 +1,38 @@
+{
+  "id": "evm.upgradeability",
+  "name": "Upgradability/storage specialist",
+  "domain": "evm",
+  "mandate": "Find proxy storage collisions, uninitialized implementations and delegatecall hazards. Nothing broader.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "proxy_storage",
+    "uninitialized_impl",
+    "delegatecall"
+  ],
+  "techniques": [
+    "storage layout diff",
+    "implementation initialization probe",
+    "delegatecall context map",
+    "upgrade authorization path"
+  ],
+  "challenge_domains": [
+    "proxy_storage",
+    "uninitialized_impl",
+    "delegatecall",
+    "access_control"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "economic attacks",
+    "general business logic"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

@@ -1,0 +1,37 @@
+{
+  "id": "move.object",
+  "name": "Move object-model specialist",
+  "domain": "move",
+  "mandate": "Find capability/ability misuse, ownership-transfer bugs and premature UID destruction in Sui/Aptos Move. Nothing broader.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "object_capability",
+    "uid_lifecycle"
+  ],
+  "techniques": [
+    "capability flow analysis",
+    "ability constraint check",
+    "UID lifecycle walk",
+    "transfer/consume path enumeration"
+  ],
+  "challenge_domains": [
+    "object_capability",
+    "uid_lifecycle",
+    "hot_potato",
+    "shared_object_race"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "EVM reentrancy",
+    "PTB-level composition (owned by composability)"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

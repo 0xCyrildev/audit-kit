@@ -1,0 +1,35 @@
+{
+  "id": "cross.fuzzing",
+  "name": "Fuzzing/property-testing agent",
+  "domain": "cross",
+  "mandate": "Generate adversarial inputs against invariants other agents propose, including contradictory and negative invariants. It does not propose vulnerability classes itself.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "fuzzer_counterexample"
+  ],
+  "techniques": [
+    "property harness generation",
+    "negative-invariant falsification",
+    "differential fuzzing",
+    "seed minimisation",
+    "coverage-guided campaign"
+  ],
+  "challenge_domains": [
+    "*"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "writing prose findings without a counterexample",
+    "choosing its own vuln class",
+    "economic impact claims"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

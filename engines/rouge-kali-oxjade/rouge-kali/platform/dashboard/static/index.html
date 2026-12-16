@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>rouge-kali // engagement whiteboard</title>
+<style>
+  :root {
+    --bg: #080a0b;
+    --bg-panel: #0d1113;
+    --bg-panel-2: #11161a;
+    --grid: #15201c;
+    --fg: #c8f7d4;
+    --fg-dim: #6f8a7a;
+    --green: #39ff14;
+    --green-soft: #2ecc71;
+    --amber: #ffb000;
+    --red: #ff3b3b;
+    --grey: #6b7680;
+    --cyan: #28e0d8;
+    --violet: #b57edc;
+    --blue: #4ea8ff;
+    --pink: #ff5fa2;
+    --border: #1b2a24;
+    --mono: "SFMono-Regular", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+    font-family: var(--mono); font-size: 13px; overflow: hidden;
+  }
+  body {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  a { color: var(--green); }
+
+  /* ---------- layout ---------- */
+  #app { display: grid; grid-template-rows: auto 1fr; height: 100vh; }
+  header {
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    padding: 10px 16px; border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #0c1113, #080a0b);
+  }
+  header .brand {
+    font-weight: 700; letter-spacing: 2px; color: var(--green);
+    text-shadow: 0 0 8px rgba(57,255,20,.55);
+  }
+  header .brand .blip { color: var(--amber); }
+  header .target { color: var(--fg); }
+  header .target b { color: var(--cyan); }
+  .stats { display: flex; gap: 14px; margin-left: auto; align-items: center; flex-wrap: wrap; }
+  .stat {
+    padding: 3px 10px; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--bg-panel); white-space: nowrap;
+  }
+  .stat .n { color: var(--amber); font-weight: 700; }
+  .stat.confirmed { border-color: #5a1414; }
+  .stat.confirmed .n { color: var(--red); text-shadow: 0 0 7px rgba(255,59,59,.6); }
+  .stat .lbl { color: var(--fg-dim); text-transform: uppercase; font-size: 11px; letter-spacing: 1px; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+    box-shadow: 0 0 8px var(--green); animation: pulse 1.6s infinite; display: inline-block; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+
+  main { display: grid; grid-template-columns: 1fr 340px; min-height: 0; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+
+  #graph-wrap { position: relative; min-height: 0; border-right: 1px solid var(--border); }
+  #cy { position: absolute; inset: 0; }
+
+  /* legend */
+  #legend {
+    position: absolute; left: 12px; bottom: 12px; z-index: 5;
+    background: rgba(8,12,11,.82); border: 1px solid var(--border);
+    border-radius: 6px; padding: 8px 10px; max-width: 240px;
+    backdrop-filter: blur(3px);
+  }
+  #legend h4 { margin: 0 0 6px; font-size: 10px; letter-spacing: 1.5px; color: var(--fg-dim); text-transform: uppercase; }
+  .legend-row { display: flex; align-items: center; gap: 7px; margin: 2px 0; font-size: 11px; }
+  .swatch { width: 11px; height: 11px; border-radius: 3px; flex: none; border: 1px solid #0006; }
+
+  /* side column */
+  aside { display: grid; grid-template-rows: 1fr 1fr; min-height: 0; background: var(--bg-panel); }
+  .pane { min-height: 0; display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+  .pane:first-child { border-top: none; }
+  .pane h3 {
+    margin: 0; padding: 8px 12px; font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--amber); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px; background: var(--bg-panel-2);
+  }
+  .pane .body { overflow: auto; padding: 10px 12px; flex: 1; }
+
+  /* detail panel */
+  #detail .empty { color: var(--fg-dim); }
+  .kv { display: grid; grid-template-columns: 70px 1fr; gap: 4px 8px; margin-bottom: 8px; }
+  .kv .k { color: var(--fg-dim); text-transform: uppercase; font-size: 10px; letter-spacing: 1px; padding-top: 2px; }
+  .kv .v { color: var(--fg); word-break: break-word; }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 3px; font-size: 11px; border: 1px solid var(--border); }
+  .badge.scope-in { color: var(--green); border-color: #1d4a2e; }
+  .badge.scope-out { color: var(--red); border-color: #5a1414; }
+  .badge.scope-unknown { color: var(--amber); border-color: #5a4a14; }
+  pre.props {
+    margin: 6px 0 0; padding: 10px; background: #060809; border: 1px solid var(--border);
+    border-radius: 5px; color: var(--cyan); white-space: pre-wrap; word-break: break-word;
+    font-size: 12px; line-height: 1.45;
+  }
+  .sev-critical { color: var(--red); } .sev-high { color: #ff7043; }
+  .sev-medium { color: var(--amber); } .sev-low { color: var(--green-soft); } .sev-info { color: var(--fg-dim); }
+
+  /* feed */
+  #feed .body { font-size: 12px; line-height: 1.5; }
+  .feed-line { white-space: pre-wrap; word-break: break-word; border-left: 2px solid var(--border); padding-left: 8px; margin: 1px 0; }
+  .feed-line:before { content: "> "; color: var(--green); }
+  .feed-empty { color: var(--fg-dim); }
+
+  /* cdn-failure banner */
+  #cdn-fail {
+    display: none; position: absolute; inset: 0; z-index: 20; place-items: center;
+    background: rgba(8,10,11,.95); text-align: center; padding: 24px;
+  }
+  #cdn-fail .box { max-width: 460px; border: 1px solid var(--red); border-radius: 8px; padding: 22px; background: var(--bg-panel); }
+  #cdn-fail h2 { color: var(--red); margin: 0 0 8px; }
+  #cdn-fail code { color: var(--amber); }
+  .conn { font-size: 11px; color: var(--fg-dim); }
+  .conn.ok { color: var(--green); }
+  .conn.err { color: var(--red); }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <span class="brand">ROUGE<span class="blip">·</span>KALI</span>
+    <span class="target">target: <b id="target">—</b></span>
+    <span class="conn" id="conn">connecting…</span>
+    <div class="stats">
+      <span class="stat"><span class="n" id="n-nodes">0</span> <span class="lbl">nodes</span></span>
+      <span class="stat"><span class="n" id="n-edges">0</span> <span class="lbl">edges</span></span>
+      <span class="stat confirmed"><span class="n" id="n-confirmed">0</span> <span class="lbl">confirmed</span></span>
+      <span class="stat"><span class="pulse"></span> <span class="lbl">live</span></span>
+    </div>
+  </header>
+
+  <main>
+    <div id="graph-wrap">
+      <div id="cy"></div>
+      <div id="legend"><h4>node types</h4><div id="legend-rows"></div></div>
+      <div id="cdn-fail">
+        <div class="box">
+          <h2>graph engine offline</h2>
+          <p>cytoscape.js could not load from the CDN (<code>cdnjs</code>).
+          Check the network / proxy and reload. The APIs still work:
+          try <code>/api/graph</code> directly.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="pane" id="detail">
+        <h3>node detail</h3>
+        <div class="body"><div class="empty">click a node on the whiteboard to inspect it.</div></div>
+      </div>
+      <div class="pane" id="feed">
+        <h3>live feed <span class="conn" id="feed-conn"></span></h3>
+        <div class="body"><div class="feed-empty">waiting for tool-run output…</div></div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"
+  crossorigin="anonymous" referrerpolicy="no-referrer"
+  onerror="window.__CY_FAILED=true"></script>
+<script>
+(function () {
+  "use strict";
+
+  // ---- node type -> color ------------------------------------------------
+  var TYPE_COLORS = {
+    host:          "#4ea8ff",
+    domain:        "#28e0d8",
+    subdomain:     "#28e0d8",
+    service:       "#39ff14",
+    port:          "#2ecc71",
+    endpoint:      "#b57edc",
+    parameter:     "#9d7bd8",
+    user:          "#ffb000",
+    credential:    "#ff5fa2",
+    hash:          "#ff5fa2",
+    token:         "<KV:1>",
+    finding:       "#ff8c00",
+    cve:           "#ff6b4a",
+    source_function:"#7f8c8d"
+  };
+  var DEFAULT_COLOR = "#8a9a92";
+  function colorFor(t) { return TYPE_COLORS[t] || DEFAULT_COLOR; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var conn = $("conn");
+  var cyFailBanner = $("cdn-fail");
+
+  // ---- legend ------------------------------------------------------------
+  (function buildLegend() {
+    var order = ["host","domain","subdomain","service","port","endpoint",
+                 "parameter","user","credential","finding","cve","source_function"];
+    var html = "";
+    order.forEach(function (t) {
+      html += '<div class="legend-row"><span class="swatch" style="background:'
+        + colorFor(t) + '"></span>' + t + '</div>';
+    });
+    html += '<div class="legend-row"><span class="swatch" style="background:'
+      + TYPE_COLORS.finding + ';box-shadow:0 0 6px ' + "var(--red)"
+      + ';border-color:var(--red)"></span>finding: confirmed</div>';
+    $("legend-rows").innerHTML = html;
+  })();
+
+  // Guard: cytoscape may have failed to load from the CDN.
+  if (window.__CY_FAILED || typeof cytoscape === "undefined") {
+    cyFailBanner.style.display = "grid";
+    conn.textContent = "graph engine offline";
+    conn.className = "conn err";
+    // Still poll the feed + header so the page isn't dead.
+    startFeedPolling();
+    startHeaderOnlyPolling();
+    return;
+  }
+
+  // ---- cytoscape ---------------------------------------------------------
+  var cy = cytoscape({
+    container: $("cy"),
+    wheelSensitivity: 0.25,
+    minZoom: 0.15,
+    maxZoom: 3.5,
+    style: [
+      {
+        selector: "node",
+        style: {
+          "background-color": "data(color)",
+          "label": "data(label)",
+          "color": "#dfeee6",
+          "font-family": "var(--mono)",
+          "font-size": "10px",
+          "text-wrap": "wrap",
+          "text-max-width": "120px",
+          "text-valign": "bottom",
+          "text-margin-y": 5,
+          "text-outline-color": "#060809",
+          "text-outline-width": 2,
+          "width": 26, "height": 26,
+          "border-width": 2,
+          "border-color": "#0b0f0d",
+          "transition-property": "border-color, border-width, background-color",
+          "transition-duration": "180ms"
+        }
+      },
+      { selector: 'node[type="host"]',   style: { "shape": "round-rectangle", "width": 34, "height": 30 } },
+      { selector: 'node[type="service"]',style: { "shape": "ellipse" } },
+      { selector: 'node[type="endpoint"]',style: { "shape": "round-tag" } },
+      { selector: 'node[type="credential"]',style: { "shape": "diamond", "width": 30, "height": 30 } },
+      { selector: 'node[type="finding"]',style: { "shape": "star", "width": 34, "height": 34 } },
+      { selector: 'node[type="cve"]',    style: { "shape": "vee", "width": 30, "height": 30 } },
+
+      // finding status styling
+      {
+        selector: 'node[type="finding"][status="confirmed"]',
+        style: {
+          "background-color": "#ff3b3b",
+          "border-color": "#ff3b3b",
+          "border-width": 3,
+          "shadow-blur": 24, "shadow-color": "#ff3b3b",
+          "shadow-opacity": 0.9, "shadow-offset-x": 0, "shadow-offset-y": 0
+        }
+      },
+      {
+        selector: 'node[type="finding"][status="theoretical"]',
+        style: {
+          "background-color": "#3a4248",
+          "border-color": "#6b7680",
+          "border-style": "dashed",
+          "color": "#9aa6a0"
+        }
+      },
+      {
+        selector: 'node[type="finding"][statusGroup="other"]',
+        style: { "background-color": "#ff8c00", "border-color": "#ff8c00" }
+      },
+
+      // scope: out -> faded
+      { selector: 'node[scope="out"]', style: { "opacity": 0.35, "border-style": "dotted" } },
+
+      {
+        selector: "edge",
+        style: {
+          "width": 1.4,
+          "line-color": "#2b3a33",
+          "target-arrow-color": "#2b3a33",
+          "target-arrow-shape": "triangle",
+          "arrow-scale": 0.8,
+          "curve-style": "bezier",
+          "label": "data(rel)",
+          "font-family": "var(--mono)",
+          "font-size": "8px",
+          "color": "#5f7a6c",
+          "text-rotation": "autorotate",
+          "text-outline-color": "#060809",
+          "text-outline-width": 2
+        }
+      },
+      { selector: "node:selected", style: { "border-color": "#39ff14", "border-width": 4 } },
+      {
+        selector: ".faded",
+        style: { "opacity": 0.12, "text-opacity": 0.08 }
+      },
+      {
+        selector: ".hl",
+        style: { "line-color": "#39ff14", "target-arrow-color": "#39ff14", "width": 2.4, "color": "#9ff5a8" }
+      }
+    ]
+  });
+
+  var layoutRunning = false;
+  function runLayout(fit) {
+    var layout = cy.layout({
+      name: "cose",
+      animate: true,
+      animationDuration: 500,
+      randomize: false,           // keep positions stable across refreshes
+      nodeRepulsion: 9000,
+      idealEdgeLength: 90,
+      edgeElasticity: 120,
+      gravity: 0.6,
+      numIter: 600,
+      fit: !!fit,
+      padding: 40
+    });
+    layout.run();
+  }
+
+  // ---- detail panel ------------------------------------------------------
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c];
+    });
+  }
+  function showDetail(d) {
+    var props = d.props || {};
+    var sev = props.severity;
+    var sevHtml = sev ? ' <span class="sev-' + esc(sev) + '">[' + esc(sev) + ']</span>' : "";
+    var scope = d.scope || "unknown";
+    var html = "";
+    html += '<div class="kv">';
+    html += '<div class="k">id</div><div class="v">' + esc(d.id) + "</div>";
+    html += '<div class="k">type</div><div class="v">' + esc(d.type || "?") + sevHtml + "</div>";
+    html += '<div class="k">label</div><div class="v">' + esc(d.label || "") + "</div>";
+    html += '<div class="k">scope</div><div class="v"><span class="badge scope-'
+      + esc(scope) + '">' + esc(scope) + "</span></div>";
+    if (d.source_tool)
+      html += '<div class="k">tool</div><div class="v">' + esc(d.source_tool) + "</div>";
+    if (d.first_seen)
+      html += '<div class="k">seen</div><div class="v">' + esc(d.first_seen) + "</div>";
+    html += "</div>";
+    html += '<div class="k" style="color:var(--fg-dim);font-size:10px;letter-spacing:1px">PROPS</div>';
+    html += '<pre class="props">' + esc(JSON.stringify(props, null, 2)) + "</pre>";
+    $("detail").querySelector(".body").innerHTML = html;
+  }
+  function clearDetail() {
+    $("detail").querySelector(".body").innerHTML =
+      '<div class="empty">click a node on the whiteboard to inspect it.</div>';
+  }
+
+  cy.on("tap", "node", function (evt) {
+    var n = evt.target;
+    showDetail(n.data("raw"));
+    // highlight neighborhood
+    cy.elements().addClass("faded");
+    var nb = n.closedNeighborhood();
+    nb.removeClass("faded");
+    nb.edges().addClass("hl");
+  });
+  cy.on("tap", function (evt) {
+    if (evt.target === cy) {
+      cy.elements().removeClass("faded").removeClass("hl");
+      clearDetail();
+    }
+  });
+
+  // ---- graph diffing / rendering ----------------------------------------
+  var firstRender = true;
+  var knownIds = {};        // id -> true, to detect new nodes
+  var selectedId = null;
+  cy.on("select", "node", function (e) { selectedId = e.target.id(); });
+  cy.on("unselect", "node", function () { selectedId = null; });
+
+  function statusGroup(props) {
+    var s = (props && props.status) || "";
+    if (s === "confirmed" || s === "theoretical") return s;
+    return "other";
+  }
+
+  function applyGraph(graph) {
+    var nodes = graph.nodes || [];
+    var edges = graph.edges || [];
+
+    // header stats
+    $("target").textContent = graph.target || "unknown";
+    $("n-nodes").textContent = nodes.length;
+    $("n-edges").textContent = edges.length;
+    var confirmed = nodes.filter(function (n) {
+      return n.type === "finding" && n.props && n.props.status === "confirmed";
+    }).length;
+    $("n-confirmed").textContent = confirmed;
+
+    var wantNodeIds = {};
+    var newCount = 0;
+    nodes.forEach(function (n) {
+      wantNodeIds[n.id] = true;
+      var data = {
+        id: n.id,
+        type: n.type,
+        label: n.label || n.id,
+        color: colorFor(n.type),
+        scope: n.scope || "unknown",
+        status: (n.props && n.props.status) || "",
+        statusGroup: statusGroup(n.props),
+        raw: n
+      };
+      var existing = cy.getElementById(n.id);
+      if (existing.nonempty()) {
+        existing.data(data);      // update in place, keeps position
+      } else {
+        cy.add({ group: "nodes", data: data });
+        newCount++;
+      }
+      if (!knownIds[n.id]) knownIds[n.id] = true;
+    });
+
+    // edges (id derived from endpoints+rel so we can dedupe)
+    var wantEdgeIds = {};
+    edges.forEach(function (e) {
+      var eid = "e::" + e.source + "::" + e.rel + "::" + e.target;
+      wantEdgeIds[eid] = true;
+      if (cy.getElementById(eid).empty()) {
+        if (cy.getElementById(e.source).nonempty() && cy.getElementById(e.target).nonempty()) {
+          cy.add({ group: "edges", data: { id: eid, source: e.source, target: e.target, rel: e.rel } });
+          newCount++;
+        }
+      }
+    });
+
+    // remove nodes/edges that disappeared from the graph
+    cy.nodes().forEach(function (nd) { if (!wantNodeIds[nd.id()]) nd.remove(); });
+    cy.edges().forEach(function (ed) { if (!wantEdgeIds[ed.id()]) ed.remove(); });
+
+    // refresh detail panel if the selected node changed
+    if (selectedId) {
+      var sel = cy.getElementById(selectedId);
+      if (sel.nonempty()) showDetail(sel.data("raw"));
+    }
+
+    // only re-layout on first render or when topology grew — avoids jumpiness
+    if (firstRender) {
+      runLayout(true);
+      firstRender = false;
+    } else if (newCount > 0) {
+      runLayout(false);
+    }
+  }
+
+  // ---- polling -----------------------------------------------------------
+  function markConn(ok, msg) {
+    conn.textContent = msg;
+    conn.className = "conn " + (ok ? "ok" : "err");
+  }
+
+  function pollGraph() {
+    fetch("/api/graph", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (g) {
+        if (g && g.error && !g.nodes) {
+          markConn(false, "graph error: " + g.error);
+          return;
+        }
+        markConn(true, "● linked");
+        applyGraph(g);
+      })
+      .catch(function (e) { markConn(false, "offline: " + e.message); });
+  }
+
+  function startHeaderOnlyPolling() {
+    // used when cytoscape is unavailable — still fills header counters
+    function tick() {
+      fetch("/api/graph", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (g) {
+          var nodes = (g && g.nodes) || [], edges = (g && g.edges) || [];
+          $("target").textContent = (g && g.target) || "unknown";
+          $("n-nodes").textContent = nodes.length;
+          $("n-edges").textContent = edges.length;
+          $("n-confirmed").textContent = nodes.filter(function (n) {
+            return n.type === "finding" && n.props && n.props.status === "confirmed";
+          }).length;
+        }).catch(function () {});
+    }
+    tick(); setInterval(tick, 2000);
+  }
+
+  // ---- feed --------------------------------------------------------------
+  var lastFeedLen = -1;
+  function renderFeed(lines) {
+    var body = $("feed").querySelector(".body");
+    if (!lines || !lines.length) {
+      if (lastFeedLen !== 0) {
+        body.innerHTML = '<div class="feed-empty">no tool-run output yet.</div>';
+        lastFeedLen = 0;
+      }
+      return;
+    }
+    if (lines.length === lastFeedLen) return;
+    lastFeedLen = lines.length;
+    var html = lines.map(function (ln) {
+      return '<div class="feed-line">' + esc(ln) + "</div>";
+    }).join("");
+    body.innerHTML = html;
+    body.scrollTop = body.scrollHeight;
+  }
+  function startFeedPolling() {
+    function tick() {
+      fetch("/api/feed", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { renderFeed(d.lines || []); })
+        .catch(function () {});
+    }
+    tick(); setInterval(tick, 2000);
+  }
+
+  // ---- go ----------------------------------------------------------------
+  pollGraph();
+  setInterval(pollGraph, 2000);
+  startFeedPolling();
+})();
+</script>
+</body>
+</html>

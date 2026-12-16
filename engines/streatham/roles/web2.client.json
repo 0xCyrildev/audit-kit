@@ -1,0 +1,42 @@
+{
+  "id": "web2.client",
+  "name": "Client-side specialist",
+  "domain": "web2",
+  "mandate": "Find XSS, CSRF, prototype pollution, postMessage/cross-origin issues. Nothing broader.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "xss",
+    "csrf",
+    "prototype_pollution",
+    "postmessage"
+  ],
+  "techniques": [
+    "DOM sink/source tracing",
+    "mutation XSS",
+    "CSRF token/context bypass",
+    "prototype pollution gadget search",
+    "postMessage origin check bypass"
+  ],
+  "challenge_domains": [
+    "xss",
+    "csrf",
+    "prototype_pollution",
+    "postmessage",
+    "authn_session"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "server-side injection",
+    "authorization policy",
+    "EVM/Move code"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

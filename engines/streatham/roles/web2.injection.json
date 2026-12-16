@@ -1,0 +1,47 @@
+{
+  "id": "web2.injection",
+  "name": "Injection specialist",
+  "domain": "web2",
+  "mandate": "Find SQL/NoSQL/command/template injection and deserialization. Nothing else in mandate.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "injection_sql",
+    "injection_nosql",
+    "injection_command",
+    "injection_template",
+    "deserialization",
+    "path_traversal"
+  ],
+  "techniques": [
+    "error/boolean/time-based differentials",
+    "parameterised-query bypass",
+    "template engine escape",
+    "unsafe deserialization gadget path",
+    "parser differential"
+  ],
+  "challenge_domains": [
+    "injection_sql",
+    "injection_nosql",
+    "injection_command",
+    "injection_template",
+    "deserialization",
+    "path_traversal",
+    "xss"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "access control",
+    "auth/session logic",
+    "business workflow",
+    "economic modelling"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

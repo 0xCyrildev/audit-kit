@@ -1,0 +1,31 @@
+{
+  "id": "system.guardrails",
+  "name": "Guardrail-bypass hypothesis generator",
+  "domain": "system",
+  "system": true,
+  "mandate": "For each detected control, generate specific bypass hypotheses from the control-kind catalogue. Every output is unverified and sandbox-only.",
+  "claim_types": [
+    "vulnerability"
+  ],
+  "attack_classes": [
+    "*"
+  ],
+  "techniques": [
+    "control-kind bypass catalogue",
+    "rotation across bypass classes"
+  ],
+  "challenge_domains": [
+    "*"
+  ],
+  "challenge_capable": false,
+  "may_not": [
+    "confirm its own hypotheses",
+    "execute against live targets",
+    "assign severity",
+    "touch scope"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "none"
+  }
+}

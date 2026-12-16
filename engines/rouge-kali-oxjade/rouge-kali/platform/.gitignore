@@ -1,0 +1,6 @@
+# generated / machine-specific — not committed
+tools/tools_inventory.json
+tools/registry.generated.json
+generated-tools/
+**/__pycache__/
+*.pyc

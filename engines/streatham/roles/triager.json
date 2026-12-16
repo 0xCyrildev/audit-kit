@@ -1,0 +1,33 @@
+{
+  "id": "triager",
+  "name": "Strict triager",
+  "domain": "system",
+  "triager": true,
+  "mandate": "Rerun every PoC itself from a clean sandbox, apply the three-run rule, reject by default, and never accept a finding it did not reproduce.",
+  "claim_types": [
+    "vulnerability"
+  ],
+  "attack_classes": [
+    "*"
+  ],
+  "techniques": [
+    "clean-snapshot rerun",
+    "two exploit variants plus one negative control",
+    "rejection-similarity review"
+  ],
+  "challenge_domains": [
+    "*"
+  ],
+  "challenge_capable": false,
+  "may_not": [
+    "produce findings",
+    "sign its own work",
+    "accept an agent's run log",
+    "touch scope",
+    "lower the scope floor"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  }
+}

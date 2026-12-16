@@ -1,0 +1,14 @@
+{
+  "target_component": "__COMPONENT__",
+  "claim_type": "vulnerability",
+  "hypothesis": "__One precise, falsifiable statement (>=25 chars, no question mark). What breaks, where, and why.__",
+  "evidence": [
+    {"kind": "code", "ref": "__path/relative/to/target/root.sol:LINE__"}
+  ],
+  "self_doubt": "__The strongest concrete reason this is wrong, and the condition under which it fails (use 'fails if', 'requires', 'unless', 'when'). Must share terms with the hypothesis.__",
+  "produced_by": "__role.id__",
+  "asset_id": "__asset_id__",
+  "attack_class": "__attack_class_from_vocabulary__",
+  "technique": "__what the test does, e.g. 'invariant falsification: every claimed task has a terminal transition'__",
+  "origin": "specialist"
+}

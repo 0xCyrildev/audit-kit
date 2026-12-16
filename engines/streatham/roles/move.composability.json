@@ -1,0 +1,39 @@
+{
+  "id": "move.composability",
+  "name": "Move composability specialist",
+  "domain": "move",
+  "mandate": "Find shared-object race windows across PTBs, cross-package trust assumptions and hot-potato abuse. No EVM analogue; dedicated mandate.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "shared_object_race",
+    "ptb_composability",
+    "hot_potato"
+  ],
+  "techniques": [
+    "PTB transaction graph",
+    "shared object access ordering",
+    "cross-package trust matrix",
+    "hot-potato lifecycle abuse"
+  ],
+  "challenge_domains": [
+    "shared_object_race",
+    "ptb_composability",
+    "hot_potato",
+    "object_capability",
+    "uid_lifecycle"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "EVM storage/reentrancy",
+    "Rust memory safety"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

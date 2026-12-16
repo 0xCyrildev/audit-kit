@@ -1,0 +1,32 @@
+{
+  "id": "system.correlation",
+  "name": "Cross-correlation pass",
+  "domain": "system",
+  "system": true,
+  "mandate": "Propose compound claims only where a constituent's provides tag matches another's requires tag or a curated enabling relation exists. Never evaluates a vulnerability itself.",
+  "claim_types": [
+    "compound"
+  ],
+  "attack_classes": [
+    "*"
+  ],
+  "techniques": [
+    "provides/requires matching",
+    "enabling-relation traversal",
+    "tag-chain triples at maximum"
+  ],
+  "challenge_domains": [
+    "*"
+  ],
+  "challenge_capable": false,
+  "may_not": [
+    "produce vulnerability claims",
+    "assign severity",
+    "confirm a compound",
+    "touch scope"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "none"
+  }
+}

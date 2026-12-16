@@ -1,0 +1,177 @@
+{
+  "target": "shop.example.com",
+  "created": "2026-11-16T09:00:00Z",
+  "updated": "2026-11-16T09:30:00Z",
+  "nodes": [
+    {
+      "id": "domain:shop.example.com",
+      "type": "domain",
+      "label": "shop.example.com",
+      "scope": "in",
+      "props": { "registrar": "example-registrar", "apex": "example.com" },
+      "first_seen": "2026-11-16T09:00:00Z",
+      "source_tool": "seed"
+    },
+    {
+      "id": "host:10.0.0.10",
+      "type": "host",
+      "label": "web-01 (10.0.0.10)",
+      "scope": "in",
+      "props": { "ip": "10.0.0.10", "os": "Ubuntu 22.04" },
+      "first_seen": "2026-11-16T09:02:00Z",
+      "source_tool": "nmap"
+    },
+    {
+      "id": "host:10.0.0.11",
+      "type": "host",
+      "label": "db-01 (10.0.0.11)",
+      "scope": "in",
+      "props": { "ip": "10.0.0.11", "os": "Debian 12" },
+      "first_seen": "2026-11-16T09:03:00Z",
+      "source_tool": "nmap"
+    },
+    {
+      "id": "host:198.51.100.7",
+      "type": "host",
+      "label": "cdn-edge (198.51.100.7)",
+      "scope": "out",
+      "props": { "ip": "198.51.100.7", "note": "third-party CDN, not in engagement scope" },
+      "first_seen": "2026-11-16T09:04:00Z",
+      "source_tool": "nmap"
+    },
+    {
+      "id": "service:10.0.0.10:443",
+      "type": "service",
+      "label": "https / nginx 1.18.0",
+      "scope": "in",
+      "props": { "port": 443, "protocol": "tcp", "product": "nginx", "version": "1.18.0", "scheme": "https" },
+      "first_seen": "2026-11-16T09:05:00Z",
+      "source_tool": "nmap"
+    },
+    {
+      "id": "service:10.0.0.10:22",
+      "type": "service",
+      "label": "ssh / OpenSSH 8.9p1",
+      "scope": "in",
+      "props": { "port": 22, "protocol": "tcp", "product": "OpenSSH", "version": "8.9p1" },
+      "first_seen": "2026-11-16T09:05:30Z",
+      "source_tool": "nmap"
+    },
+    {
+      "id": "service:10.0.0.11:5432",
+      "type": "service",
+      "label": "postgresql / PostgreSQL 14.5",
+      "scope": "in",
+      "props": { "port": 5432, "protocol": "tcp", "product": "PostgreSQL", "version": "14.5" },
+      "first_seen": "2026-11-16T09:06:00Z",
+      "source_tool": "nmap"
+    },
+    {
+      "id": "endpoint:https://shop.example.com/login",
+      "type": "endpoint",
+      "label": "GET /login",
+      "scope": "in",
+      "props": { "url": "https://shop.example.com/login", "method": "GET", "status": 200 },
+      "first_seen": "2026-11-16T09:10:00Z",
+      "source_tool": "httpx"
+    },
+    {
+      "id": "endpoint:https://shop.example.com/api/orders",
+      "type": "endpoint",
+      "label": "GET /api/orders",
+      "scope": "in",
+      "props": { "url": "https://shop.example.com/api/orders", "method": "GET", "status": 401 },
+      "first_seen": "2026-11-16T09:11:00Z",
+      "source_tool": "ffuf"
+    },
+    {
+      "id": "endpoint:https://shop.example.com/admin/export",
+      "type": "endpoint",
+      "label": "GET /admin/export",
+      "scope": "in",
+      "props": { "url": "https://shop.example.com/admin/export", "method": "GET", "status": 200, "param": "filename" },
+      "first_seen": "2026-11-16T09:12:00Z",
+      "source_tool": "ffuf"
+    },
+    {
+      "id": "endpoint:https://shop.example.com/search",
+      "type": "endpoint",
+      "label": "GET /search",
+      "scope": "in",
+      "props": { "url": "https://shop.example.com/search", "method": "GET", "status": 200, "param": "q" },
+      "first_seen": "2026-11-16T09:13:00Z",
+      "source_tool": "ffuf"
+    },
+    {
+      "id": "credential:appuser@10.0.0.11",
+      "type": "credential",
+      "label": "postgres appuser (recovered)",
+      "scope": "in",
+      "props": { "username": "appuser", "service": "postgresql", "where": "config leak via /admin/export", "validated": false },
+      "first_seen": "2026-11-16T09:20:00Z",
+      "source_tool": "manual"
+    },
+    {
+      "id": "finding:rce-admin-export",
+      "type": "finding",
+      "label": "OS command injection in /admin/export (filename)",
+      "scope": "in",
+      "props": {
+        "severity": "critical",
+        "status": "confirmed",
+        "cwe": "CWE-78",
+        "evidence": "filename=x;id -> uid=33(www-data) gid=33(www-data) returned in response body; confirmed with commix",
+        "vuln_class": "command-injection"
+      },
+      "first_seen": "2026-11-16T09:21:00Z",
+      "source_tool": "nuclei"
+    },
+    {
+      "id": "finding:sqli-search",
+      "type": "finding",
+      "label": "Possible SQL injection in /search (q)",
+      "scope": "in",
+      "props": {
+        "severity": "high",
+        "status": "unconfirmed",
+        "cwe": "CWE-89",
+        "evidence": "single-quote payload produced a 500 error; not yet verified with sqlmap",
+        "vuln_class": "sqli"
+      },
+      "first_seen": "2026-11-16T09:22:00Z",
+      "source_tool": "nuclei"
+    },
+    {
+      "id": "finding:ssh-user-enum",
+      "type": "finding",
+      "label": "Theoretical: OpenSSH username enumeration",
+      "scope": "in",
+      "props": {
+        "severity": "low",
+        "status": "theoretical",
+        "cwe": "CWE-203",
+        "evidence": "version 8.9p1 historically associated with timing-based user enumeration; not tested",
+        "vuln_class": "info-leak"
+      },
+      "first_seen": "2026-11-16T09:23:00Z",
+      "source_tool": "manual"
+    }
+  ],
+  "edges": [
+    { "source": "domain:shop.example.com", "target": "host:10.0.0.10", "rel": "runs-on" },
+    { "source": "service:10.0.0.10:443", "target": "host:10.0.0.10", "rel": "runs-on" },
+    { "source": "service:10.0.0.10:22", "target": "host:10.0.0.10", "rel": "runs-on" },
+    { "source": "service:10.0.0.11:5432", "target": "host:10.0.0.11", "rel": "runs-on" },
+    { "source": "service:10.0.0.10:443", "target": "endpoint:https://shop.example.com/login", "rel": "exposes" },
+    { "source": "service:10.0.0.10:443", "target": "endpoint:https://shop.example.com/api/orders", "rel": "exposes" },
+    { "source": "service:10.0.0.10:443", "target": "endpoint:https://shop.example.com/admin/export", "rel": "exposes" },
+    { "source": "service:10.0.0.10:443", "target": "endpoint:https://shop.example.com/search", "rel": "exposes" },
+    { "source": "endpoint:https://shop.example.com/admin/export", "target": "service:10.0.0.10:443", "rel": "reachable-unauth" },
+    { "source": "finding:rce-admin-export", "target": "endpoint:https://shop.example.com/admin/export", "rel": "affects" },
+    { "source": "finding:sqli-search", "target": "endpoint:https://shop.example.com/search", "rel": "affects" },
+    { "source": "finding:ssh-user-enum", "target": "service:10.0.0.10:22", "rel": "affects" },
+    { "source": "credential:appuser@10.0.0.11", "target": "service:10.0.0.11:5432", "rel": "works-on" },
+    { "source": "credential:appuser@10.0.0.11", "target": "finding:rce-admin-export", "rel": "derived-from" },
+    { "source": "finding:rce-admin-export", "target": "finding:sqli-search", "rel": "chains-to" }
+  ]
+}

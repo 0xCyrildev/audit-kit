@@ -1,0 +1,67 @@
+{
+  "name": "fv-skills-baif",
+  "version": "3.0.0",
+  "description": "Formal verification skills for Pi, Claude Code, Codex, OpenCode, and Antigravity. Rust -> Lean 4 via Aeneas.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Beneficial-AI-Foundation/formal-verification-skills.git"
+  },
+  "homepage": "https://github.com/Beneficial-AI-Foundation/formal-verification-skills#readme",
+  "bugs": {
+    "url": "https://github.com/Beneficial-AI-Foundation/formal-verification-skills/issues"
+  },
+  "bin": {
+    "fv-skills-baif": "bin/install.js"
+  },
+  "files": [
+    "bin",
+    "commands",
+    "pi",
+    "fv-skills",
+    "agents",
+    "hooks/dist",
+    "scripts",
+    "CHANGELOG.md",
+    "assets/terminal.svg"
+  ],
+  "keywords": [
+    "claude",
+    "claude-code",
+    "formal-verification",
+    "lean4",
+    "lean",
+    "aeneas",
+    "rust",
+    "proof",
+    "antigravity",
+    "agy",
+    "codex",
+    "openai",
+    "pi",
+    "pi-package"
+  ],
+  "author": "BAIF",
+  "contributors": [
+    "Jin Xing Lim (https://github.com/jinxinglim)"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.7.0"
+  },
+  "pi": {
+    "skills": [
+      "./pi/skills"
+    ]
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  },
+  "scripts": {
+    "test": "node scripts/run-tests.cjs",
+    "build:hooks": "node scripts/build-hooks.js",
+    "build:plugin": "node scripts/build-plugin.cjs",
+    "check:plugin": "node scripts/build-plugin.cjs --check",
+    "prepublishOnly": "npm run build:hooks && npm run check:plugin"
+  }
+}

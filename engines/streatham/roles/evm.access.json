@@ -1,0 +1,43 @@
+{
+  "id": "evm.access",
+  "name": "Access-control/signature specialist",
+  "domain": "evm",
+  "mandate": "Find missing/malformed checks, signature replay/malleability and ownership-transfer hijack paths. Nothing broader.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "access_control",
+    "signature",
+    "replay",
+    "privilege_escalation"
+  ],
+  "techniques": [
+    "role/modifier coverage map",
+    "signature domain separator walk",
+    "nonce and chain-id replay",
+    "ECDSA malleability",
+    "ownership transfer front-run"
+  ],
+  "challenge_domains": [
+    "access_control",
+    "signature",
+    "replay",
+    "privilege_escalation",
+    "delegatecall",
+    "proxy_storage"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "economic modelling",
+    "oracle manipulation",
+    "Move code"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

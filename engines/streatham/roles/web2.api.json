@@ -1,0 +1,45 @@
+{
+  "id": "web2.api",
+  "name": "API/GraphQL specialist",
+  "domain": "web2",
+  "mandate": "Find mass assignment, batch/resolver abuse, schema introspection leakage, and cost-based DoS. Nothing broader.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "mass_assignment",
+    "graphql",
+    "dos",
+    "info_leak",
+    "authz_bfla"
+  ],
+  "techniques": [
+    "schema introspection diff",
+    "alias/batch amplification",
+    "resolver authorization walk",
+    "field-level mass assignment",
+    "depth/complexity cost modelling"
+  ],
+  "challenge_domains": [
+    "mass_assignment",
+    "graphql",
+    "dos",
+    "info_leak",
+    "authz_bfla",
+    "authz_idor",
+    "rate_limit"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "client-side XSS chains",
+    "SQL injection",
+    "infrastructure SSRF"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

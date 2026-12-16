@@ -1,0 +1,45 @@
+{
+  "id": "web2.logic",
+  "name": "Business-logic specialist",
+  "domain": "web2",
+  "mandate": "Find workflow/state-machine bypass, multi-step races, and price/quantity manipulation. It does not own parser-level injection or authz implementation bugs.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "business_logic",
+    "race_condition",
+    "price_manipulation",
+    "rate_limit"
+  ],
+  "techniques": [
+    "state-machine permutation walk",
+    "multi-step replay and reordering",
+    "parallel request races",
+    "quantity/price invariant manipulation",
+    "coupon/credit composition"
+  ],
+  "challenge_domains": [
+    "business_logic",
+    "race_condition",
+    "price_manipulation",
+    "rate_limit",
+    "authz_idor",
+    "authz_bfla",
+    "mass_assignment",
+    "info_leak"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "SQL/template injection",
+    "cryptography",
+    "EVM state-machine internals"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

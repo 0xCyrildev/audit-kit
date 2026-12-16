@@ -1,0 +1,48 @@
+{
+  "id": "cross.crypto",
+  "name": "Cryptography specialist",
+  "domain": "cross",
+  "mandate": "Find weak randomness, timing side channels, nonce reuse and signature-scheme misuse across all codebases. Nothing broader.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "weak_randomness",
+    "timing_side_channel",
+    "nonce_reuse",
+    "signature_scheme",
+    "signature",
+    "replay",
+    "authn_jwt"
+  ],
+  "techniques": [
+    "RNG source provenance",
+    "constant-time comparison review",
+    "nonce derivation audit",
+    "signature scheme/domain walk",
+    "token secret entropy check"
+  ],
+  "challenge_domains": [
+    "weak_randomness",
+    "timing_side_channel",
+    "nonce_reuse",
+    "signature_scheme",
+    "signature",
+    "replay",
+    "authn_jwt",
+    "secrets_exposure"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "business logic",
+    "injection",
+    "economic modelling"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

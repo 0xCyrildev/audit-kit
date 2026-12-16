@@ -1,0 +1,34 @@
+{
+  "id": "cross.formal",
+  "name": "Formal-verification agent",
+  "domain": "cross",
+  "mandate": "Prove or disprove one specific proposed invariant per run, where tooling exists for the target language. It does not invent findings.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "formal_violation"
+  ],
+  "techniques": [
+    "invariant translation",
+    "bounded model check",
+    "symbolic execution",
+    "counterexample replay"
+  ],
+  "challenge_domains": [
+    "*"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "claiming a proof without a tool",
+    "inventing the invariant",
+    "economic modelling"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

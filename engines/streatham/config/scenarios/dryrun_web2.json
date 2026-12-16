@@ -1,0 +1,272 @@
+{
+  "engagement": {
+    "id": "dryrun-web2-001",
+    "program": "synthetic",
+    "target": "local test application",
+    "dry_run": true,
+    "authorization": {
+      "authorized": true,
+      "reference": "synthetic dry run - no real target",
+      "signed_by": "scenario",
+      "signed_at": "2026-12-14T00:00:00Z",
+      "scope_sha256": "synthetic",
+      "synthetic": true
+    },
+    "scope": {
+      "assets": [
+        {
+          "id": "app",
+          "kind": "web2",
+          "mode": "null",
+          "hosts": [],
+          "in_scope": true,
+          "description": "synthetic application; the null sandbox executes nothing",
+          "allowed_purposes": ["poc", "build", "fuzz", "formal", "setup", "recon"]
+        }
+      ],
+      "out_of_scope": [],
+      "live_interaction": "none",
+      "roe": {"passive_recon_allowed": false}
+    },
+    "verbosity": {"level": "intense"},
+    "risk_profile": {"auth_critical": true, "payment_critical": true},
+    "budget": {
+      "engagement": {"wall_seconds": 600, "api_calls": 200, "sandbox_seconds": 300},
+      "per_agent": {
+        "default": {"wall_seconds": 120, "api_calls": 40, "sandbox_seconds": 60}
+      }
+    },
+    "sandbox": {
+      "backend": "null",
+      "limits": {"timeout_s": 30, "memory_mb": 256, "cpus": 0.5, "pids": 32}
+    },
+    "agents": [
+      "web2.authz",
+      "web2.infra",
+      "web2.injection",
+      "web2.api",
+      "web2.logic",
+      "web2.client"
+    ]
+  },
+  "script": {
+    "passes": [
+      {
+        "role": "web2.authz",
+        "pass": 1,
+        "claims": [
+          {
+            "target_component": "api:/orders/{id}",
+            "asset_id": "app",
+            "claim_type": "vulnerability",
+            "attack_class": "authz_idor",
+            "origin": "specialist",
+            "technique": "object-id substitution across tenants",
+            "checklist_items": ["BE-077"],
+            "vectors": [38],
+            "hypothesis": "The order detail endpoint returns any invoice for a supplied order identifier because the handler authenticates the caller but never binds the order to the caller's tenant.",
+            "evidence": [{"kind": "code", "ref": "api/orders.py:42", "note": "handler loads by id without tenant predicate"}],
+            "self_doubt": "If the order handler resolves the supplied identifier with a tenant-scoped query before serialization, the invoice belongs to the caller and this object substitution fails.",
+            "meta": {"component_class": "api:orders", "anti_pattern": "object_authorization_omitted", "developer": "team-a"}
+          }
+        ]
+      },
+      {
+        "role": "web2.infra",
+        "pass": 1,
+        "claims": [
+          {
+            "target_component": "console:/admin/users",
+            "asset_id": "app",
+            "claim_type": "control_observation",
+            "origin": "specialist",
+            "control": {
+              "kind": "client_validation",
+              "description": "The admin console hides role controls in JavaScript but the API accepts role fields from any authenticated caller.",
+              "enforcement": "client"
+            },
+            "hypothesis": "The admin console's role editor is the only place role changes are validated, because the API accepts a role field from any authenticated caller and trusts the client to hide it.",
+            "evidence": [{"kind": "code", "ref": "web/admin/users.js:88", "note": "role field gated only in the UI"}],
+            "self_doubt": "If the API schema allowlists writable profile fields and rejects role changes from non-administrators, the client-side validation is not the only control and this observation is wrong."
+          },
+          {
+            "target_component": "api:/deploy/manifest",
+            "asset_id": "app",
+            "claim_type": "vulnerability",
+            "attack_class": "secrets_exposure",
+            "origin": "specialist",
+            "technique": "over-serialization",
+            "provides": ["schema", "database_credentials"],
+            "checklist_items": ["SEC-001"],
+            "vectors": [1],
+            "hypothesis": "The deployment manifest endpoint serializes the whole environment map, so any authenticated user receives database credentials and table names in the response.",
+            "evidence": [{"kind": "code", "ref": "api/deploy.py:17", "note": "returns dict(os.environ)"}],
+            "self_doubt": "If the serializer allowlists public keys before rendering the manifest, the database credentials and table names never reach the response and this information leak does not exist.",
+            "meta": {"component_class": "api:deploy", "anti_pattern": "object_authorization_omitted", "developer": "team-a"}
+          }
+        ]
+      },
+      {
+        "role": "web2.injection",
+        "pass": 1,
+        "claims": [
+          {
+            "target_component": "api:/reports/filter",
+            "asset_id": "app",
+            "claim_type": "vulnerability",
+            "attack_class": "injection_sql",
+            "origin": "specialist",
+            "technique": "error-based union",
+            "requires": ["schema"],
+            "hypothesis": "The report sort parameter is concatenated into the ORDER BY clause, so a crafted sort expression unions the users table into the report response.",
+            "evidence": [{"kind": "code", "ref": "api/reports.py:63", "note": "ORDER BY built by string concatenation"}],
+            "self_doubt": "If the sort parameter is mapped through an allowlist of column names before the query is built, the crafted expression is rejected and the union cannot reach the users table.",
+            "meta": {"component_class": "api:reports", "developer": "team-a"}
+          }
+        ]
+      },
+      {
+        "role": "web2.api",
+        "pass": 1,
+        "claims": [
+          {
+            "target_component": "graphql:/batch",
+            "asset_id": "app",
+            "claim_type": "vulnerability",
+            "attack_class": "graphql",
+            "origin": "specialist",
+            "technique": "alias batch object substitution",
+            "checklist_items": ["BE-077"],
+            "vectors": [46],
+            "hypothesis": "The GraphQL batch endpoint authorizes the top-level query once and resolves every alias without an object check, so one request reads another tenant's invoices.",
+            "evidence": [{"kind": "code", "ref": "api/graphql/batch.py:24", "note": "authorize() called on operation only"}],
+            "self_doubt": "If every resolver re-checks object ownership against the caller's tenant, each alias is rejected and the batch cannot cross the tenant boundary.",
+            "meta": {"component_class": "graphql:batch"}
+          },
+          {
+            "target_component": "graphql:/schema",
+            "asset_id": "app",
+            "claim_type": "vulnerability",
+            "attack_class": "graphql",
+            "origin": "specialist",
+            "technique": "introspection-driven mutation discovery",
+            "hypothesis": "GraphQL introspection stays enabled for anonymous callers and exposes an admin mutation that grants roles, because the schema is not filtered by caller privilege.",
+            "evidence": [{"kind": "code", "ref": "api/graphql/schema.py:9", "note": "no introspection gate"}],
+            "self_doubt": "If introspection is disabled for anonymous callers or the admin mutation enforces a server-side role check, the exposed schema cannot grant privilege.",
+            "meta": {"component_class": "graphql:schema"}
+          }
+        ]
+      },
+      {
+        "role": "web2.client",
+        "pass": 1,
+        "claims": [
+          {
+            "target_component": "console:/support/chat",
+            "asset_id": "app",
+            "claim_type": "vulnerability",
+            "attack_class": "xss",
+            "origin": "specialist",
+            "technique": "stored DOM XSS",
+            "hypothesis": "The support console writes the visitor display name into the conversation header with innerHTML, so a stored script executes in the operator session.",
+            "evidence": [{"kind": "code", "ref": "web/support/chat.js:51", "note": "header.innerHTML = visitor.name"}],
+            "self_doubt": "If the display name is encoded at render time or assigned with textContent, the script never executes in the operator session and this cross-site scripting claim fails.",
+            "meta": {"component_class": "console:support"}
+          }
+        ]
+      },
+      {
+        "role": "web2.api",
+        "pass": 2,
+        "claims": [
+          {
+            "target_component": "graphql:/orders",
+            "asset_id": "app",
+            "claim_type": "vulnerability",
+            "attack_class": "graphql",
+            "origin": "specialist",
+            "technique": "per-object authorization walk",
+            "adjustment_id": "latest",
+            "hypothesis": "The GraphQL order resolver trusts the tenant identifier in the request arguments, so a caller can request another tenant's order by changing only that argument and the authorization check passes on the caller's own tenant.",
+            "evidence": [{"kind": "code", "ref": "api/graphql/orders.py:31", "note": "tenant read from arguments"}],
+            "self_doubt": "If the resolver derives the tenant from the authenticated session and ignores the supplied argument, changing the identifier cannot cross the tenant boundary and this claim fails.",
+            "meta": {"component_class": "graphql:orders", "developer": "team-b"}
+          }
+        ]
+      }
+    ],
+    "adjustments": [
+      {
+        "agent_id": "web2.api",
+        "before_pass": 2,
+        "trigger_type": "own_rejection_pattern",
+        "source_claim_ids": ["C-0005", "C-0006"],
+        "pattern_observed": "Both graphql claims from this agent were rejected with poc_failed because the harness never tested a per-object authorization difference; the same missing resolver check recurs in every batch claim.",
+        "change": "I will narrow each GraphQL claim to one resolver and check per-object authorization against the caller's tenant before submitting the next hypothesis.",
+        "assumptions_changed": "Assumed a top-level authorization check covered every resolver; it does not."
+      }
+    ],
+    "challenges": {},
+    "responses": {},
+    "triage": {
+      "C-0001": {"verdict": "confirmed", "severity": "medium"},
+      "C-0003": {"verdict": "confirmed", "severity": "low"},
+      "C-0004": {"verdict": "confirmed", "severity": "high"},
+      "C-0005": {"verdict": "rejected", "poc_mode": "fail"},
+      "C-0006": {"verdict": "rejected", "poc_mode": "fail"},
+      "C-0007": {
+        "verdict": "theoretical",
+        "confidence": 0.35,
+        "reason": "The operator console requires a real browser session and the dry run has no browser sandbox, so no local PoC can be built within this engagement."
+      },
+      "C-0008": {"verdict": "confirmed", "severity": "medium"}
+    },
+    "compound_triage": {"verdict": "confirmed", "severity": "medium"},
+    "confirm_guardrails": [
+      {"control_id": "C-0002", "count": 2, "severity": "low"}
+    ],
+    "reject_guardrails": [
+      {"control_id": "C-0002", "count": 1}
+    ],
+    "chains": [
+      {
+        "proposer": "web2.logic",
+        "links": ["C-0003", "C-0001"],
+        "contributions": ["information", "state"],
+        "hypothesis": "The deployment schema leaked by C-0003 supplies the table names that C-0001's identifier substitution needs; together they return another tenant's invoice in one continuous attack.",
+        "self_doubt": "If C-0003 exposes only public table names and C-0001's identifier is already scoped by the session tenant, the handoff fails and this chain is two unrelated findings on the same API.",
+        "proposed_severity": "high",
+        "boundary": "trust_boundary",
+        "interactions": [
+          {
+            "claim_id": "C-0003",
+            "question": "Does your finding C-0003 expose the table names under the same authenticated context that C-0001 uses when it substitutes the identifier?",
+            "answer": "It does: the manifest endpoint returns the full environment block, including the schema names C-0001 needs, to any authenticated user in the same session context.",
+            "basis": "reproduced in the local container from a normal user session",
+            "verdict": "confirms"
+          }
+        ],
+        "triage": {"verdict": "confirmed", "severity": "high"}
+      },
+      {
+        "proposer": "web2.client",
+        "links": ["C-0004", "C-0008"],
+        "contributions": ["information", "state"],
+        "hypothesis": "The SQL injection in C-0004 reaches the users table and supplies the tenant mapping that C-0008's argument swap needs to return another tenant's order.",
+        "self_doubt": "If C-0004 cannot read the users table or C-0008 derives the tenant from the session, the cross-link precondition fails and the chain is only two separate findings.",
+        "proposed_severity": "high",
+        "boundary": "trust_boundary",
+        "interactions": [
+          {
+            "claim_id": "C-0004",
+            "question": "Does your injection C-0004 reach the users table under the batch path that C-0008 abuses, without requiring a second privilege boundary?",
+            "answer": "It does: the union returns the tenant mapping from the same database role the report endpoint already uses, so no second boundary is required.",
+            "basis": "union response captured from the local report container",
+            "verdict": "confirms"
+          }
+        ],
+        "triage": {"verdict": "partial", "severity": "high", "poc_mode": "fail"}
+      }
+    ]
+  }
+}

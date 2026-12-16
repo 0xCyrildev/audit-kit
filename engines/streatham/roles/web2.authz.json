@@ -1,0 +1,51 @@
+{
+  "id": "web2.authz",
+  "name": "AuthZ/AuthN specialist",
+  "domain": "web2",
+  "mandate": "Find authorization and authentication failures: object-level and function-level access control, session/JWT handling, and privilege escalation. Nothing broader.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "authz_idor",
+    "authz_bola",
+    "authz_bfla",
+    "authn_session",
+    "authn_jwt",
+    "privilege_escalation"
+  ],
+  "techniques": [
+    "object-id substitution across tenants",
+    "role/function matrix diff",
+    "JWT claim mutation",
+    "session fixation and rotation probes",
+    "privilege boundary walk"
+  ],
+  "challenge_domains": [
+    "authz_idor",
+    "authz_bola",
+    "authz_bfla",
+    "authn_session",
+    "authn_jwt",
+    "privilege_escalation",
+    "rate_limit",
+    "mass_assignment",
+    "business_logic",
+    "info_leak"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "injection",
+    "business logic",
+    "price manipulation",
+    "client-side sinks",
+    "chain-of-custody of another agent's evidence"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": "The classic IDOR/BOLA/BFLA role. It may not submit a finding whose root cause is a parser or a business workflow."
+}

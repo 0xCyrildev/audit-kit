@@ -1,0 +1,64 @@
+{
+  "project": {
+    "extracted_functions_file": null,
+    "specs_dir": null,
+    "rust_source_dir": null,
+    "stubs_dir": "stubs",
+    "defs_file": null,
+    "style_guide_path": null,
+    "lakefile_path": null,
+    "lean_toolchain_path": null,
+    "status_tracking_file": null,
+    "charon_clone_path": null,
+    "aeneas_clone_path": null,
+    "extract_workspace": ".formalising/extract"
+  },
+  "native_decide": "ask",
+  "model_profile": "quality",
+  "stage_overrides": {
+    "claude": {},
+    "codex": {},
+    "pi": {},
+    "opencode": {},
+    "antigravity": {}
+  },
+  "model_overrides": {
+    "claude": {},
+    "codex": {},
+    "pi": {},
+    "opencode": {},
+    "antigravity": {}
+  },
+  "effort_overrides": {
+    "claude": {},
+    "codex": {},
+    "pi": {},
+    "opencode": {},
+    "antigravity": {}
+  },
+  "spec_review": {
+    "automatic": true,
+    "reviewer": null,
+    "model": null,
+    "effort": null
+  },
+  "crypto_review": {
+    "automatic": true,
+    "reviewer": null,
+    "model": null,
+    "effort": null
+  },
+  "behavior": {
+    "mode": "interactive"
+  },
+  "knowledge_bases": [],
+  "issues": {
+    "provider": null
+  },
+  "loop_me_in": {
+    "docs": [],
+    "audience": null,
+    "style_refs": [],
+    "editor": null
+  }
+}

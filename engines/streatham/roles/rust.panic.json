@@ -1,0 +1,38 @@
+{
+  "id": "rust.panic",
+  "name": "Panic/DoS specialist",
+  "domain": "rust",
+  "mandate": "Find unchecked arithmetic panics, unwraps on attacker-controlled input and resource-exhaustion paths. Nothing broader.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "panic_dos",
+    "arithmetic",
+    "resource_exhaustion"
+  ],
+  "techniques": [
+    "arithmetic boundary sweep",
+    "attacker-controlled unwrap trace",
+    "allocation/loop bound analysis",
+    "instruction compute budget"
+  ],
+  "challenge_domains": [
+    "panic_dos",
+    "arithmetic",
+    "resource_exhaustion",
+    "dos"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "memory unsafety",
+    "economic attacks"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

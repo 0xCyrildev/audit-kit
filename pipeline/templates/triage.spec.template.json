@@ -1,0 +1,18 @@
+{
+  "severity": "high",
+  "justification": "__Why this severity: what is lost, how likely, and which variant proves it. Name the control.__",
+  "trigger_preconditions": [
+    "__state or role the attacker needs__",
+    "__what the victim must have done__"
+  ],
+  "exploit_path": [
+    "__step 1__",
+    "__step 2__",
+    "__step 3__"
+  ],
+  "root_cause": "__The exact missing check or wrong state transition, with file:line in mind.__",
+  "root_cause_fix": "__The smallest fix that removes the cause, not the symptom.__",
+  "impact": {
+    "summary": "__What the attacker gains or destroys. Required for high/critical.__"
+  }
+}

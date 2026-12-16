@@ -1,0 +1,28 @@
+{
+  "claim_id": "__filled in by submit/attach, must equal the claim id__",
+  "asset_id": "__asset_id__",
+  "files": {
+    "MyPoC.t.sol": "__full contents of the test file__"
+  },
+  "setup": [
+    ["bash", "-c", "cp -a /opt/audit/base /tmp/proj && mkdir -p /tmp/proj/test && cp /work/MyPoC.t.sol /tmp/proj/test/"]
+  ],
+  "variants": [
+    {
+      "id": "exploit-a",
+      "steps": [["bash", "-c", "cd /tmp/proj && forge test --offline -vv --match-test testExploitA"]],
+      "expected": {"kind": "stdout_contains", "value": "MARKER_A"}
+    },
+    {
+      "id": "exploit-b",
+      "steps": [["bash", "-c", "cd /tmp/proj && forge test --offline -vv --match-test testExploitB"]],
+      "expected": {"kind": "stdout_contains", "value": "MARKER_B"}
+    },
+    {
+      "id": "control-neg",
+      "negative": true,
+      "steps": [["bash", "-c", "cd /tmp/proj && forge test --offline -vv --match-test testControl"]],
+      "expected": {"kind": "no_observable", "value": "MARKER_A"}
+    }
+  ]
+}

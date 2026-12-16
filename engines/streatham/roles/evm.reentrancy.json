@@ -1,0 +1,40 @@
+{
+  "id": "evm.reentrancy",
+  "name": "Reentrancy specialist",
+  "domain": "evm",
+  "mandate": "Find cross-function, cross-contract, read-only, delegatecall and multi-function interleaved reentrancy. Nothing broader.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "reentrancy",
+    "delegatecall"
+  ],
+  "techniques": [
+    "callback graph",
+    "CEI violation trace",
+    "read-only reentrancy price probe",
+    "cross-contract lock visibility",
+    "multi-function interleave state machine"
+  ],
+  "challenge_domains": [
+    "reentrancy",
+    "delegatecall",
+    "oracle_manipulation",
+    "fee_extraction",
+    "proxy_storage"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "economic modelling outside reentrancy",
+    "access-control policy",
+    "Move object model"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}

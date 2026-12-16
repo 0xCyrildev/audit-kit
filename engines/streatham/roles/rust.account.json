@@ -1,0 +1,38 @@
+{
+  "id": "rust.account",
+  "name": "Account-model specialist",
+  "domain": "rust",
+  "mandate": "Find missing signer checks, account confusion/substitution and missing ownership validation in Solana-style programs. Nothing broader.",
+  "claim_types": [
+    "vulnerability",
+    "control_observation",
+    "chain_proposal"
+  ],
+  "attack_classes": [
+    "missing_signer",
+    "account_confusion",
+    "ownership_validation"
+  ],
+  "techniques": [
+    "instruction account matrix",
+    "signer/owner constraint diff",
+    "account substitution probe",
+    "PDA seed collision"
+  ],
+  "challenge_domains": [
+    "missing_signer",
+    "account_confusion",
+    "ownership_validation",
+    "replay"
+  ],
+  "challenge_capable": true,
+  "may_not": [
+    "EVM reentrancy",
+    "memory corruption outside account boundaries"
+  ],
+  "playbooks": [],
+  "sandbox": {
+    "isolation": "container"
+  },
+  "notes": ""
+}
