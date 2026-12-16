@@ -15,7 +15,7 @@ Or say: *"I want to hunt this target with max intensity"* - the agent runs it.
 |---|---|
 | route | detects the stack (Solidity, Move, Rust/Solana, Go, web2) and the engine plan |
 | surface | inventories the target tree (Streatham) |
-| pashov | builds the 12 Solidity audit bundles (Solidity only) |
+| zen | builds the 12 Solidity audit bundles (Solidity only) |
 | formal | stages the FVS formal-verification track (Rust auto track / crypto track) |
 | differential | plans a differential-test harness for the routed stack |
 | package | writes `report.md` + `<name>-result.zip` |
@@ -27,7 +27,7 @@ Or say: *"I want to hunt this target with max intensity"* - the agent runs it.
 ```
 pipeline/                 the audit pipeline (audit.py, route, pashov, formal, differential, bundle)
 engines/
-  pashov-skills/          Solidity audit methodology (fizz, solidity-auditor, x-ray)
+  zen/                    Solidity audit methodology (fizz, solidity-auditor, x-ray)
   rouge-kali-oxjade/      offensive security engine + playbooks
   streatham/              claim pipeline: property tree, challenge, triage, PoC tracks
   fv-skills/              Lean 4 formal verification (FVS 3.0.0)
@@ -51,4 +51,4 @@ answered, and the triager confirmed it - that gate is inside Streatham.
 
 Engagements live in `engagements/` and are never committed.
 
-Engine licenses: pashov-skills MIT, fv-skills MIT, rouge-kali-oxjade Apache-2.0.
+Engine licenses: zen MIT, fv-skills MIT, rouge-kali-oxjade Apache-2.0.
