@@ -136,7 +136,7 @@ describe('real checker core (FVS_REAL_CHECKER=1)', { skip: process.env.FVS_REAL_
       if (diagnostic) assert.match(response(run.stdout).message, diagnostic);
       return response(run.stdout);
     };
-    const passed = check('covered', 0);
+    const passed = <KV:1>'covered', 0);
     assert.ok(passed.audit.replayed.includes('target.generated')); assert.ok(passed.audit.replayed.some((n) => n.endsWith('.normal')));
     fs.writeFileSync(path.join(project, 'Fixture.lean'), source.replace('  exact target.generated', '  run_tac addDecl (.thmDecl { name := `target.omitted, levelParams := [], type := mkConst ``True, value := mkConst ``True.intro })\n  exact target.generated'));
     check('omitted', 6, /unsupported unlisted project theorem target.omitted/);

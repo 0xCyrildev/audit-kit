@@ -136,7 +136,7 @@ def confirm(finding_node, target, authorized=False):
                 "vuln_class": vuln_class, "status": props.get("status"),
                 "reason": "dry-run: " + "; ".join(reasons)}
 
-    # ---- All gates passed: launch the confirmation tool for real. ----
+    # ---- All gates passed: <KV:1> the confirmation tool for real. ----
     try:
         completed = subprocess.run(
             command.split(), capture_output=True, text=True, timeout=1800)

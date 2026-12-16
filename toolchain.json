@@ -3,7 +3,9 @@
     "streatham": "/home/zeroxcyril/streatham",
     "fv-skills": "/home/zeroxcyril/audit/fv-skills",
     "zen": "/home/zeroxcyril/audit/pashov-skills",
-    "zed": "/home/zeroxcyril/rouge-kali-oxjade"
+    "zed": "/home/zeroxcyril/rouge-kali-oxjade",
+    "triage-skill": "/home/zeroxcyril/audit/triage-skill",
+    "artex": "/home/zeroxcyril/audit/artex"
   },
   "mode": "copy",
   "pipeline": "/home/zeroxcyril/audit-pipeline"

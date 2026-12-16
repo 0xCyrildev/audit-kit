@@ -15,7 +15,7 @@ const path = require('node:path');
 const { fakeTools, engine: runEngine, writeSpec } = require('./helpers/fake-extraction-tools.cjs');
 
 const TMP = fs.realpathSync(os.tmpdir());
-const SECRET = 'SENTINEL-c0ffee-SECRET';
+const SECRET = '<KV:1>';
 const temporaryDirectories = [];
 
 after(() => {
@@ -158,7 +158,7 @@ describe('extraction attempt: configuration contract and privacy', () => {
 
   it('never passes, records or logs secret environment values, and arbitrary caller variables do not make the attempt unsupported', () => {
     const ws = workspace();
-    const out = complete(ws, {}, { CARGO_REGISTRY_TOKEN: SECRET, CARGO_REGISTRIES_PRIVATE_TOKEN: SECRET, RUSTFLAGS: '-C opt-level=3', SOME_UNKNOWN_SETTING: 'x', RUSTUP_TOOLCHAIN: 'stable' });
+    const out = complete(ws, {}, { CARGO_REGISTRY_TOKEN: <KV:2>, CARGO_REGISTRIES_PRIVATE_TOKEN: <KV:2>, RUSTFLAGS: '-C opt-level=3', SOME_UNKNOWN_SETTING: 'x', RUSTUP_TOOLCHAIN: 'stable' });
     const attempt = JSON.parse(fs.readFileSync(path.join(out, 'attempt.json'), 'utf8'));
     assert.equal(attempt.supported, true);
     assert.deepEqual(attempt.residuals, []);

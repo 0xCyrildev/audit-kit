@@ -84,7 +84,7 @@ def product_match(product, version, record):
 
     Returns an audit string (truthy) when it matches, else None.
     """
-    token = _norm(product)
+    token = <KV:1>
     if not token:
         return None
 
@@ -152,7 +152,7 @@ def _trim(text, limit=DESCRIPTION_MAX):
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
-def cve_nodes_for_service(service_node, api_key=None):
+def cve_nodes_for_service(service_node, api_key=<KV:2>
     """Return {"nodes": [...], "edges": [...]} of CVEs affecting one service.
 
     Out-of-scope services and services without a product yield nothing.
@@ -171,11 +171,11 @@ def cve_nodes_for_service(service_node, api_key=None):
     cpe = cpe_for_service(service_node)
     if cpe:
         for rec in sources.nvd_search(cpe=cpe, results=NVD_RESULTS_PER_SERVICE,
-                                      api_key=api_key) or []:
+                                      api_key=<KV:3> or []:
             records.setdefault(rec.get("cve_id"), rec)
     keyword = ("%s %s" % (product, version)).strip()
     for rec in sources.nvd_search(keyword=keyword, results=NVD_RESULTS_PER_SERVICE,
-                                  api_key=api_key) or []:
+                                  api_key=<KV:3> or []:
         records.setdefault(rec.get("cve_id"), rec)
 
     matched = []
@@ -238,7 +238,7 @@ def enrich_graph(graph, api_key=None, min_cvss=0.0):
     for service in services:
         if service.get("scope") == "out":
             continue  # scope is a hard boundary
-        found = cve_nodes_for_service(service, api_key=api_key)
+        found = cve_nodes_for_service(service, api_key=<KV:3>
         keep = set()
         for node in found["nodes"]:
             if (node["props"].get("cvss") or 0.0) < min_cvss:

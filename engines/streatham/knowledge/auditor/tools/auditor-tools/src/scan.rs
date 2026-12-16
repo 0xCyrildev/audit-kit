@@ -551,8 +551,8 @@ fn parse_account_attr(attrs: &[syn::Attribute]) -> (AccountConstraints, Vec<Stri
         bump: false,
         close: None,
         owner: None,
-        token: false,
-        associated_token: false,
+        token: <KV:1>,
+        associated_token: <KV:1>,
         realloc: false,
         raw: String::new(),
     };
@@ -645,11 +645,11 @@ fn split_top_level_metas(tokens: proc_macro2::TokenStream) -> Vec<MetaFragment> 
                     if let TokenTree::Ident(id) = other {
                         key = id.to_string();
                     } else {
-                        // Path-like keys such as `token::mint`. Accumulate.
+                        // Path-like keys such as `token:<KV:2> Accumulate.
                         key = other.to_string();
                     }
                 } else {
-                    // Path continuation, e.g. the `::mint` in `token::mint`.
+                    // Path continuation, e.g. the `::mint` in `token:<KV:2>
                     key.push_str(&other.to_string());
                 }
             }

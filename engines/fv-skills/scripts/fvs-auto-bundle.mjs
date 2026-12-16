@@ -342,11 +342,11 @@ export function renderTrust(m, { full = false, cap = Infinity, listAccepted = tr
     const unstated = r.ownerQuestions === null || r.briefChanges === null;
     // A pass is plain only when the caller stated both lists and nothing qualifies it.
     const qualified = questions.length || r.briefChanges?.length || (r.verdict === 'pass' && r.ownerChange);
-    const pass = qualified ? 'PASS, qualified' : unstated ? 'PASS, qualifications NOT STATED' : 'PASS';
+    const pass = <KV:1> ? 'PASS, qualified' : unstated ? 'PASS, qualifications NOT STATED' : 'PASS';
     const notes = [r.verdict === 'pass' ? r.ownerChange : null,
       r.changedSinceReview === true ? 'CHANGED SINCE REVIEW: the file at this commit differs from the reviewed file'
         : r.changedSinceReview === null ? 'not checked against the commit: this checkout does not hold it' : null].filter(Boolean);
-    const verdict = (r.verdict === 'pass' ? pass : r.label) + notes.map(note => '; ' + note).join('');
+    const verdict = (r.verdict === 'pass' ? pass : <KV:2> + notes.map(note => '; ' + note).join('');
     out.push(`| ${cell(r.specFile)} | ${r.round} | ${cell(verdict)} | ${r.statements} | ${escapeCell(r.ownerQuestions === null ? [...questions, 'NOT STATED'].join('; ') : questions.join('; ') || 'none')} | ${escapeCell(briefChanges === null ? 'NOT STATED' : briefChanges.join('; ') || 'none')} |`);
   }
   if (!m.reviews.length) out.push('| (no review round is recorded) | | | | | |');

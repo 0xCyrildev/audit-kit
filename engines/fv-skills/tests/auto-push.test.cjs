@@ -591,7 +591,7 @@ describe('the destination cannot be redirected', () => {
   it('reads the destination git prints the way git prints it: without the user part', () => {
     assert.equal(lib.anonymizeUrl('ssh://git@github.com/Acme/proj.git'), 'ssh://github.com/Acme/proj.git');
     assert.equal(lib.anonymizeUrl('git@github.com:Acme/proj.git'), 'github.com:Acme/proj.git');
-    assert.equal(lib.anonymizeUrl('https://user:tok@github.com/Acme/proj.git'), 'https://github.com/Acme/proj.git');
+    assert.equal(lib.anonymizeUrl('https://<URLCREDENTIALS:1>@github.com/Acme/proj.git'), 'https://github.com/Acme/proj.git');
     assert.equal(lib.anonymizeUrl('/srv/git/proj.git'), '/srv/git/proj.git');
     assert.equal(lib.anonymizeUrl('https://github.com/Acme/proj@x'), 'https://github.com/Acme/proj@x', 'an @ after the first slash is not a user part');
     assert.equal(lib.anonymizeUrl('ssh://github.com/Acme/proj.git'), 'ssh://github.com/Acme/proj.git');
@@ -1254,21 +1254,21 @@ describe('git configuration variables that the user trusted at init', () => {
   // A token can reach git through a rewrite rule that a sandbox injects, or sit in the address of the remote. The address is
   // recorded without user information, the destination is the host and OWNER/REPO, and no record, message or receipt shows it.
   describe('user information in an http address is stripped, never written down or shown', () => {
-    const TOKEN = 'CANARYTOKEN';
+    const TOKEN = '<KV:1>';
     const PLAIN = 'https://github.com/Acme/proj.git';
     const nowhere = (value, what) => assert.ok(!JSON.stringify(value).includes(TOKEN), `${what} does not hold the token`);
     const init = (w, extra = {}) => lib.initDestination(w.root, 'origin', 'Acme/proj', 'github.com', ['fvs'], { ...w.env, ...extra });
     // A rule that only adds user information to an http address, as a sandbox does to inject a token.
-    const addsToken = (base, kind = 'insteadOf') => ({ GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: `url.http://user:${TOKEN}@${base}.${kind}`, GIT_CONFIG_VALUE_0: `http://${base}` });
+    const addsToken = <KV:2>, kind = 'insteadOf') => ({ GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: `url.http://<URLCREDENTIALS:2>@${base}.${kind}`, GIT_CONFIG_VALUE_0: `http://${base}` });
 
     it('stripCredential removes the user part of an http or https address only', () => {
-      assert.equal(lib.stripCredential(`https://user:${TOKEN}@github.com/Acme/proj.git`), PLAIN);
+      assert.equal(lib.stripCredential(`https://<URLCREDENTIALS:3>@github.com/Acme/proj.git`), PLAIN);
       assert.equal(lib.stripCredential(`http://${TOKEN}@127.0.0.1:8080/Acme/proj.git`), 'http://127.0.0.1:8080/Acme/proj.git');
-      assert.equal(lib.stripCredential(`HTTPS://u:p%40x@github.com/Acme/proj.git`), 'HTTPS://github.com/Acme/proj.git');
+      assert.equal(lib.stripCredential(`HTTPS://<URLCREDENTIALS:4>@github.com/Acme/proj.git`), 'HTTPS://github.com/Acme/proj.git');
       for (const same of [PLAIN, URL_RECORDED, 'git@github.com:Acme/proj.git', 'ssh://git@github.com/Acme/proj.git']) assert.equal(lib.stripCredential(same), same, 'the user name of an ssh address is not a secret');
-      assert.equal(lib.scrub(`url.https://user:${TOKEN}@github.com/.insteadOf`), 'url.https://***@github.com/.insteadOf');
+      assert.equal(lib.scrub(`url.https://<URLCREDENTIALS:5>@github.com/.insteadOf`), 'url.https://***@github.com/.insteadOf');
       // The record side reads the address the way the destination check does: everything up to the last "@" of the authority goes.
-      assert.equal(lib.stripCredential('http://127.0.0.1:2#@127.0.0.1:1/Acme/proj.git'), 'http://127.0.0.1:1/Acme/proj.git');
+      assert.equal(lib.stripCredential('http://<URLCREDENTIALS:6>@127.0.0.1:1/Acme/proj.git'), 'http://127.0.0.1:1/Acme/proj.git');
     });
 
     it('init records the address without user information, whether a rule adds it or the remote holds it', () => {
@@ -1277,11 +1277,11 @@ describe('git configuration variables that the user trusted at init', () => {
       const control = init(w);
       assert.equal(control.problem, undefined);
       assert.equal(control.record.url, PLAIN);
-      const ruled = init(w, { GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: `url.https://user:${TOKEN}@github.com/.insteadOf`, GIT_CONFIG_VALUE_0: 'https://github.com/' });
+      const ruled = init(w, { GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: `url.https://<URLCREDENTIALS:5>@github.com/.insteadOf`, GIT_CONFIG_VALUE_0: 'https://github.com/' });
       assert.equal(ruled.problem, undefined, JSON.stringify(ruled.problem));
       assert.equal(ruled.record.url, PLAIN, 'a rule that only adds user information is no change of destination');
       nowhere(ruled.record, 'the record');
-      w.git('remote', 'set-url', 'origin', `https://user:${TOKEN}@github.com/Acme/proj.git`);
+      w.git('remote', 'set-url', 'origin', `https://<URLCREDENTIALS:3>@github.com/Acme/proj.git`);
       const held = init(w);
       assert.equal(held.problem, undefined, JSON.stringify(held.problem));
       assert.equal(held.record.url, PLAIN);
@@ -1292,7 +1292,7 @@ describe('git configuration variables that the user trusted at init', () => {
     it('a rule that rewrites an ssh remote to https with a token: init records the plain https address (the rule does not apply to it at the push)', () => {
       const w = world({ skipRecord: true });
       w.git('remote', 'set-url', 'origin', 'git@github.com:Acme/proj.git');
-      const out = init(w, { GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: `url.https://x:${TOKEN}@github.com/.insteadOf`, GIT_CONFIG_VALUE_0: 'git@github.com:' });
+      const out = init(w, { GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: `url.https://<URLCREDENTIALS:7>@github.com/.insteadOf`, GIT_CONFIG_VALUE_0: 'git@github.com:' });
       assert.equal(out.problem, undefined, JSON.stringify(out.problem));
       assert.equal(out.record.url, PLAIN);
       nowhere(out.record, 'the record');
@@ -1301,14 +1301,14 @@ describe('git configuration variables that the user trusted at init', () => {
     it('init cleans its messages of every secret it knows, wherever it sits', () => {
       const w = world({ skipRecord: true });
       // The password is repeated in the query, where the user information scrub does not look.
-      w.git('remote', 'set-url', 'origin', `https://acme-bot:${TOKEN}@github.com/a/b/c.git?k=${TOKEN}`);
+      w.git('remote', 'set-url', 'origin', `https://<URLCREDENTIALS:8>@github.com/a/b/c.git?k=${TOKEN}`);
       const out = init(w);
       assert.equal(out.problem?.code, 'remote-ambiguous', JSON.stringify(out));
       nowhere(out, 'the answer of init');
       assert.match(out.problem.message, /https:\/\/\*\*\*@github\.com\/a\/b\/c\.git\?k=\*\*\*/);
       // A rule that makes an address with another password of the remote's own: its secrets are known too.
       w.git('remote', 'set-url', 'origin', 'https://github.com/a/b/c.git?k=NEWCANARY');
-      w.git('config', 'url.https://acme-bot:NEWCANARY@github.com/.insteadOf', 'https://github.com/');
+      w.git('config', 'url.https://<URLCREDENTIALS:9>@github.com/.insteadOf', 'https://github.com/');
       const ruled = init(w);
       assert.equal(ruled.problem?.code, 'remote-ambiguous', JSON.stringify(ruled));
       assert.ok(!JSON.stringify(ruled).includes('NEWCANARY'), 'a secret that only a rule supplies is cleaned too');
@@ -1317,7 +1317,7 @@ describe('git configuration variables that the user trusted at init', () => {
 
     it('a real destination mismatch is still refused, and the message hides the token', () => {
       const w = world({ skipRecord: true });
-      for (const [url, code] of [[`https://user:${TOKEN}@evil.test/Acme/proj.git`, 'remote-mismatch'], [`https://user:${TOKEN}@github.com/Other/proj.git`, 'remote-mismatch'], [`https://user:${TOKEN}@github.com/a/b/c.git`, 'remote-ambiguous']]) {
+      for (const [url, code] of [[`https://<URLCREDENTIALS:10>@evil.test/Acme/proj.git`, 'remote-mismatch'], [`https://<URLCREDENTIALS:3>@github.com/Other/proj.git`, 'remote-mismatch'], [`https://<URLCREDENTIALS:3>@github.com/a/b/c.git`, 'remote-ambiguous']]) {
         w.git('remote', 'set-url', 'origin', url);
         const problem = lib.destinationProblem(w.work, 'origin', 'Acme/proj', 'github.com', w.env);
         assert.equal(problem.code, code, url);
@@ -1330,7 +1330,7 @@ describe('git configuration variables that the user trusted at init', () => {
     it('a rule that sends the recorded address anywhere but the same address is refused, and the message hides the token', () => {
       const w = world();
       trust(w, NOTE);
-      const elsewhere = { GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: `url.https://user:${TOKEN}@github.com/Other/.insteadOf`, GIT_CONFIG_VALUE_0: 'ssh://git@github.com/Acme/' };
+      const elsewhere = { GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: `url.https://<URLCREDENTIALS:5>@github.com/Other/.insteadOf`, GIT_CONFIG_VALUE_0: 'ssh://git@github.com/Acme/' };
       const out = refused(w, ['--branch', 'fvs/t'], 'destination-rewritten', { env: { ...w.env, ...elsewhere } });
       nowhere(out, 'the refusal');
       assert.match(out.json.message, /url\.<replacement>\.insteadof would rewrite the recorded destination ssh:\/\/git@github\.com\/Acme\/proj\.git to https:\/\/github\.com \(another repository\);/);
@@ -1340,15 +1340,15 @@ describe('git configuration variables that the user trusted at init', () => {
 
     it('a record whose address has user information is not used, and the problem does not repeat it', () => {
       const w = world();
-      const problem = lib.recordProblem({ ...lib.destinationRecord(w.record), url: `https://user:${TOKEN}@github.com/Acme/proj.git` });
+      const problem = lib.recordProblem({ ...lib.destinationRecord(w.record), url: `https://<URLCREDENTIALS:3>@github.com/Acme/proj.git` });
       assert.match(String(problem), /user information/);
       nowhere(problem, 'the problem');
-      assert.equal(lib.destinationRecord({ ...w.record, url: `https://user:${TOKEN}@github.com/Acme/proj.git`, host: 'github.com' }).url, PLAIN, 'a record is made without it');
+      assert.equal(lib.destinationRecord({ ...w.record, url: `https://<URLCREDENTIALS:3>@github.com/Acme/proj.git`, host: 'github.com' }).url, PLAIN, 'a record is made without it');
     });
 
     // Only plain user information may be added. Git and curl end the host at "/", "?", "#" and a backslash, so a base such
-    // as http://host:1#@other:2/ looks like user information in front of other:2 and sends the request to host:1.
-    for (const [name, base] of [['a fragment', 'http://127.0.0.1:2#@127.0.0.1:1/'], ['a query', 'http://127.0.0.1:2?@127.0.0.1:1/'], ['a backslash', 'http://127.0.0.1:2\\@127.0.0.1:1/'], ['a path', 'http://127.0.0.1:2/x@127.0.0.1:1/']]) {
+    // as http://<URLCREDENTIALS:11>@other:2/ looks like user information in front of other:2 and sends the request to host:1.
+    for (const [name, base] of [['a fragment', 'http://<URLCREDENTIALS:6>@127.0.0.1:1/'], ['a query', 'http://<URLCREDENTIALS:12>@127.0.0.1:1/'], ['a backslash', 'http://<URLCREDENTIALS:13>@127.0.0.1:1/'], ['a path', 'http://127.0.0.1:2/x@127.0.0.1:1/']]) {
       it(`a rule whose added part holds ${name} is not user information: refused`, () => {
         const w = world({ record: { url: 'http://127.0.0.1:1/Acme/proj.git', host: '127.0.0.1' } });
         const rule = { GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: `url.${base}.insteadOf`, GIT_CONFIG_VALUE_0: 'http://127.0.0.1:1/' };
@@ -1371,7 +1371,7 @@ describe('git configuration variables that the user trusted at init', () => {
         const port = await new Promise((resolve, reject) => { child.once('error', reject); child.stdout.once('data', (data) => resolve(Number.parseInt(String(data), 10))); });
         const w = world({ record: { url: 'http://127.0.0.1:1/Acme/proj.git', host: '127.0.0.1' } });
         fs.writeFileSync(path.join(w.home, '.gitconfig'), '[credential]\n\thelper =\n');
-        const rule = { GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: `url.http://127.0.0.1:${port}#@127.0.0.1:1/.insteadOf`, GIT_CONFIG_VALUE_0: 'http://127.0.0.1:1/' };
+        const rule = { GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: `url.http://<URLCREDENTIALS:14>@127.0.0.1:1/.insteadOf`, GIT_CONFIG_VALUE_0: 'http://127.0.0.1:1/' };
         trust(w, rule);
         const env = { ...w.env, NO_PROXY: '127.0.0.1', no_proxy: '127.0.0.1', ...rule };
         spawnSync('git', ['-C', w.work, 'push', '-q', 'http://127.0.0.1:1/Acme/proj.git', 'refs/heads/fvs/t:refs/heads/fvs/t'], { encoding: 'utf8', env, timeout: 20000 });
@@ -1439,9 +1439,9 @@ describe('git configuration variables that the user trusted at init', () => {
       it('reads two spellings as one destination only for the same host and OWNER/REPO over https or ssh, in both directions', () => {
         const same = [
           [BASE_URL, 'git@github.com:Acme/proj'], [`${BASE_URL}.git`, 'ssh://git@github.com/Acme/proj'], ['ssh://git@github.com/Acme/proj', 'git@github.com:Acme/proj.git'],
-          [`https://user:${TOKEN}@github.com/Acme/proj`, BASE_URL], ['ssh://git@github.com:22/Acme/proj', 'git@github.com:Acme/proj'],
+          [`https://<URLCREDENTIALS:3>@github.com/Acme/proj`, BASE_URL], ['ssh://git@github.com:22/Acme/proj', 'git@github.com:Acme/proj'],
           ['https://github.com:443/Acme/proj', BASE_URL], ['HTTPS://GitHub.com/Acme/proj/', BASE_URL], ['ssh://deploy@github.com/Acme/proj', 'git@github.com:Acme/proj'],
-          ['http://127.0.0.1:8080/Acme/proj', `http://u:${TOKEN}@127.0.0.1:8080/Acme/proj.git`],
+          ['http://127.0.0.1:8080/Acme/proj', `http://<URLCREDENTIALS:15>@127.0.0.1:8080/Acme/proj.git`],
         ];
         for (const [a, b] of same) {
           assert.equal(lib.sameDestination(a, b), true, `${a} and ${b}`);
@@ -1452,7 +1452,7 @@ describe('git configuration variables that the user trusted at init', () => {
           'ext::ssh github.com/Acme/proj', 'ext::sh -c x%s', 'fd::7/Acme/proj', 'foo::bar', '/srv/git/Acme/proj', './Acme/proj', '../Acme/proj', 'C:\\Acme\\proj',
           'https://evil.test/Acme/proj', 'git@evil.test:Acme/proj', 'ssh://git@evil.test/Acme/proj', 'https://github.com/Other/proj', 'git@github.com:Acme/other.git', 'https://github.com/acme/proj',
           'https://github.com/Acme/proj/extra', 'https://github.com/Acme/proj?x=1', 'https://github.com/Acme/proj#x', 'https://github.com:8443/Acme/proj', 'ssh://git@github.com:2222/Acme/proj',
-          'https://github.com#@evil.test/Acme/proj', 'https://evil.test\\@github.com/Acme/proj', 'https://a@b@github.com/Acme/proj', 'ssh://user:pw@github.com/Acme/proj', '-oProxyCommand=x:Acme/proj',
+          'https://github.com#@evil.test/Acme/proj', 'https://evil.test\\@github.com/Acme/proj', 'https://a@b@github.com/Acme/proj', 'ssh://<URLCREDENTIALS:16>@github.com/Acme/proj', '-oProxyCommand=x:Acme/proj',
           'https://github.com./Acme/proj', 'https://github.com.evil.test/Acme/proj',
         ];
         for (const b of other) {
@@ -1548,7 +1548,7 @@ describe('git configuration variables that the user trusted at init', () => {
       const WRONG = 'WRONGCANARY';
       const noProxy = { NO_PROXY: '127.0.0.1', no_proxy: '127.0.0.1' };
       const recordAddress = (port) => `http://127.0.0.1:${port}/Acme/proj.git`;
-      const tokenAddress = (port, token = TOKEN) => `http://user:${token}@127.0.0.1:${port}/Acme/proj.git`;
+      const tokenAddress = (port, token = <KV:3> => `http://<URLCREDENTIALS:17>@127.0.0.1:${port}/Acme/proj.git`;
       async function withServer(body) {
         const served = path.join(BASE, `http-${counter++}`);
         const bare = path.join(served, 'Acme', 'proj.git');
@@ -1580,10 +1580,10 @@ describe('git configuration variables that the user trusted at init', () => {
       };
 
       it('secretsOf and hide take the password and the base64 of the pair, or the user part when there is no password, out of any string, whatever its length', () => {
-        const secrets = lib.secretsOf(`https://x-access-token:${TOKEN}@github.com/Acme/proj.git`);
-        const header = Buffer.from(`x-access-token:${TOKEN}`).toString('base64');
+        const secrets = lib.secretsOf(`https://<URLCREDENTIALS:18>@github.com/Acme/proj.git`);
+        const header = Buffer.from(`x-access-token:<KV:4>}`).toString('base64');
         for (const part of [TOKEN, header]) assert.ok(secrets.includes(part), part);
-        for (const label of [`x-access-token:${TOKEN}`, 'x-access-token']) assert.ok(!secrets.includes(label), `${label} is a label next to a password, not a secret`);
+        for (const label of [`x-access-token:<KV:4>}`, 'x-access-token']) assert.ok(!secrets.includes(label), `${label} is a label next to a password, not a secret`);
         const shown = lib.hide({ message: `could not read Password for 'https://${TOKEN}@github.com': ${TOKEN} / Authorization: Basic ${header} for x-access-token`, list: [`fatal: ${TOKEN}`], n: 3, none: null }, secrets);
         assert.ok(!JSON.stringify(shown).includes(TOKEN) && !JSON.stringify(shown).includes(header), JSON.stringify(shown));
         assert.match(shown.message, / for x-access-token$/, 'the label stays readable');
@@ -1595,12 +1595,12 @@ describe('git configuration variables that the user trusted at init', () => {
         assert.ok(user.includes(TOKEN) && user.includes(base64(`${TOKEN}:`)), 'with no password the user part is the token, and a header carries it with an empty password');
         const empty = lib.secretsOf(`https://${TOKEN}:@github.com/Acme/proj.git`);
         assert.ok(empty.includes(TOKEN), 'an empty password is no password');
-        const fixed = lib.secretsOf(`https://${TOKEN}:x-oauth-basic@github.com/Acme/proj.git`);
+        const fixed = lib.secretsOf(`https://<URLCREDENTIALS:19>@github.com/Acme/proj.git`);
         assert.ok(fixed.includes(TOKEN) && fixed.includes('x-oauth-basic'), 'GitHub\'s older form has the token as the user name and a fixed label as the password');
         assert.ok(lib.secretsOf('https://ab@github.com/Acme/proj.git').includes('ab'), 'a user name of two characters is a secret when it is the token');
         const noUser = lib.secretsOf('https://:pw@github.com/Acme/proj.git');
         assert.ok(noUser.includes('pw') && !noUser.includes(''), 'a password of two characters is one, and an empty user name is not');
-        assert.deepEqual(lib.secretsOf('https://u:p@github.com/Acme/proj.git').filter((text) => text.length === 1), ['p'], 'one character is a secret too, and only the password');
+        assert.deepEqual(lib.secretsOf('https://<URLCREDENTIALS:20>@github.com/Acme/proj.git').filter((text) => text.length === 1), ['p'], 'one character is a secret too, and only the password');
         assert.equal(lib.hide('table pw ab', ['pw', 'ab']), 't***le *** ***', 'a string is replaced wherever it occurs');
         assert.equal(lib.hide('a plain sentence', []), 'a plain sentence');
         assert.equal(lib.hide('a plain sentence', ['']), 'a plain sentence', 'an empty string is never replaced');
@@ -1611,20 +1611,20 @@ describe('git configuration variables that the user trusted at init', () => {
         const record = { url: 'https://github.com/Acme/proj.git', host: 'github.com', repo: 'Acme/proj' };
         const found = lib.locate(w.work, w.env);
         const held = (url) => { w.git('remote', 'set-url', 'origin', url); return lib.configuredAddress(found, record, w.env); };
-        assert.equal(held(`https://x-access-token:${TOKEN}@github.com/Acme/proj.git`), `https://x-access-token:${TOKEN}@github.com/Acme/proj.git`);
+        assert.equal(held(`https://<URLCREDENTIALS:18>@github.com/Acme/proj.git`), `https://<URLCREDENTIALS:18>@github.com/Acme/proj.git`);
         assert.equal(held(`https://${TOKEN}@github.com/Acme/proj`), `https://${TOKEN}@github.com/Acme/proj`, 'a token as the user name, with the same repository spelled without .git');
         assert.equal(held('https://github.com/Acme/proj.git'), null, 'no user information, nothing to use');
         assert.equal(held('git@github.com:Acme/proj.git'), null, 'the user name of an ssh address is not a token');
-        for (const other of [`https://u:${TOKEN}@evil.test/Acme/proj.git`, `https://u:${TOKEN}@github.com/Other/proj.git`, `http://u:${TOKEN}@github.com/Acme/proj.git`, `https://u:${TOKEN}@github.com:8443/Acme/proj.git`, `https://github.com#@evil.test/Acme/proj.git`, `https://u:${TOKEN}@github.com/Acme/proj/extra`, `file:///srv/Acme/proj`]) {
+        for (const other of [`https://<URLCREDENTIALS:21>@evil.test/Acme/proj.git`, `https://<URLCREDENTIALS:22>@github.com/Other/proj.git`, `http://<URLCREDENTIALS:23>@github.com/Acme/proj.git`, `https://<URLCREDENTIALS:24>@github.com:8443/Acme/proj.git`, `https://github.com#@evil.test/Acme/proj.git`, `https://<URLCREDENTIALS:22>@github.com/Acme/proj/extra`, `file:///srv/Acme/proj`]) {
           assert.equal(held(other), null, other);
         }
-        w.git('remote', 'set-url', 'origin', `https://u:${TOKEN}@github.com/Acme/proj.git`);
+        w.git('remote', 'set-url', 'origin', `https://<URLCREDENTIALS:22>@github.com/Acme/proj.git`);
         w.git('config', 'remote.origin.pushurl', 'https://github.com/Acme/proj.git');
         assert.equal(lib.configuredAddress(found, record, w.env), null, 'git pushes to the push URL of a remote, which holds none');
         w.git('config', '--unset-all', 'remote.origin.pushurl');
-        w.git('remote', 'add', 'copy', `https://u:${TOKEN}@github.com/Acme/proj.git`);
-        assert.equal(lib.configuredAddress(found, record, w.env), `https://u:${TOKEN}@github.com/Acme/proj.git`, 'two remotes with the same address are one address');
-        w.git('remote', 'add', 'another', `https://u:${WRONG}@github.com/Acme/proj.git`);
+        w.git('remote', 'add', 'copy', `https://<URLCREDENTIALS:22>@github.com/Acme/proj.git`);
+        assert.equal(lib.configuredAddress(found, record, w.env), `https://<URLCREDENTIALS:22>@github.com/Acme/proj.git`, 'two remotes with the same address are one address');
+        w.git('remote', 'add', 'another', `https://<URLCREDENTIALS:25>@github.com/Acme/proj.git`);
         assert.throws(() => lib.configuredAddress(found, record, w.env), (error) => error.code === 'remote-ambiguous' && !error.message.includes(TOKEN) && !error.message.includes(WRONG) && /another|copy|origin/.test(error.message));
       });
 
@@ -1683,12 +1683,12 @@ describe('git configuration variables that the user trusted at init', () => {
         });
       });
 
-      // The user name of an address is often the owner of the repository (https://acme:PAT@github.com/acme/proj). Taking it out of
+      // The user name of an address is often the owner of the repository (https://<URLCREDENTIALS:26>@github.com/acme/proj). Taking it out of
       // every string would turn the destination of the receipt into https://github.com/***/proj, so the command's own fields stay as they are.
       it('a user name that is also the owner leaves the receipt and the output as they are, and the token is still gone', { skip: !haveBackend && 'git http-backend is not installed' }, async () => {
         await withServer(async ({ port, refs }) => {
           const w = project(port);
-          w.git('remote', 'set-url', 'origin', `http://Acme:${TOKEN}@127.0.0.1:${port}/Acme/proj.git`);
+          w.git('remote', 'set-url', 'origin', `http://<URLCREDENTIALS:27>@127.0.0.1:${port}/Acme/proj.git`);
           const out = asProgram(w);
           assert.equal(out.status, 0, `${out.stdout}${out.stderr}`);
           const json = JSON.parse(out.stdout);
@@ -1713,9 +1713,9 @@ describe('git configuration variables that the user trusted at init', () => {
       // receipt still names the recorded ssh address.
       it('an ssh record with a remote that holds a token address over https: git is given the https address, and the receipt names the ssh one', () => {
         const w = world();
-        const held = `https://x-access-token:${TOKEN}@github.com/Acme/proj.git`;
+        const held = `https://<URLCREDENTIALS:18>@github.com/Acme/proj.git`;
         w.git('remote', 'add', 'sandbox', held);
-        w.git('config', 'url.ssh://git@github.com/.insteadOf', `https://x-access-token:${TOKEN}@github.com/`);
+        w.git('config', 'url.ssh://git@github.com/.insteadOf', `https://<URLCREDENTIALS:18>@github.com/`);
         assert.equal(lib.configuredAddress(lib.locate(w.work, w.env), lib.destinationRecord(w.record), w.env), held, 'the https address is the one found for the ssh record');
         const control = spawnSync('git', ['-C', w.work, 'push', '-q', held, 'refs/heads/fvs/t:refs/heads/fvs/t'], { encoding: 'utf8', env: w.env });
         assert.equal(control.status, 0, `the control: the rule carries a push of the https address to the same repository: ${control.stderr}`);
@@ -1779,8 +1779,8 @@ describe('git configuration variables that the user trusted at init', () => {
       it('an address for another repository or host is not used: the push goes to the recorded address, and the token is never sent', { skip: !haveBackend && 'git http-backend is not installed' }, async () => {
         await withServer(async ({ port, authLog, refs }) => {
           const w = project(port);
-          w.git('remote', 'set-url', 'origin', `http://user:${TOKEN}@127.0.0.1:${port}/Other/proj.git`);
-          w.git('remote', 'add', 'elsewhere', `http://user:${TOKEN}@localhost:${port}/Acme/proj.git`);
+          w.git('remote', 'set-url', 'origin', `http://<URLCREDENTIALS:28>@127.0.0.1:${port}/Other/proj.git`);
+          w.git('remote', 'add', 'elsewhere', `http://<URLCREDENTIALS:29>@localhost:${port}/Acme/proj.git`);
           const out = asProgram(w);
           assert.notEqual(out.status, 0, 'the recorded address has no token: the server turns it away');
           assert.equal(JSON.parse(out.stdout).usedConfiguredAddress, false);
@@ -1807,7 +1807,7 @@ describe('git configuration variables that the user trusted at init', () => {
 
       it('a rule that rewrites the address with the token elsewhere is refused, and the message hides the token', () => {
         const w = world({ record: { url: 'http://127.0.0.1:1/Acme/proj.git', host: '127.0.0.1' } });
-        const address = `http://user:${TOKEN}@127.0.0.1:1/Acme/proj.git`;
+        const address = `http://<URLCREDENTIALS:30>@127.0.0.1:1/Acme/proj.git`;
         w.git('remote', 'set-url', 'origin', address);
         w.git('config', `url.${w.wrong}.insteadOf`, address);
         assert.equal(spawnSync('git', ['-C', w.work, 'push', '-q', 'origin', 'refs/heads/fvs/t:refs/heads/fvs/t'], { env: w.env, encoding: 'utf8' }).status, 0);
@@ -1845,7 +1845,7 @@ describe('git configuration variables that the user trusted at init', () => {
       for (const kind of ['insteadOf', 'pushInsteadOf']) {
         it(`a ${kind} rule that adds user information is allowed, and what it adds is cleaned from a failed push`, () => {
           const w = dead();
-          w.git('config', `url.http://user:${NEW}@127.0.0.1:1/.${kind}`, 'http://127.0.0.1:1/');
+          w.git('config', `url.http://<URLCREDENTIALS:31>@127.0.0.1:1/.${kind}`, 'http://127.0.0.1:1/');
           const out = failedPush(w, `user:${NEW} ${NEW} ${base64Of(`user:${NEW}`)}`);
           holdsNone(w, out, [NEW, base64Of(`user:${NEW}`)]);
           const json = JSON.parse(out.stdout);
@@ -1856,8 +1856,8 @@ describe('git configuration variables that the user trusted at init', () => {
 
       it('a rule that turns the address of the remote into another one with user information: both are cleaned from a failed push', () => {
         const w = dead();
-        w.git('remote', 'set-url', 'origin', `http://user:${OLD}@127.0.0.1:1/Acme/proj.git`);
-        w.git('config', `url.http://user:${NEW}@127.0.0.1:1/.insteadOf`, `http://user:${OLD}@127.0.0.1:1/`);
+        w.git('remote', 'set-url', 'origin', `http://<URLCREDENTIALS:32>@127.0.0.1:1/Acme/proj.git`);
+        w.git('config', `url.http://<URLCREDENTIALS:31>@127.0.0.1:1/.insteadOf`, `http://<URLCREDENTIALS:32>@127.0.0.1:1/`);
         const out = failedPush(w, `${OLD} ${NEW} user:${OLD} user:${NEW} ${base64Of(`user:${OLD}`)} ${base64Of(`user:${NEW}`)}`);
         assert.equal(JSON.parse(out.stdout).usedConfiguredAddress, true, 'the remote holds the old address');
         holdsNone(w, out, [OLD, NEW, base64Of(`user:${OLD}`), base64Of(`user:${NEW}`)]);
@@ -1905,7 +1905,7 @@ describe('git configuration variables that the user trusted at init', () => {
       // the repository or a word such as git. The password goes, and the fields that the command fills in itself keep their owner.
       it('a user name next to a password stays readable in the messages of a failed push, and the password is cleaned', () => {
         const w = dead();
-        w.git('remote', 'set-url', 'origin', `http://Acme:${OLD}@127.0.0.1:1/Acme/proj.git`);
+        w.git('remote', 'set-url', 'origin', `http://<URLCREDENTIALS:33>@127.0.0.1:1/Acme/proj.git`);
         const out = failedPush(w, `Acme ${OLD}`);
         const json = JSON.parse(out.stdout);
         const entry = JSON.parse(fs.readFileSync(path.join(w.root, lib.LOG_FILE), 'utf8').trim().split('\n').at(-1));
@@ -1921,7 +1921,7 @@ describe('git configuration variables that the user trusted at init', () => {
 
       it('the user name git stays readable next to a password that is replaced, in git\'s words, in a refusal and in the receipt', () => {
         const w = dead();
-        w.git('remote', 'set-url', 'origin', `http://git:${OLD}@127.0.0.1:1/Acme/proj.git`);
+        w.git('remote', 'set-url', 'origin', `http://<URLCREDENTIALS:34>@127.0.0.1:1/Acme/proj.git`);
         const out = failedPush(w, `git ${OLD} git:${OLD} ${base64Of(`git:${OLD}`)}`);
         assert.match(JSON.parse(out.stdout).message, /denied for git \*\*\* git:\*\*\* \*\*\*\)/);
         assert.ok(out.stderr.includes('denied for git *** git:*** ***'), out.stderr);
@@ -1931,12 +1931,12 @@ describe('git configuration variables that the user trusted at init', () => {
         for (const text of [tip.stdout, tip.stderr]) assert.ok(!text.includes(OLD), 'the refusal holds no password');
       });
 
-      // With no password the user part is the token, so it is replaced like a password: alone, with an empty password, or next to the
+      // With no password the user part is the token, so it is replaced like a password: <KV:5>, with an empty password, or next to the
       // fixed password of GitHub's older form.
       for (const [name, address, secrets] of [
         ['a token as the user name with no password', `http://${NEW}@127.0.0.1:1/Acme/proj.git`, [NEW, base64Of(`${NEW}:`)]],
         ['a token as the user name with an empty password', `http://${NEW}:@127.0.0.1:1/Acme/proj.git`, [NEW, base64Of(`${NEW}:`)]],
-        ['a token as the user name next to x-oauth-basic', `http://${NEW}:x-oauth-basic@127.0.0.1:1/Acme/proj.git`, [NEW, base64Of(`${NEW}:x-oauth-basic`)]],
+        ['a token as the user name next to x-oauth-basic', `http://<URLCREDENTIALS:35>@127.0.0.1:1/Acme/proj.git`, [NEW, base64Of(`${NEW}:x-oauth-basic`)]],
       ]) {
         it(`${name} is cleaned from a failed push and from a refusal`, () => {
           const w = dead();
@@ -1954,7 +1954,7 @@ describe('git configuration variables that the user trusted at init', () => {
       for (const [name, address, secrets, kept] of [
         ['a short user name that is the token', 'http://u!@127.0.0.1:1/Acme/proj.git', ['u!'], []],
         ['a short password with no user name', 'http://:~p@127.0.0.1:1/Acme/proj.git', ['~p'], []],
-        ['a short password next to a user name, which stays readable', 'http://u!:~p@127.0.0.1:1/Acme/proj.git', ['~p', base64Of('u!:~p')], ['u!']],
+        ['a short password next to a user name, which stays readable', 'http://<URLCREDENTIALS:36>@127.0.0.1:1/Acme/proj.git', ['~p', base64Of('u!:~p')], ['u!']],
       ]) {
         it(`${name} is cleaned from a failed push, from a refusal and from the receipt`, () => {
           const w = dead();
@@ -2194,8 +2194,8 @@ describe('reading the porcelain output', () => {
 describe('reading a remote URL', () => {
   it('reads host and repository the way git does, and refuses forms that programs read differently', () => {
     assert.deepEqual(lib.parseRemoteUrl('git@github.com:Acme/proj.git'), { host: 'github.com', repo: 'Acme/proj' });
-    assert.deepEqual(lib.parseRemoteUrl('ssh://evil.test:x@github.com/Acme/proj'), { host: 'github.com', repo: 'Acme/proj' }, 'in a URL with a scheme, user:password@ is the user part');
-    assert.deepEqual(lib.parseRemoteUrl('https://user:tok@github.com/Acme/proj.git'), { host: 'github.com', repo: 'Acme/proj' });
+    assert.deepEqual(lib.parseRemoteUrl('ssh://<URLCREDENTIALS:37>@github.com/Acme/proj'), { host: 'github.com', repo: 'Acme/proj' }, 'in a URL with a scheme, user:password@ is the user part');
+    assert.deepEqual(lib.parseRemoteUrl('https://<URLCREDENTIALS:1>@github.com/Acme/proj.git'), { host: 'github.com', repo: 'Acme/proj' });
     for (const url of ['evil.test:x@github.com:Acme/proj', 'evil.test:x@github.com:Acme/proj.git', 'https://evil.test\\@github.com/Acme/proj', 'ssh://evil.test\\@github.com/Acme/proj',
       '-oProxyCommand=x@github.com:Acme/proj', '--upload-pack=x@github.com:Acme/proj', 'git@github.com:Acme/proj extra', 'git@github.com:Acme/proj\x00', 'git@github.com:Acme/pro\tj', 'https://a@evil.test@github.com/Acme/proj',
       '/srv/git/proj.git', 'file:///srv/git/Acme/proj', 'git@github.com:Acme/sub/proj.git', 'git@github.com:proj.git']) {

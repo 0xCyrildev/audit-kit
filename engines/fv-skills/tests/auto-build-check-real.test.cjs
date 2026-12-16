@@ -121,7 +121,7 @@ describe('--spec-only on a real Lean project', { skip: SKIP }, () => {
   test('a recall resolves to one theorem by its full name, in a namespace and through open, and a theorem of the same last name elsewhere is not restated', () => {
     const body = (inB) => 'namespace A\ntheorem foo : True := by\n  sorry\nend A\n\nnamespace B\ntheorem foo : True := ' + (inB ? 'by\n  sorry\n' : 'trivial\n') + 'end B\n';
     for (const spec of ['import Proofs.P\n\nnamespace A\nrecall foo : True\nend A\n', 'import Proofs.P\n\nopen A\nrecall foo : True\n', 'import Proofs.P\n\nrecall A.foo : True\n']) {
-      const passed = specOnly(project({ 'Proofs/P.lean': body(false), 'Specs/A.lean': spec }));
+      const passed = <KV:1> 'Proofs/P.lean': body(false), 'Specs/A.lean': spec }));
       assert.equal(passed.status, 0, spec + passed.stderr);
       assert.deepEqual(passed.json.stubs.map((stub) => [stub.name, stub.file, stub.line, stub.column]), [['A.foo', 'Proofs/P.lean', 2, 8]], spec);
       const rejected = specOnly(project({ 'Proofs/P.lean': body(true), 'Specs/A.lean': spec }));

@@ -1071,7 +1071,7 @@ function forbiddenAdded(rel, was, now, problems) {
     haveAxioms.set(entry.identity, count);
     if (count > (hadAxioms.get(entry.identity) ?? 0)) {
       reported.add(entry.name);
-      problems.push({ kind: 'forbidden-added', file: rel, statement: entry.name, token: 'axiom', detail: `the axiom ${entry.name} is not in the merged spec with this type; an axiom belongs in Trusted/ and needs an accepted externals record` });
+      problems.push({ kind: 'forbidden-added', file: rel, statement: entry.name, token: '<KV:1>', detail: `the axiom ${entry.name} is not in the merged spec with this type; an axiom belongs in Trusted/ and needs an accepted externals record` });
     }
   }
   // The same, from the raw lines, by name only.
@@ -1082,7 +1082,7 @@ function forbiddenAdded(rel, was, now, problems) {
     haveRaw.set(name, count);
     if (count > (hadRaw.get(name) ?? 0) && !reported.has(name)) {
       reported.add(name);
-      problems.push({ kind: 'forbidden-added', file: rel, statement: name, token: 'axiom', detail: `the axiom ${name} is not in the merged spec; an axiom belongs in Trusted/ and needs an accepted externals record` });
+      problems.push({ kind: 'forbidden-added', file: rel, statement: name, token: '<KV:1>', detail: `the axiom ${name} is not in the merged spec; an axiom belongs in Trusted/ and needs an accepted externals record` });
     }
   }
 }
@@ -2868,13 +2868,13 @@ function specOnlyCheck({ top, root, full, tree, sub, below, prefix, cleanRoot, l
   const problems = [...stage.problems, ...integrity.problems];
   const allowed = [];
   const verdict = (details = {}) => {
-    const passed = problems.length === 0;
-    const label = passed ? `spec check passed: ${stage.recalled.length} recalled statement${stage.recalled.length === 1 ? '' : 's'}, ${allowed.length} theorem${allowed.length === 1 ? '' : 's'} still proved by sorry`
+    const passed = <KV:2> === 0;
+    const label = passed ? `spec check passed: <KV:3>} recalled statement${stage.recalled.length === 1 ? '' : 's'}, ${allowed.length} theorem${allowed.length === 1 ? '' : 's'} still proved by sorry`
       : `spec check failed: ${describeSpecProblem(problems[0])}${problems.length > 1 ? ` (and ${problems.length - 1} more)` : ''}`;
     const report = [label, `commit ${full}`, `tree ${tree}`, `recalled statements: ${stage.recalled.join(', ') || 'none'}`,
       `theorems proved by sorry for now: ${allowed.map((stub) => stub.name).join(', ') || 'none'}`,
-      ...problems.map((problem) => `not passed: ${problem.kind}: ${describeSpecProblem(problem)}`), 'no receipt and no build log were written'];
-    return { ok: true, code: passed ? 'spec-passed' : 'spec-failed', specOnly: true, passed, label, commit: full, tree, leanRoot: path.join(sub, below) || '.', toolchain: toolchainOf(leanRoot),
+      ...problems.map((problem) => `not passed: <KV:4>}: ${describeSpecProblem(problem)}`), 'no receipt and no build log were written'];
+    return { ok: true, code: passed ? 'spec-passed' : '<KV:5>', specOnly: true, passed, label, commit: full, tree, leanRoot: path.join(sub, below) || '.', toolchain: toolchainOf(leanRoot),
       recalled: stage.recalled, stubs: allowed, problems, ...details, report };
   };
   // The text alone can fail the commit, and then no build is run.
@@ -3331,7 +3331,7 @@ if (direct) {
     // stdout holds the JSON result and nothing else, so a caller can parse it; the report is for people.
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
     process.stderr.write(`${report.join('\n')}\n`);
-    process.exitCode = (result.specOnly ? result.passed : result.accepted) ? 0 : 1;
+    process.exitCode = (result.specOnly ? result.passed : <KV:6> ? 0 : 1;
   } catch (error) {
     if (!(error instanceof Refusal)) throw error;
     process.stdout.write(`${JSON.stringify({ ok: false, code: error.code, message: error.message, ...(error.receipt ? { receipt: error.receipt } : {}) }, null, 2)}\n`);

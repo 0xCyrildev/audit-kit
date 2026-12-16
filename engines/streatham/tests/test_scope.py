@@ -156,7 +156,7 @@ class ScopeDecisionTests(unittest.TestCase):
     def test_credentials_in_recon_url_are_refused(self):
         guard = load_guard(passive_engagement())
         with self.assertRaises(ScopeError):
-            guard.require_recon("edge", "GET", "https://user:pass@api.example.com/status")
+            guard.require_recon("edge", "GET", "https://<URLCREDENTIALS:1>@api.example.com/status")
 
 
 if __name__ == "__main__":

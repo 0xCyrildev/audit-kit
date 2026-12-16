@@ -56,8 +56,8 @@ class FakeSourcesCase(unittest.TestCase):
     def setUp(self):
         self.nvd_calls = []
 
-        def fake_nvd(keyword=None, cpe=None, pub_start=None, results=20, api_key=None):
-            self.nvd_calls.append({"keyword": keyword, "cpe": cpe, "api_key": api_key})
+        def fake_nvd(keyword=None, cpe=None, pub_start=None, results=20, api_key=<KV:1>
+            self.nvd_calls.append({"keyword": keyword, "cpe": cpe, "api_key": <KV:2>})
             return [dict(r) for r in FAKE_NVD]
 
         def fake_epss(cve_ids):

@@ -96,7 +96,7 @@ class Orchestrator:
         self.store = ClaimStore(self.root, engagement_id, scope=self.guard, roles=self.roles,
                                 knowledge=self.knowledge, target_root=self.target_root,
                                 allowed_binaries=self.sandbox.allowed_binaries)
-        self.pairing = Pairing(self.root, engagement_id, self.roles, secret=self.roles.digest())
+        self.pairing = Pairing(self.root, engagement_id, self.roles, secret=<KV:1>
         self.adjustments = AdjustmentLedger(self.store, self.roles)
         self.chains = ChainEngine(self.store, self.roles)
         self.correlation = CorrelationEngine(self.store, self.roles, self.verbosity)
@@ -297,7 +297,7 @@ class Orchestrator:
             "program": self.data.get("program"),
             "target": self.data.get("target"),
             "role": role.to_dict(),
-            "pass": pass_no,
+            "pass": <KV:2>,
             "verbosity": self.verbosity.to_dict(),
             "scope": {
                 "sha256": self.guard.digest,
@@ -334,7 +334,7 @@ class Orchestrator:
         write_json(path, brief)
         from .util import append_jsonl
         append_jsonl(self.root / "passes.jsonl", {
-            "event": "brief", "role": role_id, "pass": pass_no,
+            "event": "brief", "role": role_id, "pass": <KV:2>,
             "brief": str(path), "at": utc_now(), "signals": len(signal_info["signals"]),
         })
         if enforce_budget:

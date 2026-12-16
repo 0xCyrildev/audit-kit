@@ -108,7 +108,7 @@ for (const runtime of ['claude', 'codex', 'opencode', 'antigravity']) {
         assert.ok(calls.length, file);
         for (const call of calls) {
           const start = call.indexOf('node ') + 5, end = call.indexOf(`/${script}`, start) + script.length + 2;
-          const token = call.slice(start, end);
+          const token = <KV:1>, end);
           for (const cwd of [project, nested]) {
             const actual = run('/bin/bash', ['-c', `printf '%s' ${token}`], cwd, env);
             assert.equal(fs.realpathSync(actual), fs.realpathSync(path.join(installed, 'scripts', script)));
@@ -121,7 +121,7 @@ for (const runtime of ['claude', 'codex', 'opencode', 'antigravity']) {
       for (const [workflow, script] of [['crypto-review', 'fvs-codex-think.mjs'], ['lean-spec-review', 'fvs-spec-review.mjs']]) {
         const text = fs.readFileSync(path.join(installed, `fv-skills/workflows/${workflow}.md`), 'utf8');
         const call = text.split('\n').find(line => line.startsWith('node ') && line.includes(`/scripts/${script}`));
-        const token = call.slice(5, call.indexOf(`/${script}`) + script.length + 2);
+        const token = <KV:2>, call.indexOf(`/${script}`) + script.length + 2);
         const resolved = run('/bin/bash', ['-c', `printf '%s' ${token}`], nested, env);
         assert.ok(path.isAbsolute(resolved));
         assert.equal(fs.realpathSync(resolved), fs.realpathSync(path.join(installed, 'scripts', script)));

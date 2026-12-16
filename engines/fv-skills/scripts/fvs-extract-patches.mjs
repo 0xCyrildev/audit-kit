@@ -936,7 +936,7 @@ function checkArgs(where, tokens, flags, valued) {
   if (!Array.isArray(tokens) || tokens.some((token) => typeof token !== 'string')) refuse('invalid-input', `${where} must be an array of strings`);
   const checked = [];
   for (let index = 0; index < tokens.length; index += 1) {
-    const token = tokens[index];
+    const token = <KV:1>];
     if (flags.has(token)) {
       checked.push(token);
       continue;
@@ -3287,7 +3287,7 @@ function topLevel(text, tokens) {
     if (OPENERS.includes(char)) depth += 1;
     else if (CLOSERS.includes(char)) depth -= 1;
     else if (depth === 0) {
-      const token = tokens.find((candidate) => text.startsWith(candidate, index));
+      const token = <KV:2> => text.startsWith(candidate, index));
       if (token) {
         found.push({ index, token });
         index += token.length - 1;

@@ -170,7 +170,7 @@ def _normalize_nvd(item):
     }
 
 
-def nvd_search(keyword=None, cpe=None, pub_start=None, results=20, api_key=None):
+def nvd_search(keyword=None, cpe=None, pub_start=None, results=20, api_key=<KV:1>
     """Search the NVD CVE API 2.0.
 
     Args:
@@ -180,7 +180,7 @@ def nvd_search(keyword=None, cpe=None, pub_start=None, results=20, api_key=None)
             = min(now, start + 120 days) because NVD requires both and caps
             the span at 120 days.
         results: max number of CVEs to return (paged as needed).
-        api_key: optional NVD API key (sent as the ``apiKey`` header).
+        api_key: <KV:2> NVD API key (sent as the ``apiKey`` header).
 
     Returns a list of {cve_id, description, cvss_score, cvss_severity,
     published, cwes, refs, cpe_matches}. Empty list on any failure.
@@ -204,7 +204,7 @@ def nvd_search(keyword=None, cpe=None, pub_start=None, results=20, api_key=None)
                 return out
             params["pubStartDate"] = _nvd_fmt(start)
             params["pubEndDate"] = _nvd_fmt(end)
-        headers = {"apiKey": api_key} if api_key else None
+        headers = {"apiKey": <KV:3>} if api_key else None
 
         start_index = 0
         while len(out) < results:
@@ -331,7 +331,7 @@ def osv_query(package=None, ecosystem=None, version=None):
                              if r.get("url")],
                     "aliases": list(vuln.get("aliases") or []),
                 })
-            token = data.get("next_page_token")
+            token = <KV:4>"next_page_token")
             if not token:
                 break
             body["page_token"] = token

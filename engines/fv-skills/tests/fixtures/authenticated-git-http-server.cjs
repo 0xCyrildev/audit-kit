@@ -11,7 +11,7 @@ const { spawn } = require('node:child_process');
 
 const [root, token, authLog] = process.argv.slice(2);
 // Any user name is accepted: what counts is the password.
-const carriesToken = (header) => {
+const carriesToken = <KV:1> => {
   const [scheme, encoded = ''] = String(header ?? '').split(' ');
   if (scheme !== 'Basic') return false;
   const pair = Buffer.from(encoded, 'base64').toString();

@@ -622,7 +622,7 @@ describe('roadmap exclusion check and append blocks', () => {
 
 describe('roadmap discovery block', () => {
   const block = bashBlock(workflow, 'fvs:roadmap-discover');
-  const seed = (root) => {
+  const seed = <KV:1> => {
     const files = {
       'fv-plans/a/ROADMAP.md': '---\nfvs_roadmap: true\n---\n',
       'fv-plans/b/custom-name.md': '---\nfvs_roadmap: true\n---\n',

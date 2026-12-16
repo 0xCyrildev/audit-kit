@@ -83,7 +83,7 @@ TRUFFLEHOG_JSONL = "\n".join([
     }),
     json.dumps({
         "DetectorName": "GenericApiKey",
-        "Raw": "sk_live_SUPERSECRETTOKEN",
+        "Raw": "<STRIPE:1>",
         "Verified": False,
         "SourceMetadata": {"Data": {"Filesystem": {"file": "/srv/app/.env"}}},
     }),
@@ -220,9 +220,9 @@ class TestTrufflehog(_Base):
         result = trufflehog.parse(self._write(TRUFFLEHOG_JSONL, ".jsonl"))
         self._assert_shape(result)
         ids = {n["id"]: n for n in result["nodes"]}
-        self.assertIn("finding:secret:AWS:1", ids)
-        self.assertIn("finding:secret:GenericApiKey:2", ids)
-        f = ids["finding:secret:AWS:1"]
+        self.assertIn("finding:secret:<KV:1>", ids)
+        self.assertIn("finding:secret:<KV:2>", ids)
+        f = ids["finding:secret:<KV:1>"]
         self.assertEqual(f["type"], "finding")
         self.assertEqual(f["props"]["severity"], "high")
         self.assertEqual(f["props"]["status"], "unconfirmed")
@@ -230,12 +230,12 @@ class TestTrufflehog(_Base):
         self.assertIn("REDACTED", f["props"]["evidence"])
         self.assertEqual(f["source_tool"], "trufflehog")
         # affects edge to the repo endpoint.
-        self.assertIn({"source": "finding:secret:AWS:1",
+        self.assertIn({"source": "finding:secret:<KV:1>",
                        "target": "endpoint:https://github.com/acme/app",
                        "rel": "affects"},
                       result["edges"])
         # Second finding links to the file path.
-        self.assertIn({"source": "finding:secret:GenericApiKey:2",
+        self.assertIn({"source": "finding:secret:<KV:2>",
                        "target": "endpoint:/srv/app/.env", "rel": "affects"},
                       result["edges"])
         self._merge_ok(result)
@@ -245,7 +245,7 @@ class TestTrufflehog(_Base):
         result = trufflehog.parse(self._write(TRUFFLEHOG_JSONL, ".jsonl"))
         blob = json.dumps(result)
         self.assertNotIn(RAW_SECRET, blob)
-        self.assertNotIn("sk_live_SUPERSECRETTOKEN", blob)
+        self.assertNotIn("<STRIPE:1>", blob)
         for node in result["nodes"]:
             for v in node["props"].values():
                 self.assertNotIn(RAW_SECRET, str(v))

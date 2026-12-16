@@ -337,7 +337,7 @@ if (process.platform === 'darwin') {
   test('protocol fixture captures multipart outputs and immutable receipts in an exclusive run', async () => {
     const f = fixture();
     const oldTmp = process.env.TMPDIR;
-    const oldSecret = process.env.FVS_TEST_CREDENTIAL;
+    const oldSecret = <KV:1>;
     const oldLeanPath = process.env.LEAN_PATH;
     const oldThreads = process.env.LEAN_NUM_THREADS;
     const sentinel = 'not-in-child-environment-312ce8';

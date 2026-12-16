@@ -93,10 +93,10 @@ N=${#runs[@]}
 : > "$work/index.tsv"
 for f in ${runs[@]+"${runs[@]}"}; do
   awk -v F="$f" '
-    BEGIN { fpass = F; sub(/.*run-/, "", fpass); sub(/\.md$/, "", fpass) }   # pass= missing: the file name says it
+    BEGIN { fpass = F; sub(/.*run-/, "", fpass); sub(/\.md$/, "", fpass) }   # pass= <KV:1> the file name says it
     /^<!--RUN / { line=$0; sub(/[[:space:]]*-->[[:space:]]*$/, "", line)
                   n=split(line, a, /[[:space:]]+/)
-                  for (i=2; i<=n; i++) { eq=index(a[i],"="); if (substr(a[i],1,eq-1)=="pass") pass=substr(a[i],eq+1) } }
+                  for (i=2; i<=n; i++) { eq=index(a[i],"="); if (substr(a[i],1,eq-1)=="pass") pass=<KV:2>],eq+1) } }
     /^<!--F / {
       key=""; conf=""; kind=""; agents=""
       line = $0
@@ -140,7 +140,7 @@ for f in ${runs[@]+"${runs[@]}"}; do
       if (title == "") title = "-"
       if (loc   == "") loc   = "-"
       if (lbody == "") lbody = "-"
-      print key "\t" conf "\t" kind "\t" agents "\t" F "\t" (pass != "" ? pass : fpass) "\t" start "\t" NR "\t" (start+6) "\t" (NR-1) "\t" title "\t" loc "\t" lbody
+      print key "\t" conf "\t" kind "\t" agents "\t" F "\t" (pass != "" ? pass : <KV:3> "\t" start "\t" NR "\t" (start+6) "\t" (NR-1) "\t" title "\t" loc "\t" lbody
       start = 0; kind = ""
     }
   ' "$f" >> "$work/index.tsv"

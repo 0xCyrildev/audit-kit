@@ -36,6 +36,8 @@ ENGINES = {
     "rouge-kali-oxjade": HOME / "rouge-kali-oxjade",
     "pashov-skills": HOME / "audit" / "pashov-skills",
     "fv-skills": HOME / "audit" / "fv-skills",
+    "triage-skill": HOME / "audit" / "triage-skill",
+    "artex": HOME / "audit" / "artex",
     "streatham": HOME / "streatham",
     "hunt": HUNT,
 }
@@ -101,6 +103,28 @@ def cmd_bundle(args) -> int:
 
 def cmd_run(args) -> int:
     return run_audit.main([args.target, "--out", args.out, "--intensity", args.intensity])
+
+
+def cmd_triage(args) -> int:
+    import shutil
+    dest = Path(args.engagement).expanduser() / "triage"
+    dest.mkdir(parents=True, exist_ok=True)
+    src = ENGINES["triage-skill"] / "SKILL.md"
+    if not src.is_file():
+        print(f"triage skill not found at {src}", file=sys.stderr)
+        return 2
+    shutil.copy2(src, dest / "SKILL.md")
+    (dest / "BRIEF.md").write_text(
+        "# Triage brief\n\n"
+        "Run the red-team-triage skill (triage/SKILL.md) over every report in this engagement.\n"
+        "Doctrine: a report is a set of claims, not facts. Each claim ends PROVEN, DISPROVEN\n"
+        "or UNPROVEN, with an artifact for every sentence. Cross-check against Streatham's\n"
+        "claim store before adjudicating severity or dedupe.\n\n"
+        "ARTEX exploration graph reference (for asset/traffic provenance):\n"
+        "- engines/artex/db/exploration.go\n"
+        "- engines/artex/web/src/components/exploration-graph.tsx\n")
+    print(dest / "SKILL.md")
+    return 0
 
 
 def cmd_package(args) -> int:
@@ -186,6 +210,10 @@ def main(argv=None) -> int:
     p.add_argument("--out", required=True)
     p.add_argument("--intensity", choices=["standard", "intense", "max"], default="max")
     p.set_defaults(func=cmd_run)
+
+    p = sub.add_parser("triage", help="stage the red-team triage skill into an engagement")
+    p.add_argument("--engagement", required=True)
+    p.set_defaults(func=cmd_triage)
 
     p = sub.add_parser("package", help="zip one engagement")
     p.add_argument("--engagement", required=True)

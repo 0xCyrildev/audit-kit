@@ -32,7 +32,7 @@ const SITES = {
   'fv-skills/workflows/model-external.md': 2,
 };
 
-describe('Fresh child per pass: delegated loop sites', () => {
+describe('Fresh child per pass: <KV:1> loop sites', () => {
   for (const [file, count] of Object.entries(SITES)) {
     it(`${file} states the rule at each delegated loop site`, () => {
       assert.equal(flat(file).split(RULE).length - 1, count);

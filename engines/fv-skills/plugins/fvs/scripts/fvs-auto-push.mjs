@@ -68,7 +68,7 @@ export const CONTRACT = {
     'ssh and other transport wrappers (GIT_SSH_COMMAND, core.sshCommand, proxy and remote helpers): the command cannot tell where one of them sends the push.',
     'Credential helpers.',
     'The git configuration variables whose names you trusted at init, the way you trust your own git configuration files: whatever value they have when the command runs is used for the checks and for the push.',
-    'The address that a remote of the repository holds with user information (a token) for the recorded host and OWNER/REPO, such as https://x-access-token:TOKEN@github.com/OWNER/REPO in origin: when there is exactly one, the push goes to it, after the same host, repository and rewrite checks, so the token in your own git configuration keeps working. The record, the messages and the receipt never show the token, and the command removes the secret of such an address (its password, or its user part when it has no password) and of every address that a rewrite rule makes of it from what git prints and from its own messages, whatever its length. As with any git push, the address and its token are visible in the process arguments of the local machine while git runs.',
+    'The address that a remote of the repository holds with user information (a token) for the recorded host and OWNER/REPO, such as https://<URLCREDENTIALS:1>@github.com/OWNER/REPO in origin: when there is exactly one, the push goes to it, after the same host, repository and rewrite checks, so the token in your own git configuration keeps working. The record, the messages and the receipt never show the token, and the command removes the secret of such an address (its password, or its user part when it has no password) and of every address that a rewrite rule makes of it from what git prints and from its own messages, whatever its length. As with any git push, the address and its token are visible in the process arguments of the local machine while git runs.',
     'URL rewrite rules: a rule that is added or changed after the command checks and before it connects is not caught.',
     'The record file and FVS itself: anything that runs as your user can edit the record, the script and the permission rule, and so change where the command pushes or what it checks.',
     'The git program found on PATH.',
@@ -80,7 +80,7 @@ export const contractText = () => `The push command is ${CONTRACT.kind}. ${CONTR
 
 // ---- the destination URL ------------------------------------------------------------------------------------
 
-// User information in an http or https address (https://user:token@host/...) is a credential: a token can sit in the
+// User information in an http or https address (https://<URLCREDENTIALS:2>@host/...) is a credential: a token can sit in the
 // address of the remote, or reach git through a rewrite rule that a sandbox injects. The destination is the host and
 // OWNER/REPO, so the address is recorded without the user part, and a message that has to name an address shows it
 // without that part too. The user name of an ssh address (git@host) is not a secret and stays.
@@ -96,7 +96,7 @@ const repoOf = (pathPart) => {
 
 // The scheme, host, port and OWNER/REPO of an address, read the strict way, or null when any part is unusual. It is how
 // a rewrite rule is judged: whether two spellings are one destination. Git and curl end the host at "/", "?", "#" and a
-// backslash, so in http://host:1#@other:2/ the request goes to host:1, and such an address is null here, not user
+// backslash, so in http://<URLCREDENTIALS:3>@other:2/ the request goes to host:1, and such an address is null here, not user
 // information for other:2. The user part must be plain (no "/", "?", "#", "\" or "@"), is not part of the result, and
 // has no ":" in an ssh address. The forms are https://, http://, ssh:// and the scp-like git@host:OWNER/REPO.
 // A port is null when it is absent or the default of the scheme.
@@ -307,7 +307,7 @@ export function rewriteProblem(where, url, env) {
   return null;
 }
 
-// A sandbox often clones with a token in the address of the remote (https://x-access-token:TOKEN@host/OWNER/REPO). The
+// A sandbox often clones with a token in the address of the remote (https://<URLCREDENTIALS:4>@host/OWNER/REPO). The
 // record holds that address without it, so the push uses the address the repository itself holds when it is an http or
 // https address with user information for the recorded host and OWNER/REPO (`sameDestination`), and the token in the
 // user's own configuration keeps working. A remote with push URLs is read through them only, as git does. Returns that
@@ -336,16 +336,16 @@ export function configuredAddress(where, record, env) {
 // What must not appear in an output of the command when a push used an address with user information. With a password,
 // the password (also percent-decoded) and the base64 of the pair that an Authorization header carries: the user name is a
 // label such as x-access-token or oauth2, and stays readable in text. Without a password the user part is the token, so
-// it is secret, with the base64 of "user:" that a header carries. GitHub's older form TOKEN:x-oauth-basic puts the token in
+// it is secret, with the base64 of "user:" that a header carries. GitHub's older form TOKEN:<KV:1> puts the token in
 // the user name next to a fixed label, so that password counts as none. Every secret is replaced whatever its length, and
 // only an empty one is left out. An address itself always shows as https://***@host/... (see `scrub`).
-const FIXED_PASSWORD = /^x-oauth-basic$/i;
+const FIXED_PASSWORD = <KV:2>;
 export function secretsOf(url) {
   const info = /^https?:\/\/([^/?#@]+)@/i.exec(String(url))?.[1];
   if (!info) return [];
   const decode = (text) => { try { return decodeURIComponent(text); } catch { return text; } };
   const [user, ...rest] = info.split(':');
-  const password = rest.join(':');
+  const password = <KV:3>':');
   const base64 = (text) => Buffer.from(text).toString('base64');
   const labelled = password !== '' && !FIXED_PASSWORD.test(password);
   const found = new Set([base64(decode(info)), base64(`${decode(user)}:${decode(password)}`), password, decode(password), ...(labelled ? [] : [user, decode(user)])]);

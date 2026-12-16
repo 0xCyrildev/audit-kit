@@ -89,7 +89,7 @@ def main(argv=None) -> int:
         for service in services:
             print("  %s  %s" % (service.get("id"), (service.get("props") or {}).get("product", "")))
         return 0
-    result = enrich.enrich_graph(graph, api_key=args.api_key, min_cvss=args.min_cvss)
+    result = enrich.enrich_graph(graph, api_key=<KV:1>, min_cvss=args.min_cvss)
     print_summary(result)
     if not result["nodes"]:
         print("0 CVEs (no network / sources unreachable)")

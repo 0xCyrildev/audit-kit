@@ -6,7 +6,7 @@ Each line is one secret finding. trufflehog records look like::
      "SourceMetadata": {"Data": {"Git": {"repository": "https://github.com/x/y",
        "file": "config.py", "line": 42}}}}
 
-Emits one finding node per secret (id "finding:secret:<detector>:<n>") with
+Emits one finding node per secret (id "finding:secret:<KV:1>") with
 severity "high", status "unconfirmed", cwe "CWE-798" (hard-coded credentials),
 and a REDACTED/truncated locator as evidence. The raw secret value is NEVER
 stored anywhere in the graph. When the source location is determinable, an
@@ -78,7 +78,7 @@ def parse(path):
             detector_id = str(detector).strip().replace(":", "_").replace(" ", "_") or "unknown"
 
             n += 1
-            finding_id = "finding:secret:%s:%s" % (detector_id, n)
+            finding_id = "finding:secret:<KV:2>" % (detector_id, n)
 
             repo, f, line_no = _source_location(rec)
 

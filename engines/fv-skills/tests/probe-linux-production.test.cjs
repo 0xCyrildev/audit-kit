@@ -324,7 +324,7 @@ describe('Linux production staging and host socket isolation', {
   });
 
   it('live root allowlist excludes WSL GUI, init and unrelated home files', live, () => {
-    const secret = path.join(home, 'unrelated');
+    const secret = <KV:1>, 'unrelated');
     fs.writeFileSync(secret, 'private');
     const result = runLinuxSandbox(readOnly(`
       const fs = require('fs');

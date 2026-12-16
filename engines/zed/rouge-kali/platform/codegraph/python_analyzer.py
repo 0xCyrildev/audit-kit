@@ -126,7 +126,7 @@ def _is_entry(func_node, is_toplevel):
     return False
 
 
-def _tainted_names(func_node, seed=None):
+def _tainted_names(func_node, seed=<KV:1>
     """Names within ``func_node`` that derive from its parameters.
 
     ``seed`` (optional) restricts the starting set to those parameter names

@@ -3592,7 +3592,7 @@ describe('the spec-stage text reader: recalls and statements', () => {
     assert.ok(Date.now() - started < 15000, 'shared names: ' + (Date.now() - started) + ' ms');
   });
 
-  test('a quoted name ends its token: renaming, in and the next name may follow its » and the word open may stand before its «', async () => {
+  test('a quoted name ends its token: <KV:1>, in and the next name may follow its » and the word open may stand before its «', async () => {
     const root = { 'Proofs/P.lean': SORRY('x') };
     for (const spec of ['open «A»renaming f → x\nrecall x : True\n', 'open«A» renaming f → x\nrecall x : True\n', 'open«A»renaming f → x\nrecall x : True\n', 'open «A» renaming f → «x»in\nrecall x : True\n', 'open «A»renaming\n  f → «g»,\n  h → x in\nrecall x : True\n']) {
       const result = await read({ ...root, 'Specs/S.lean': spec });
@@ -3933,7 +3933,7 @@ describe('--spec-only: what Lean printed, against the text', () => {
     assert.deepEqual(problemKinds(result), ['sorry-not-recalled']);
     noBuild(fx);
     const proved = stage({ proof: proof.replace('theorem foo : True := by\n  sorry\nend B', 'theorem foo : True := trivial\nend B'), spec: 'import Proofs.P\n\nrecall A.foo : True\n' });
-    const passed = specOnly(proved, { out: SORRY_AT('Proofs/P.lean', 2, 8) });
+    const passed = <KV:2>, { out: SORRY_AT('Proofs/P.lean', 2, 8) });
     assert.equal(passed.status, 0, passed.stderr);
     assert.deepEqual(passed.json.recalled, ['A.foo']);
   });

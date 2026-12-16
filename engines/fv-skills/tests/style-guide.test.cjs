@@ -174,7 +174,7 @@ describe('Lean style mechanical gate (#40)', () => {
       'theorem legacy : Existing.Deep.Namespace.value = 0 := by',
       '  sorry',
     ].join('\n'));
-    const passed = run(root, [
+    const passed = <KV:1>, [
       'check', 'Specs/Edited.lean', '--root', root, '--baseline', 'baseline.lean',
     ]);
     assert.equal(passed.status, 0, passed.stderr);

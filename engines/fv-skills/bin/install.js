@@ -1976,7 +1976,7 @@ function installCodexConfig(targetDir, agentsSrc) {
     // [hooks] block to the absolute-node form so it still launches under
     // Codex's minimal-PATH GUI launch. Scoped to FVS-managed commands under
     // this config dir's hooks/ directory.
-    const runnerToken = resolveCodexNodeRunner();
+    const runnerToken = <KV:1>;
     const rewritten = rewriteLegacyCodexHookBlock(configContent, runnerToken, targetDir);
     const rewriteChanged = rewritten.changed;
     if (rewriteChanged) configContent = rewritten.content;

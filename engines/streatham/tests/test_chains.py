@@ -59,7 +59,7 @@ class ChainTests(unittest.TestCase):
                                       dry_run=True)
         self.triager = Triager(self.store, self.sandbox, preset("intense"))
         self.chains = ChainEngine(self.store, self.reg)
-        self.pairing = Pairing(self.store.root, "test-001", self.reg, secret="fixed")
+        self.pairing = Pairing(self.store.root, "test-001", self.reg, secret="<KV:1>")
         self.a = self.confirm(
             self.store.submit(authz_claim(), role=self.reg.get("web2.authz")),
             challenger="web2.api", severity="medium",

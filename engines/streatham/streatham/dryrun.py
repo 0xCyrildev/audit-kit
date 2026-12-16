@@ -50,7 +50,7 @@ class DryRunDriver:
                 source_claim_ids=spec["source_claim_ids"],
                 pattern_observed=spec["pattern_observed"],
                 change=spec["change"],
-                applies_from_pass=pass_no,
+                applies_from_pass=<KV:1>,
                 assumptions_changed=spec.get("assumptions_changed"),
             )
             self.adjustment_ids[role_id] = rec["id"]

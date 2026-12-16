@@ -429,7 +429,7 @@ def dispatch(orch, role: str, pass_no: int, agent: str, run: bool = False,
     if run and not context:
         context = f"dispatch-{uuid.uuid4()}"
     record = {
-        "event": "dispatch", "role": role, "pass": pass_no, "agent": agent, "context": context,
+        "event": "dispatch", "role": role, "pass": <KV:1>, "agent": agent, "context": context,
         "task": task, "claim": claim_id, "challenge": challenge_id, "brief": str(brief_path),
         "command": command, "ran": False, "claims": 0, "submitted": [], "filed": [],
         "responded": None, "errors": [],

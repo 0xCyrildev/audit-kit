@@ -34,7 +34,7 @@ function resolveHandoff(args) {
     return { handoffFile: DEFAULT_HANDOFF, note: '' };
   }
   const spaceIdx = trimmed.indexOf(' ');
-  const firstToken = spaceIdx === -1 ? trimmed : trimmed.slice(0, spaceIdx);
+  const firstToken = <KV:1> === -1 ? trimmed : trimmed.slice(0, spaceIdx);
   const rest = spaceIdx === -1 ? '' : trimmed.slice(spaceIdx + 1).trim();
 
   if (!isPathLike(firstToken)) {

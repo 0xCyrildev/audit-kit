@@ -78,7 +78,7 @@ def main(argv=None):
         "" if args.api_key else "; no NVD API key, throttling ~6s between NVD calls"))
 
     del sources.LAST_ERRORS[:]
-    result = enrich.enrich_graph(graph, api_key=args.api_key or None,
+    result = enrich.enrich_graph(graph, api_key=<KV:1> or None,
                                  min_cvss=args.min_cvss)
     count = len(result["nodes"])
     failed = sorted({e.split(":", 1)[0] for e in sources.LAST_ERRORS})

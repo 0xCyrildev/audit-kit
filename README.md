@@ -34,6 +34,7 @@ make status                        # engines and sandbox images
 make plan TARGET=/path/to/target    # routing only
 make formal TARGET=... OUT=...      # formal-verification staging
 make differential TARGET=... OUT=... REFERENCE="cmd-a" CANDIDATE="cmd-b"
+pipeline/bin/audit.py triage --engagement engagements/x   # stage the triage skill
 ```
 
 ## What a hunt does
@@ -68,6 +69,8 @@ engines/
   zen/               Solidity audit methodology
   zed/               offensive security engine + playbooks
   fv-skills/         Lean 4 formal verification
+  triage-skill/      red-team triage methodology (claims, verdicts, severity, dedupe)
+  artex/             autonomous pentest platform - exploration graph + coverage tracking
 engagements/         your engagements (gitignored)
 Makefile             hunt / plan / formal / differential / package
 toolchain.json       engine locations and mode

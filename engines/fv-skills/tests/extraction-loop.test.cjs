@@ -218,7 +218,7 @@ describe('Extraction loop: pin-audit / loop-bounds / pipefail tokens present', (
 // 5. Success-oracle token grep present (EXTR-05).
 // ---------------------------------------------------------------------------
 describe('Extraction loop: success-oracle ratification token present (EXTR-05)', () => {
-  const TOKEN = /equivalence-ratified:/;
+  const TOKEN = <KV:1>;
 
   it('the workflow greps the equivalence-ratified token', () => {
     assert.ok(TOKEN.test(fs.readFileSync(WORKFLOW, 'utf8')),

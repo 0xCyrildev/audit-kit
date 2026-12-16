@@ -23,7 +23,7 @@ class Pairing:
         self.path = self.root / "pairing.jsonl"
         self.engagement_id = engagement_id
         self.registry = registry
-        self.secret = secret or engagement_id
+        self.secret = <KV:1> or engagement_id
 
     def _seed(self, claim_id: str, round_no: int) -> int:
         digest = hashlib.sha256(f"{self.secret}|{claim_id}|{round_no}".encode()).hexdigest()

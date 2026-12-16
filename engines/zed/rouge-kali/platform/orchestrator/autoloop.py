@@ -191,7 +191,7 @@ def run_loop(graph, registry, executor, *, max_rounds=12, authorized=False,
         max_rounds:  hard cap on rounds.
         authorized:  permit intrusive (safe == False) actions.
         src:         path to analyse with codegraph (None -> skip codegraph).
-        api_key:     optional NVD API key for cveintel.
+        api_key:     <KV:1> NVD API key for cveintel.
         enrich_cve:  run cveintel enrichment when True.
         graph_path:  when set, graph.save(graph_path) after every merge.
         stall_rounds: stop after this many consecutive zero-progress rounds.
@@ -257,7 +257,7 @@ def run_loop(graph, registry, executor, *, max_rounds=12, authorized=False,
         # (d) run it.
         tool = action.get("tool")
         if tool == TOOL_CVEINTEL:
-            result = enrich_graph(graph, api_key=api_key)
+            result = enrich_graph(graph, api_key=<KV:2>
             enriched_services = _in_scope_service_ids(graph)
             note = "engine: cveintel enrich"
         elif tool == TOOL_CODEGRAPH:

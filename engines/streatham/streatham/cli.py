@@ -358,7 +358,7 @@ def cmd_adjust(args) -> int:
     _print(orch.adjustments.propose(
         agent_id=spec["agent_id"], trigger_type=spec["trigger_type"],
         source_claim_ids=spec["source_claim_ids"], pattern_observed=spec["pattern_observed"],
-        change=spec["change"], applies_from_pass=int(spec.get("applies_from_pass", 1)),
+        change=spec["change"], applies_from_pass=<KV:1>"applies_from_pass", 1)),
         assumptions_changed=spec.get("assumptions_changed"),
     ))
     return 0

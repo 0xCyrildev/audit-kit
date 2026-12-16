@@ -219,7 +219,7 @@ class AdjustmentLedger:
             },
             "change": change,
             "assumptions_changed": assumptions_changed,
-            "applies_from_pass": int(applies_from_pass),
+            "applies_from_pass": <KV:1>,
             "status": "rejected" if rejected_reason else "proposed",
             "auto_rejected": bool(rejected_reason),
             "rejection_reason": rejected_reason,
