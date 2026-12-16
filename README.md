@@ -1,54 +1,89 @@
 # audit-kit
 
-**One command from a target to a packaged audit result.** The full toolchain in
-one directory: the pipeline, four engines, and the engagement scaffolding.
+**A complete, agent-driven security audit toolchain in one directory.**
+
+Give it a target and it takes the engagement from routing to a packaged result:
+it detects the stack, inventories the surface, prepares the audit bundles, stages
+formal verification and differential testing, and writes a report plus a zip.
 
 ```bash
-make hunt TARGET=/path/to/target     # route -> inventory -> bundles/formal/diff -> report.zip
+make hunt TARGET=/path/to/target     # or: pipeline/bin/audit.py run <target> --out <dir>
 ```
 
-Or say: *"I want to hunt this target with max intensity"* - the agent runs it.
+Or just tell your agent: *"I want to hunt this target with max intensity"*.
 
-## What runs
+## Why it exists
 
-| Stage | What it does |
+A serious audit is not a chat with a scanner. It is a pipeline of claims that
+survive adversarial review: a hypothesis is written down, another role attacks
+it, the author answers, and only then does a triager confirm it with a rerun.
+audit-kit packages that discipline together with the engines that feed it:
+
+- **Streatham** - the claim pipeline: property tree, challenge/rebut, triage,
+  executed and static confirmation tracks, budgets, append-only state.
+- **zen** - the Solidity audit methodology (fizz, solidity-auditor, x-ray).
+- **zed** - the offensive security engine and playbooks (Kali tooling).
+- **fv-skills (FVS)** - Lean 4 formal verification: a Rust auto track via
+  Aeneas and a crypto/paper track.
+
+## Quick start
+
+```bash
+make hunt TARGET=/path/to/target    # default intensity: max
+make status                        # engines and sandbox images
+make plan TARGET=/path/to/target    # routing only
+make formal TARGET=... OUT=...      # formal-verification staging
+make differential TARGET=... OUT=... REFERENCE="cmd-a" CANDIDATE="cmd-b"
+```
+
+## What a hunt does
+
+| Stage | Output |
 |---|---|
-| route | detects the stack (Solidity, Move, Rust/Solana, Go, web2) and the engine plan |
-| surface | inventories the target tree (Streatham) |
-| zen | builds the 12 Solidity audit bundles (Solidity only) |
-| formal | stages the FVS formal-verification track (Rust auto track / crypto track) |
-| differential | plans a differential-test harness for the routed stack |
-| package | writes `report.md` + `<name>-result.zip` |
+| route | stack + engine plan (`plan.json`) |
+| surface | target inventory (`surface.json`) |
+| zen | 12 Solidity audit bundles (Solidity only) |
+| formal | FVS track plan, scope template, ordered commands |
+| differential | native harness plan for the routed stack |
+| package | `report.md` + `<name>-result.zip` |
 
-`--intensity standard|intense|max` (default `max`) decides how many stages run.
+`--intensity standard|intense|max` decides how many stages run. Every stage is
+mechanical: it leaves a file behind and never claims a finding by itself.
+
+## What a finding requires
+
+Nothing counts because an agent said so. A claim starts `unverified`, an
+independent role challenges it, the author responds, and a triager confirms it -
+on the executed track only after two distinct exploit variants and one clean
+negative control were rerun from clean snapshots, or on the static track by
+re-reading every cited line and recording a falsification attempt. Two tracks
+never merge.
 
 ## Layout
 
 ```
-pipeline/                 the audit pipeline (audit.py, route, pashov, formal, differential, bundle)
+pipeline/            the pipeline (audit.py, route, pashov bundles, formal, differential, bundle)
 engines/
-  zen/                    Solidity audit methodology (fizz, solidity-auditor, x-ray)
-  rouge-kali-oxjade/      offensive security engine + playbooks
-  streatham/              claim pipeline: property tree, challenge, triage, PoC tracks
-  fv-skills/              Lean 4 formal verification (FVS 3.0.0)
-engagements/              your engagements (gitignored)
-Makefile                  hunt / plan / formal / differential / package
-toolchain.json            engine locations and mode
+  streatham/         claim pipeline + knowledge corpus
+  zen/               Solidity audit methodology
+  zed/               offensive security engine + playbooks
+  fv-skills/         Lean 4 formal verification
+engagements/         your engagements (gitignored)
+Makefile             hunt / plan / formal / differential / package
+toolchain.json       engine locations and mode
 ```
 
 ## Requirements
 
-- Python 3.10+ (the pipeline itself is stdlib-only)
-- Optional per engine: Kali tooling, Docker (PoC sandboxes), Lean 4 + lake, Rust + Aeneas/Charon,
-  Foundry, Sui/Aptos CLIs. Stages that need a missing tool report it and continue.
+- Python 3.10+; the pipeline itself is stdlib-only.
+- Per engine, optional host tooling: Kali tools (zed scanners), Docker (PoC
+  sandboxes), Lean 4 + lake and Rust + Aeneas/Charon (FVS proofs), Foundry,
+  Sui/Aptos CLIs. Missing tools are reported and the stage continues.
 
-## How a hunt works
+## Notes
 
-`make hunt` prepares the engagement; the reasoning stage (property tree, source
-audit, claims, challenge, triage, PoCs) runs the bundled methodology on top.
-Nothing is reported as a finding until a second role challenged it, the author
-answered, and the triager confirmed it - that gate is inside Streatham.
-
-Engagements live in `engagements/` and are never committed.
+Engagements are never committed. Only test accounts you own; the report gate
+keeps impact separate from likelihood, and severity follows the program's
+taxonomy when there is one.
 
 Engine licenses: zen MIT, fv-skills MIT, zed Apache-2.0.
