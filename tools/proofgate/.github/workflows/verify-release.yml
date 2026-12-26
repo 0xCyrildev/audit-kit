@@ -1,0 +1,113 @@
+name: verify release
+
+# Run by hand after a release is published and `cargo publish` is done:
+# installs that release on Linux, macOS and Windows the three ways the README
+# documents (cargo binstall, the plain archive, the GitHub Action) and checks
+# the version and one fixture's output. It writes nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to verify, e.g. v0.4.0
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Run too early, every install job fails with an error that looks like a
+  # broken release. Fail once, plainly, until the release and the crate exist.
+  preflight:
+    name: release and crate are published
+    runs-on: ubuntu-latest
+    steps:
+      - name: GitHub release has its archives and SHA256SUMS
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -eu
+          assets=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name') || {
+            echo "::error::no GitHub release $TAG yet; run this after the release workflow finishes"; exit 1; }
+          echo "$assets"
+          grep -qx SHA256SUMS <<<"$assets" || { echo "::error::release $TAG has no SHA256SUMS yet"; exit 1; }
+      - name: crates.io has the version
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -eu
+          v="${TAG#v}"
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -A "realism-gate-verify-release (github.com/KhomDev/realism-gate)" \
+            "https://crates.io/api/v1/crates/realism-gate/$v")
+          [ "$code" = 200 ] || { echo "::error::realism-gate $v is not on crates.io yet (HTTP $code); run cargo publish first"; exit 1; }
+          echo "realism-gate $v is on crates.io"
+
+  install:
+    needs: preflight
+    name: install (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Install cargo-binstall
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3, works without unzip on Windows
+        with:
+          tool: cargo-binstall
+
+      - name: cargo binstall from crates.io
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag }}
+        run: bash scripts/install-check.sh binstall "$TAG"
+
+      - name: Plain archive from the GitHub release
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag }}
+        run: bash scripts/install-check.sh release "$TAG"
+
+  action:
+    needs: preflight
+    name: action (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag }}
+
+      # The action as checked out at the tag, downloading that release.
+      - id: rg
+        uses: ./
+        with:
+          version: ${{ inputs.tag }}
+          path: tests/fixtures/bad/RG06_balance_injection.t.sol
+          # From the severity floor on, RG06 ships at `note` until measured;
+          # the level is set explicitly so the check does not depend on it.
+          args: "--severity RG06=error"
+          changed-only: "false"
+          comment: "false"
+          fail-on: none
+
+      - name: The action found the one error
+        shell: bash
+        env:
+          ERRORS: ${{ steps.rg.outputs.errors }}
+          VERSION: ${{ steps.rg.outputs.version }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -eu
+          test "$ERRORS" = 1
+          test "v$VERSION" = "$TAG"

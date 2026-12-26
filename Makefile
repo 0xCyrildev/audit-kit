@@ -1,9 +1,10 @@
 TARGET ?= engagements/example/target
 INTENSITY ?= max
 OUT ?= engagements/example
+ENGAGEMENT ?= engagements/example
 PIPELINE := pipeline/bin/audit.py
 
-.PHONY: status plan hunt formal differential package
+.PHONY: status plan run lead blindspot reiterate harpe-scout knowledge formal differential package
 
 status:
 	python3 $(PIPELINE) status
@@ -11,8 +12,48 @@ status:
 plan:
 	python3 $(PIPELINE) plan $(TARGET)
 
-hunt:
+# `run` is the primary hunt: target in, report + zip out.
+run:
 	python3 $(PIPELINE) run $(TARGET) --out $(OUT) --intensity $(INTENSITY)
+
+# `make hunt` = the full OFFSEC_MODE hunt loop (scope→route→select→blindspot→hypotheses→runbook).
+hunt:
+	python3 $(PIPELINE) hunt $(TARGET) --out $(OUT) --intensity $(INTENSITY)
+
+# Lead agent: scope assessment + highest-value target selection.
+lead:
+	python3 $(PIPELINE) lead $(TARGET) --out $(ENGAGEMENT)
+
+# Blindspot scan: AI & developer blindspot code shapes.
+blindspot:
+	python3 $(PIPELINE) blindspot $(TARGET) --out $(ENGAGEMENT)/blindspots
+
+# Ruthless reiteration & escalation runbook.
+reiterate:
+	python3 $(PIPELINE) reiterate $(ENGAGEMENT) --max-iterations 20
+
+# Harpe-scout target selection.
+harpe-scout-list:
+	python3 $(PIPELINE) harpe-scout --list
+
+harpe-scout-pick:
+	python3 $(PIPELINE) harpe-scout --pick $(TARGET_ID) --out $(ENGAGEMENT)
+
+# Distilled offsec knowledge base.
+knowledge:
+	python3 $(PIPELINE) knowledge
+
+# Integrated tools from pashov/ai-web3-security (renamed). See knowledge/pashov-hub-survey.md.
+tools:
+	@echo "Integrated tools (~/audit-kit/tools/):"
+	@for d in tools/*/; do printf "  %-14s %s\n" "$$(basename $$d)" "$$(head -1 $$d/README.md 2>/dev/null | cut -c1-60)"; done
+
+# Build the two Rust engines that strengthen the PoC + prior-art gates.
+proofgate:
+	cd tools/proofgate && cargo build --release 2>&1 | tail -3
+
+precedent:
+	cd tools/precedent && cargo build --release 2>&1 | tail -3
 
 formal:
 	python3 $(PIPELINE) formal --target $(TARGET) --out $(OUT)/formal
@@ -22,4 +63,4 @@ differential:
 		--reference "$(REFERENCE)" --candidate "$(CANDIDATE)"
 
 package:
-	python3 $(PIPELINE) package --engagement $(OUT) --out $(OUT).zip
+	python3 $(PIPELINE) package --engagement $(ENGAGEMENT) --out $(OUT).zip

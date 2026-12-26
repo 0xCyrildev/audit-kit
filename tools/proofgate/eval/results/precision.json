@@ -1,0 +1,1330 @@
+{
+  "floor": 0.8,
+  "corpora": {
+    "in_sample": {
+      "files": 891,
+      "rules": {
+        "RG01": {
+          "v0.1.0": {
+            "flags": 1,
+            "labelled": 1,
+            "tp": 1,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.2065,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "v0.2.0": {
+            "flags": 1,
+            "labelled": 1,
+            "tp": 1,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.2065,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "removed": {
+            "tp": 0,
+            "fp": 0,
+            "unclear": 0
+          },
+          "added": 0
+        },
+        "RG02": {
+          "v0.1.0": {
+            "flags": 15,
+            "labelled": 15,
+            "tp": 15,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.7961,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "v0.2.0": {
+            "flags": 15,
+            "labelled": 15,
+            "tp": 15,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.7961,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "removed": {
+            "tp": 0,
+            "fp": 0,
+            "unclear": 0
+          },
+          "added": 0
+        },
+        "RG04": {
+          "v0.1.0": {
+            "flags": 7,
+            "labelled": 7,
+            "tp": 7,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.6457,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "v0.2.0": {
+            "flags": 7,
+            "labelled": 7,
+            "tp": 7,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.6457,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "removed": {
+            "tp": 0,
+            "fp": 0,
+            "unclear": 0
+          },
+          "added": 0
+        },
+        "RG05": {
+          "v0.1.0": {
+            "flags": 4,
+            "labelled": 4,
+            "tp": 2,
+            "fp": 2,
+            "unclear": 0,
+            "precision": 0.5,
+            "wilson95": [
+              0.15,
+              0.85
+            ],
+            "precision_if_unclear_wrong": 0.5
+          },
+          "v0.2.0": {
+            "flags": 4,
+            "labelled": 4,
+            "tp": 2,
+            "fp": 2,
+            "unclear": 0,
+            "precision": 0.5,
+            "wilson95": [
+              0.15,
+              0.85
+            ],
+            "precision_if_unclear_wrong": 0.5
+          },
+          "removed": {
+            "tp": 0,
+            "fp": 0,
+            "unclear": 0
+          },
+          "added": 0
+        },
+        "RG08": {
+          "v0.1.0": {
+            "flags": 611,
+            "labelled": 30,
+            "tp": 30,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.8865,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "v0.2.0": {
+            "flags": 611,
+            "labelled": 30,
+            "tp": 30,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.8865,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "removed": {
+            "tp": 0,
+            "fp": 0,
+            "unclear": 0
+          },
+          "added": 0
+        },
+        "RG10": {
+          "v0.1.0": {
+            "flags": 5,
+            "labelled": 5,
+            "tp": 2,
+            "fp": 3,
+            "unclear": 0,
+            "precision": 0.4,
+            "wilson95": [
+              0.1176,
+              0.7693
+            ],
+            "precision_if_unclear_wrong": 0.4
+          },
+          "v0.2.0": {
+            "flags": 2,
+            "labelled": 2,
+            "tp": 2,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.3424,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "removed": {
+            "tp": 0,
+            "fp": 3,
+            "unclear": 0
+          },
+          "added": 0
+        },
+        "RG11": {
+          "v0.1.0": {
+            "flags": 1,
+            "labelled": 1,
+            "tp": 1,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.2065,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "v0.2.0": {
+            "flags": 1,
+            "labelled": 1,
+            "tp": 1,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.2065,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "removed": {
+            "tp": 0,
+            "fp": 0,
+            "unclear": 0
+          },
+          "added": 0
+        }
+      }
+    },
+    "later": {
+      "files": 70,
+      "rules": {
+        "RG02": {
+          "v0.1.0": {
+            "flags": 1,
+            "labelled": 1,
+            "tp": 0,
+            "fp": 1,
+            "unclear": 0,
+            "precision": 0.0,
+            "wilson95": [
+              0.0,
+              0.7935
+            ],
+            "precision_if_unclear_wrong": 0.0
+          },
+          "v0.2.0": {
+            "flags": 1,
+            "labelled": 1,
+            "tp": 0,
+            "fp": 1,
+            "unclear": 0,
+            "precision": 0.0,
+            "wilson95": [
+              0.0,
+              0.7935
+            ],
+            "precision_if_unclear_wrong": 0.0
+          },
+          "removed": {
+            "tp": 0,
+            "fp": 0,
+            "unclear": 0
+          },
+          "added": 0
+        },
+        "RG07": {
+          "v0.1.0": {
+            "flags": 1,
+            "labelled": 1,
+            "tp": 1,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.2065,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "v0.2.0": {
+            "flags": 1,
+            "labelled": 1,
+            "tp": 1,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.2065,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "removed": {
+            "tp": 0,
+            "fp": 0,
+            "unclear": 0
+          },
+          "added": 0
+        },
+        "RG08": {
+          "v0.1.0": {
+            "flags": 1,
+            "labelled": 1,
+            "tp": 1,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.2065,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "v0.2.0": {
+            "flags": 1,
+            "labelled": 1,
+            "tp": 1,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.2065,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "removed": {
+            "tp": 0,
+            "fp": 0,
+            "unclear": 0
+          },
+          "added": 0
+        },
+        "RG10": {
+          "v0.1.0": {
+            "flags": 8,
+            "labelled": 8,
+            "tp": 2,
+            "fp": 6,
+            "unclear": 0,
+            "precision": 0.25,
+            "wilson95": [
+              0.0715,
+              0.5907
+            ],
+            "precision_if_unclear_wrong": 0.25
+          },
+          "v0.2.0": {
+            "flags": 1,
+            "labelled": 1,
+            "tp": 1,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.2065,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "removed": {
+            "tp": 1,
+            "fp": 6,
+            "unclear": 0
+          },
+          "added": 0
+        }
+      }
+    },
+    "fresh": {
+      "files": 57,
+      "rules": {
+        "RG05": {
+          "v0.1.0": {
+            "flags": 1,
+            "labelled": 1,
+            "tp": 0,
+            "fp": 1,
+            "unclear": 0,
+            "precision": 0.0,
+            "wilson95": [
+              0.0,
+              0.7935
+            ],
+            "precision_if_unclear_wrong": 0.0
+          },
+          "v0.2.0": {
+            "flags": 1,
+            "labelled": 1,
+            "tp": 0,
+            "fp": 1,
+            "unclear": 0,
+            "precision": 0.0,
+            "wilson95": [
+              0.0,
+              0.7935
+            ],
+            "precision_if_unclear_wrong": 0.0
+          },
+          "removed": {
+            "tp": 0,
+            "fp": 0,
+            "unclear": 0
+          },
+          "added": 0
+        },
+        "RG08": {
+          "v0.1.0": {
+            "flags": 55,
+            "labelled": 30,
+            "tp": 30,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.8865,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "v0.2.0": {
+            "flags": 55,
+            "labelled": 30,
+            "tp": 30,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.8865,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "removed": {
+            "tp": 0,
+            "fp": 0,
+            "unclear": 0
+          },
+          "added": 0
+        },
+        "RG11": {
+          "v0.1.0": {
+            "flags": 1,
+            "labelled": 1,
+            "tp": 1,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.2065,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "v0.2.0": {
+            "flags": 1,
+            "labelled": 1,
+            "tp": 1,
+            "fp": 0,
+            "unclear": 0,
+            "precision": 1.0,
+            "wilson95": [
+              0.2065,
+              1.0
+            ],
+            "precision_if_unclear_wrong": 1.0
+          },
+          "removed": {
+            "tp": 0,
+            "fp": 0,
+            "unclear": 0
+          },
+          "added": 0
+        }
+      }
+    }
+  },
+  "pooled": {
+    "RG01": {
+      "v0.1.0": {
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "v0.2.0": {
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      }
+    },
+    "RG02": {
+      "v0.1.0": {
+        "labelled": 16,
+        "tp": 15,
+        "fp": 1,
+        "unclear": 0,
+        "precision": 0.9375,
+        "wilson95": [
+          0.7167,
+          0.9889
+        ],
+        "precision_if_unclear_wrong": 0.9375
+      },
+      "v0.2.0": {
+        "labelled": 16,
+        "tp": 15,
+        "fp": 1,
+        "unclear": 0,
+        "precision": 0.9375,
+        "wilson95": [
+          0.7167,
+          0.9889
+        ],
+        "precision_if_unclear_wrong": 0.9375
+      }
+    },
+    "RG04": {
+      "v0.1.0": {
+        "labelled": 7,
+        "tp": 7,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.6457,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "v0.2.0": {
+        "labelled": 7,
+        "tp": 7,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.6457,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      }
+    },
+    "RG05": {
+      "v0.1.0": {
+        "labelled": 5,
+        "tp": 2,
+        "fp": 3,
+        "unclear": 0,
+        "precision": 0.4,
+        "wilson95": [
+          0.1176,
+          0.7693
+        ],
+        "precision_if_unclear_wrong": 0.4
+      },
+      "v0.2.0": {
+        "labelled": 5,
+        "tp": 2,
+        "fp": 3,
+        "unclear": 0,
+        "precision": 0.4,
+        "wilson95": [
+          0.1176,
+          0.7693
+        ],
+        "precision_if_unclear_wrong": 0.4
+      }
+    },
+    "RG07": {
+      "v0.1.0": {
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "v0.2.0": {
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      }
+    },
+    "RG08": {
+      "v0.1.0": {
+        "labelled": 61,
+        "tp": 61,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.9408,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "v0.2.0": {
+        "labelled": 61,
+        "tp": 61,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.9408,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      }
+    },
+    "RG10": {
+      "v0.1.0": {
+        "labelled": 13,
+        "tp": 4,
+        "fp": 9,
+        "unclear": 0,
+        "precision": 0.3077,
+        "wilson95": [
+          0.1268,
+          0.5763
+        ],
+        "precision_if_unclear_wrong": 0.3077
+      },
+      "v0.2.0": {
+        "labelled": 3,
+        "tp": 3,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.4385,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      }
+    },
+    "RG11": {
+      "v0.1.0": {
+        "labelled": 2,
+        "tp": 2,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.3424,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "v0.2.0": {
+        "labelled": 2,
+        "tp": 2,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.3424,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      }
+    }
+  },
+  "v0.5.0": {
+    "in_sample": {
+      "RG01": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG02": {
+        "flags": 15,
+        "labelled": 15,
+        "tp": 15,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.7961,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG04": {
+        "flags": 7,
+        "labelled": 7,
+        "tp": 7,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.6457,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG05": {
+        "flags": 4,
+        "labelled": 4,
+        "tp": 2,
+        "fp": 2,
+        "unclear": 0,
+        "precision": 0.5,
+        "wilson95": [
+          0.15,
+          0.85
+        ],
+        "precision_if_unclear_wrong": 0.5
+      },
+      "RG08": {
+        "flags": 611,
+        "labelled": 30,
+        "tp": 30,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.8865,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG10": {
+        "flags": 2,
+        "labelled": 2,
+        "tp": 2,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.3424,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG11": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG15": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 0,
+        "fp": 1,
+        "unclear": 0,
+        "precision": 0.0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ],
+        "precision_if_unclear_wrong": 0.0
+      },
+      "RG16": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 0,
+        "fp": 1,
+        "unclear": 0,
+        "precision": 0.0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ],
+        "precision_if_unclear_wrong": 0.0
+      },
+      "RG17": {
+        "flags": 9,
+        "labelled": 9,
+        "tp": 2,
+        "fp": 7,
+        "unclear": 0,
+        "precision": 0.2222,
+        "wilson95": [
+          0.0632,
+          0.5474
+        ],
+        "precision_if_unclear_wrong": 0.2222
+      },
+      "RG18": {
+        "flags": 2,
+        "labelled": 2,
+        "tp": 2,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.3424,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      }
+    },
+    "later": {
+      "RG02": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 0,
+        "fp": 1,
+        "unclear": 0,
+        "precision": 0.0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ],
+        "precision_if_unclear_wrong": 0.0
+      },
+      "RG07": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG08": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG10": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG17": {
+        "flags": 2,
+        "labelled": 2,
+        "tp": 0,
+        "fp": 2,
+        "unclear": 0,
+        "precision": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576
+        ],
+        "precision_if_unclear_wrong": 0.0
+      },
+      "RG18": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 0,
+        "fp": 1,
+        "unclear": 0,
+        "precision": 0.0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ],
+        "precision_if_unclear_wrong": 0.0
+      }
+    },
+    "fresh": {
+      "RG05": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 0,
+        "fp": 1,
+        "unclear": 0,
+        "precision": 0.0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ],
+        "precision_if_unclear_wrong": 0.0
+      },
+      "RG08": {
+        "flags": 55,
+        "labelled": 30,
+        "tp": 30,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.8865,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG11": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG18": {
+        "flags": 7,
+        "labelled": 7,
+        "tp": 0,
+        "fp": 7,
+        "unclear": 0,
+        "precision": 0.0,
+        "wilson95": [
+          0.0,
+          0.3543
+        ],
+        "precision_if_unclear_wrong": 0.0
+      }
+    }
+  },
+  "v0.6.0": {
+    "in_sample": {
+      "RG01": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG02": {
+        "flags": 15,
+        "labelled": 15,
+        "tp": 15,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.7961,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG03": {
+        "flags": 5,
+        "labelled": 5,
+        "tp": 0,
+        "fp": 5,
+        "unclear": 0,
+        "precision": 0.0,
+        "wilson95": [
+          0.0,
+          0.4345
+        ],
+        "precision_if_unclear_wrong": 0.0
+      },
+      "RG04": {
+        "flags": 11,
+        "labelled": 11,
+        "tp": 11,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.7412,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG05": {
+        "flags": 4,
+        "labelled": 4,
+        "tp": 2,
+        "fp": 2,
+        "unclear": 0,
+        "precision": 0.5,
+        "wilson95": [
+          0.15,
+          0.85
+        ],
+        "precision_if_unclear_wrong": 0.5
+      },
+      "RG08": {
+        "flags": 611,
+        "labelled": 30,
+        "tp": 30,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.8865,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG10": {
+        "flags": 2,
+        "labelled": 2,
+        "tp": 2,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.3424,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG11": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG15": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 0,
+        "fp": 1,
+        "unclear": 0,
+        "precision": 0.0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ],
+        "precision_if_unclear_wrong": 0.0
+      },
+      "RG16": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 0,
+        "fp": 1,
+        "unclear": 0,
+        "precision": 0.0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ],
+        "precision_if_unclear_wrong": 0.0
+      },
+      "RG17": {
+        "flags": 9,
+        "labelled": 9,
+        "tp": 2,
+        "fp": 7,
+        "unclear": 0,
+        "precision": 0.2222,
+        "wilson95": [
+          0.0632,
+          0.5474
+        ],
+        "precision_if_unclear_wrong": 0.2222
+      },
+      "RG18": {
+        "flags": 2,
+        "labelled": 2,
+        "tp": 2,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.3424,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      }
+    },
+    "later": {
+      "RG02": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 0,
+        "fp": 1,
+        "unclear": 0,
+        "precision": 0.0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ],
+        "precision_if_unclear_wrong": 0.0
+      },
+      "RG07": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG08": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG10": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG17": {
+        "flags": 2,
+        "labelled": 2,
+        "tp": 0,
+        "fp": 2,
+        "unclear": 0,
+        "precision": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576
+        ],
+        "precision_if_unclear_wrong": 0.0
+      },
+      "RG18": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 0,
+        "fp": 1,
+        "unclear": 0,
+        "precision": 0.0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ],
+        "precision_if_unclear_wrong": 0.0
+      }
+    },
+    "fresh": {
+      "RG03": {
+        "flags": 34,
+        "labelled": 0,
+        "tp": 0,
+        "fp": 0,
+        "unclear": 0,
+        "precision": null,
+        "wilson95": null,
+        "precision_if_unclear_wrong": null
+      },
+      "RG05": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 0,
+        "fp": 1,
+        "unclear": 0,
+        "precision": 0.0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ],
+        "precision_if_unclear_wrong": 0.0
+      },
+      "RG06": {
+        "flags": 3,
+        "labelled": 3,
+        "tp": 2,
+        "fp": 0,
+        "unclear": 1,
+        "precision": 1.0,
+        "wilson95": [
+          0.3424,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 0.6667
+      },
+      "RG08": {
+        "flags": 55,
+        "labelled": 30,
+        "tp": 30,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.8865,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG11": {
+        "flags": 1,
+        "labelled": 1,
+        "tp": 1,
+        "fp": 0,
+        "unclear": 0,
+        "precision": 1.0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ],
+        "precision_if_unclear_wrong": 1.0
+      },
+      "RG18": {
+        "flags": 7,
+        "labelled": 7,
+        "tp": 0,
+        "fp": 7,
+        "unclear": 0,
+        "precision": 0.0,
+        "wilson95": [
+          0.0,
+          0.3543
+        ],
+        "precision_if_unclear_wrong": 0.0
+      }
+    }
+  },
+  "below_floor_v0.2.0": [
+    "RG02",
+    "RG05"
+  ],
+  "severity_v0.2.0": {
+    "RG01": "error",
+    "RG02": "warn",
+    "RG03": "warn",
+    "RG04": "error",
+    "RG05": "warn",
+    "RG06": "error",
+    "RG07": "warn",
+    "RG08": "error",
+    "RG09": "error",
+    "RG10": "warn",
+    "RG11": "warn",
+    "RG12": "error",
+    "RG13": "warn",
+    "RG14": "note",
+    "RG15": "warn",
+    "RG16": "warn",
+    "RG17": "warn",
+    "RG18": "warn",
+    "RG19": "error",
+    "RG20": "error"
+  }
+}

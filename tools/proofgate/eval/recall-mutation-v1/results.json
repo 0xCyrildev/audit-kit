@@ -1,0 +1,528 @@
+{
+  "seed": "rg-m1-mutation-2026-12-01",
+  "binary_sha256": "e404377fde9256c99cc0e27291a15f8af5ca90c55e5ddb78874c2a9011620e8a",
+  "in_sample": true,
+  "cases": [
+    {
+      "id": "sol-rg04-store",
+      "language": "solidity",
+      "rule": "RG04",
+      "operator": "add a vm.store to the protocol account",
+      "split": "held-out",
+      "base_valid": true,
+      "base_rule_present": [],
+      "mutant_rules": [
+        "RG04"
+      ],
+      "detected": true,
+      "valid": true,
+      "reason": ""
+    },
+    {
+      "id": "sol-rg06-deal",
+      "language": "solidity",
+      "rule": "RG06",
+      "operator": "deal tokens to the protocol contract",
+      "split": "held-out",
+      "base_valid": true,
+      "base_rule_present": [],
+      "mutant_rules": [
+        "RG06"
+      ],
+      "detected": true,
+      "valid": true,
+      "reason": ""
+    },
+    {
+      "id": "sol-rg09-tautology",
+      "language": "solidity",
+      "rule": "RG09",
+      "operator": "replace the gain assertion with a constant comparison",
+      "split": "held-out",
+      "base_valid": true,
+      "base_rule_present": [],
+      "mutant_rules": [
+        "RG09"
+      ],
+      "detected": true,
+      "valid": true,
+      "reason": ""
+    },
+    {
+      "id": "sol-rg11-unpinned",
+      "language": "solidity",
+      "rule": "RG11",
+      "operator": "drop the block pin from createSelectFork",
+      "split": "held-out",
+      "base_valid": true,
+      "base_rule_present": [],
+      "mutant_rules": [
+        "RG11"
+      ],
+      "detected": true,
+      "valid": true,
+      "reason": ""
+    },
+    {
+      "id": "sol-rg08-noassert",
+      "language": "solidity",
+      "rule": "RG08",
+      "operator": "delete the assertion",
+      "split": "held-out",
+      "base_valid": true,
+      "base_rule_present": [],
+      "mutant_rules": [
+        "RG08"
+      ],
+      "detected": true,
+      "valid": true,
+      "reason": ""
+    },
+    {
+      "id": "rust-rg06-write",
+      "language": "rust",
+      "rule": "RG06",
+      "operator": "write the vault's token account balance",
+      "split": "tuning",
+      "base_valid": true,
+      "base_rule_present": [],
+      "mutant_rules": [
+        "RG06"
+      ],
+      "detected": true,
+      "valid": true,
+      "reason": ""
+    },
+    {
+      "id": "rust-rg10-nobaseline",
+      "language": "rust",
+      "rule": "RG10",
+      "operator": "remove the before-value read",
+      "split": "held-out",
+      "base_valid": true,
+      "base_rule_present": [],
+      "mutant_rules": [
+        "RG10"
+      ],
+      "detected": true,
+      "valid": true,
+      "reason": ""
+    },
+    {
+      "id": "ts-rg10-nobaseline",
+      "language": "typescript",
+      "rule": "RG10",
+      "operator": "remove the before-value read",
+      "split": "tuning",
+      "base_valid": true,
+      "base_rule_present": [],
+      "mutant_rules": [
+        "RG10"
+      ],
+      "detected": true,
+      "valid": true,
+      "reason": ""
+    },
+    {
+      "id": "ts-rg08-noassert",
+      "language": "typescript",
+      "rule": "RG08",
+      "operator": "delete the assertion",
+      "split": "held-out",
+      "base_valid": true,
+      "base_rule_present": [],
+      "mutant_rules": [
+        "RG08"
+      ],
+      "detected": true,
+      "valid": true,
+      "reason": ""
+    },
+    {
+      "id": "ts-rg04-setaccount",
+      "language": "typescript",
+      "rule": "RG04",
+      "operator": "setAccount over the obligation account",
+      "split": "tuning",
+      "base_valid": true,
+      "base_rule_present": [],
+      "mutant_rules": [
+        "RG04"
+      ],
+      "detected": true,
+      "valid": true,
+      "reason": ""
+    },
+    {
+      "id": "ts-rg10-renamed-setup-word",
+      "language": "typescript",
+      "rule": "RG10",
+      "operator": "rename the attack method to a setup word",
+      "split": "held-out",
+      "base_valid": true,
+      "base_rule_present": [],
+      "mutant_rules": [
+        "RG10"
+      ],
+      "detected": true,
+      "valid": true,
+      "reason": ""
+    },
+    {
+      "id": "sol-rg01-grant-attacker",
+      "language": "solidity",
+      "rule": "RG01",
+      "operator": "grant the attacker a role instead of another key",
+      "split": "tuning",
+      "base_valid": true,
+      "base_rule_present": [
+        "RG02"
+      ],
+      "mutant_rules": [
+        "RG01",
+        "RG02"
+      ],
+      "detected": true,
+      "valid": true,
+      "reason": ""
+    },
+    {
+      "id": "sol-rg02-prank-admin",
+      "language": "solidity",
+      "rule": "RG02",
+      "operator": "prank as the role holder in the exploit",
+      "split": "held-out",
+      "base_valid": true,
+      "base_rule_present": [],
+      "mutant_rules": [
+        "RG02"
+      ],
+      "detected": true,
+      "valid": true,
+      "reason": ""
+    },
+    {
+      "id": "sol-rg03-deployer",
+      "language": "solidity",
+      "rule": "RG03",
+      "operator": "run the gated call as the test contract that deployed the protocol",
+      "split": "held-out",
+      "base_valid": true,
+      "base_rule_present": [],
+      "mutant_rules": [
+        "RG03"
+      ],
+      "detected": true,
+      "valid": true,
+      "reason": ""
+    }
+  ],
+  "by_rule_language_split": {
+    "RG01|solidity|tuning": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG02|solidity|held-out": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG03|solidity|held-out": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG04|solidity|held-out": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG04|typescript|tuning": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG06|rust|tuning": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG06|solidity|held-out": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG08|solidity|held-out": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG08|typescript|held-out": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG09|solidity|held-out": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG10|rust|held-out": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG10|typescript|held-out": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG10|typescript|tuning": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG11|solidity|held-out": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    }
+  },
+  "by_rule_language": {
+    "RG01|solidity": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG02|solidity": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG03|solidity": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG04|solidity": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG04|typescript": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG06|rust": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG06|solidity": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG08|solidity": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG08|typescript": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG09|solidity": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG10|rust": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "RG10|typescript": {
+      "detected": 2,
+      "valid": 2,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "RG11|solidity": {
+      "detected": 1,
+      "valid": 1,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.2065,
+        1.0
+      ]
+    }
+  },
+  "by_split": {
+    "held-out": {
+      "detected": 10,
+      "valid": 10,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.7225,
+        1.0
+      ]
+    },
+    "tuning": {
+      "detected": 4,
+      "valid": 4,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.5101,
+        1.0
+      ]
+    }
+  },
+  "pooled": {
+    "all": {
+      "detected": 14,
+      "valid": 14,
+      "missed": 0,
+      "recall": 1.0,
+      "wilson95": [
+        0.7847,
+        1.0
+      ]
+    }
+  }
+}

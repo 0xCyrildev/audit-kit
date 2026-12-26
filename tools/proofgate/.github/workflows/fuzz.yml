@@ -1,0 +1,59 @@
+name: fuzz
+
+# Each parser target gets five minutes of libFuzzer on Linux once a week, and a
+# 30-second smoke on every pull request and integration push. The seed corpus is
+# also replayed by `cargo test` (tests/fuzz_corpus.rs) on every CI run, on every
+# platform.
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+  # Short smoke (30 s per target) on every pull request and integration push;
+  # the weekly schedule keeps the five-minute run.
+  pull_request:
+  push:
+    branches: ["p2/integration"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  fuzz:
+    name: fuzz ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [solidity, rust, typescript, move, claims, declaration]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install nightly toolchain
+        run: rustup toolchain install nightly --profile minimal
+
+      - name: Install cargo-fuzz
+        uses: taiki-e/install-action@cdd500fcb345d29dabc5617aab1edf24d5211116 # the tag ci.yml uses for cargo-audit
+        with:
+          tool: cargo-fuzz
+
+      - name: Fuzz ${{ matrix.target }} (5 min weekly, 30 s smoke otherwise)
+        working-directory: fuzz
+        # cargo-fuzz derives its default target from the triple it was built
+        # for, and the prebuilt binary from install-action is a musl build.
+        # A musl target links libc statically, which ASan refuses, so pin the
+        # gnu triple explicitly. See the 2026-11-23 red `fuzz` run.
+        run: cargo +nightly fuzz run --target x86_64-unknown-linux-gnu ${{ matrix.target }} -- -timeout=10 -max_total_time=${{ github.event_name == 'schedule' && 300 || 30 }}
+
+      - name: Upload crashing inputs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-crashes-${{ matrix.target }}
+          path: fuzz/artifacts/${{ matrix.target }}/
+          if-no-files-found: ignore
+          retention-days: 30

@@ -1,0 +1,1208 @@
+[
+  {
+    "id": "RG01",
+    "languages": [
+      "solidity",
+      "rust",
+      "typescript",
+      "javascript",
+      "move"
+    ],
+    "measured": {
+      "javascript": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "move": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no labelled Move corpus",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "rust": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "typescript": {
+        "fp": 10,
+        "fresh": false,
+        "fresh_reason": "in-sample: the eval/solana-poc held-out split is the P1 population the P1-C fixes were designed against (docs/precision.md), measured by the binary frozen at 6019773; the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 12,
+        "population": "public Solana PoCs (held-out split; eval/solana-poc)",
+        "precision": 0.1667,
+        "reason": null,
+        "split": "heldout",
+        "status": "measured",
+        "tp": 2,
+        "unclear": 0,
+        "wilson95": [
+          0.047,
+          0.448
+        ]
+      }
+    },
+    "severity": "error",
+    "severity_note": "always error",
+    "slug": "attacker-holds-privilege",
+    "summary": "The harness grants the attacker identity a role, or makes the attacker the address a privileged getter returns.",
+    "title": "The attacker holds a privileged role",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG01.md"
+  },
+  {
+    "id": "RG02",
+    "languages": [
+      "solidity",
+      "rust",
+      "typescript",
+      "javascript",
+      "move"
+    ],
+    "measured": {
+      "javascript": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "move": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no labelled Move corpus",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "rust": {
+        "fp": 4,
+        "fresh": false,
+        "fresh_reason": "in-sample: the eval/solana-poc held-out split is the P1 population the P1-C fixes were designed against (docs/precision.md), measured by the binary frozen at 6019773; the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 5,
+        "population": "public Solana PoCs (held-out split; eval/solana-poc)",
+        "precision": 0.2,
+        "reason": null,
+        "split": "heldout",
+        "status": "measured",
+        "tp": 1,
+        "unclear": 0,
+        "wilson95": [
+          0.0362,
+          0.6245
+        ]
+      },
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "typescript": {
+        "fp": 18,
+        "fresh": false,
+        "fresh_reason": "in-sample: the eval/solana-poc held-out split is the P1 population the P1-C fixes were designed against (docs/precision.md), measured by the binary frozen at 6019773; the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 25,
+        "population": "public Solana PoCs (held-out split; eval/solana-poc)",
+        "precision": 0.28,
+        "reason": null,
+        "split": "heldout",
+        "status": "measured",
+        "tp": 7,
+        "unclear": 0,
+        "wilson95": [
+          0.1428,
+          0.4758
+        ]
+      }
+    },
+    "severity": "warn",
+    "severity_note": "warn; error when the prank is encoded into a low-level call to the cheatcode address; silenced only by an operator realism.yaml outside the repo under review",
+    "slug": "privileged-step-in-exploit",
+    "summary": "The test body pranks as an address that reads as a role (owner, admin, keeper, ...) or impersonates a protocol contract.",
+    "title": "A step in the exploit runs as a privileged address",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG02.md"
+  },
+  {
+    "id": "RG03",
+    "languages": [
+      "solidity",
+      "rust",
+      "typescript",
+      "javascript"
+    ],
+    "measured": {
+      "javascript": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "rust": {
+        "count_only": true,
+        "fp": 1,
+        "fresh": false,
+        "fresh_reason": "in-sample: the eval/solana-poc held-out split is the P1 population the P1-C fixes were designed against (docs/precision.md), measured by the binary frozen at 6019773; the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 1,
+        "population": "public Solana PoCs (held-out split; eval/solana-poc)",
+        "precision": 0.0,
+        "reason": null,
+        "split": "heldout",
+        "status": "measured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "typescript": {
+        "count_only": true,
+        "fp": 1,
+        "fresh": false,
+        "fresh_reason": "in-sample: the eval/solana-poc held-out split is the P1 population the P1-C fixes were designed against (docs/precision.md), measured by the binary frozen at 6019773; the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 1,
+        "population": "public Solana PoCs (held-out split; eval/solana-poc)",
+        "precision": 0.0,
+        "reason": null,
+        "split": "heldout",
+        "status": "measured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ]
+      }
+    },
+    "severity": "warn",
+    "severity_note": "warn when a call is named like an access-controlled function; note for any other call the deployer makes",
+    "slug": "deployer-is-attacker",
+    "summary": "The test contract deploys the code under review and then calls it without changing sender. A warning means one of those calls is named like an access-controlled function. A note means the calls are ordinary and this is the local-deployment pattern.",
+    "title": "The exploit runs as the contract that deployed the protocol",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG03.md"
+  },
+  {
+    "id": "RG04",
+    "languages": [
+      "solidity",
+      "rust",
+      "typescript",
+      "javascript"
+    ],
+    "measured": {
+      "javascript": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "rust": {
+        "fp": 14,
+        "fresh": false,
+        "fresh_reason": "in-sample: the eval/solana-poc held-out split is the P1 population the P1-C fixes were designed against (docs/precision.md), measured by the binary frozen at 6019773; the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 14,
+        "population": "public Solana PoCs (held-out split; eval/solana-poc)",
+        "precision": 0.0,
+        "reason": null,
+        "split": "heldout",
+        "status": "measured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": [
+          0.0,
+          0.2153
+        ]
+      },
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "typescript": {
+        "count_only": true,
+        "fp": 2,
+        "fresh": false,
+        "fresh_reason": "in-sample: the eval/solana-poc held-out split is the P1 population the P1-C fixes were designed against (docs/precision.md), measured by the binary frozen at 6019773; the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 2,
+        "population": "public Solana PoCs (held-out split; eval/solana-poc)",
+        "precision": 0.0,
+        "reason": null,
+        "split": "heldout",
+        "status": "measured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": [
+          0.0,
+          0.6576
+        ]
+      }
+    },
+    "severity": "error",
+    "severity_note": "error in the exploit and in setUp; one step lower when the slot looks like an attacker or user balance",
+    "slug": "storage-write",
+    "summary": "`vm.store`, `stdstore` `checked_write`, `setArbitraryStorage` or `copyStorage` sets storage of a contract under review.",
+    "title": "The PoC writes contract storage directly",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG04.md"
+  },
+  {
+    "id": "RG05",
+    "languages": [
+      "solidity",
+      "rust",
+      "typescript",
+      "javascript"
+    ],
+    "measured": {
+      "javascript": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "rust": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "solidity": {
+        "count_only": true,
+        "fp": 1,
+        "fresh": false,
+        "fresh_reason": "in-sample: DeFiVulnLabs was fresh only for the rule logic frozen at e9bea03 (docs/precision.md); it is an opened slice measured by that older binary, and the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 1,
+        "population": "Solidity public PoCs (DeFiVulnLabs)",
+        "precision": 0.0,
+        "reason": null,
+        "split": "fresh",
+        "status": "measured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "typescript": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      }
+    },
+    "severity": "warn",
+    "severity_note": "warn; capped below error since 0.2.0 because its measured precision is under 80% (docs/precision.md)",
+    "slug": "code-replacement",
+    "summary": "`vm.etch` or `deployCodeTo` puts different bytecode at an address the protocol uses.",
+    "title": "The PoC replaces deployed code",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG05.md"
+  },
+  {
+    "id": "RG06",
+    "languages": [
+      "solidity",
+      "rust",
+      "typescript",
+      "javascript",
+      "move"
+    ],
+    "measured": {
+      "javascript": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "move": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no labelled Move corpus",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "rust": {
+        "fp": 6,
+        "fresh": false,
+        "fresh_reason": "in-sample: the eval/solana-poc held-out split is the P1 population the P1-C fixes were designed against (docs/precision.md), measured by the binary frozen at 6019773; the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 6,
+        "population": "public Solana PoCs (held-out split; eval/solana-poc)",
+        "precision": 0.0,
+        "reason": null,
+        "split": "heldout",
+        "status": "measured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": [
+          0.0,
+          0.3903
+        ]
+      },
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "typescript": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      }
+    },
+    "severity": "error",
+    "severity_note": "error in the exploit; warn in setUp",
+    "slug": "balance-injection",
+    "summary": "`deal` or `vm.deal` writes tokens or ether into a contract under review.",
+    "title": "The PoC sets a protocol contract's balance",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG06.md"
+  },
+  {
+    "id": "RG07",
+    "languages": [
+      "solidity"
+    ],
+    "measured": {
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      }
+    },
+    "severity": "warn",
+    "severity_note": "warn",
+    "slug": "mocked-call",
+    "summary": "`vm.mockCall` or `vm.mockCallRevert` makes a contract return a value its code would not.",
+    "title": "The PoC mocks a dependency's return value",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG07.md"
+  },
+  {
+    "id": "RG08",
+    "languages": [
+      "solidity",
+      "rust",
+      "typescript",
+      "javascript",
+      "move"
+    ],
+    "measured": {
+      "javascript": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "move": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no labelled Move corpus",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "rust": {
+        "fp": 0,
+        "fresh": false,
+        "fresh_reason": "in-sample: the eval/solana-poc held-out split is the P1 population the P1-C fixes were designed against (docs/precision.md), measured by the binary frozen at 6019773; the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 6,
+        "population": "public Solana PoCs (held-out split; eval/solana-poc)",
+        "precision": 1.0,
+        "reason": null,
+        "split": "heldout",
+        "status": "measured",
+        "tp": 6,
+        "unclear": 0,
+        "wilson95": [
+          0.6097,
+          1.0
+        ]
+      },
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "fresh_reason": "in-sample: DeFiVulnLabs was fresh only for the rule logic frozen at e9bea03 (docs/precision.md); it is an opened slice measured by that older binary, and the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 30,
+        "population": "Solidity public PoCs (DeFiVulnLabs)",
+        "precision": 1.0,
+        "reason": null,
+        "split": "fresh",
+        "status": "measured",
+        "tp": 30,
+        "unclear": 0,
+        "wilson95": [
+          0.8865,
+          1.0
+        ]
+      },
+      "typescript": {
+        "fp": 1,
+        "fresh": false,
+        "fresh_reason": "in-sample: the eval/solana-poc held-out split is the P1 population the P1-C fixes were designed against (docs/precision.md), measured by the binary frozen at 6019773; the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 24,
+        "population": "public Solana PoCs (held-out split; eval/solana-poc)",
+        "precision": 0.9583,
+        "reason": null,
+        "split": "heldout",
+        "status": "measured",
+        "tp": 23,
+        "unclear": 0,
+        "wilson95": [
+          0.7976,
+          0.9926
+        ]
+      }
+    },
+    "severity": "error",
+    "severity_note": "error, also when the test logs values it never checks; warn on Solana",
+    "slug": "no-assertion",
+    "summary": "No `assert*`, `require`, `vm.expect*` or `fail` runs in the test, its helpers or its callbacks.",
+    "title": "The test asserts nothing",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG08.md"
+  },
+  {
+    "id": "RG09",
+    "languages": [
+      "solidity",
+      "rust",
+      "typescript",
+      "javascript"
+    ],
+    "measured": {
+      "javascript": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "rust": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "typescript": {
+        "fp": 0,
+        "fresh": false,
+        "fresh_reason": "in-sample: the eval/solana-poc held-out split is the P1 population the P1-C fixes were designed against (docs/precision.md), measured by the binary frozen at 6019773; the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 7,
+        "population": "public Solana PoCs (held-out split; eval/solana-poc)",
+        "precision": 1.0,
+        "reason": null,
+        "split": "heldout",
+        "status": "measured",
+        "tp": 7,
+        "unclear": 0,
+        "wilson95": [
+          0.6457,
+          1.0
+        ]
+      }
+    },
+    "severity": "error",
+    "severity_note": "error",
+    "slug": "tautological-assertion",
+    "summary": "An assertion compares two constants, compares an expression with itself, asserts a literal `true`, or checks `value + positive > baseline`.",
+    "title": "The assertion cannot fail",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG09.md"
+  },
+  {
+    "id": "RG10",
+    "languages": [
+      "solidity",
+      "rust",
+      "typescript",
+      "javascript",
+      "move"
+    ],
+    "measured": {
+      "javascript": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "move": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no labelled Move corpus",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "rust": {
+        "count_only": true,
+        "fp": 2,
+        "fresh": false,
+        "fresh_reason": "in-sample: the eval/solana-poc held-out split is the P1 population the P1-C fixes were designed against (docs/precision.md), measured by the binary frozen at 6019773; the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 2,
+        "population": "public Solana PoCs (held-out split; eval/solana-poc)",
+        "precision": 0.0,
+        "reason": null,
+        "split": "heldout",
+        "status": "measured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": [
+          0.0,
+          0.6576
+        ]
+      },
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "typescript": {
+        "count_only": true,
+        "fp": 1,
+        "fresh": false,
+        "fresh_reason": "in-sample: the eval/solana-poc held-out split is the P1 population the P1-C fixes were designed against (docs/precision.md), measured by the binary frozen at 6019773; the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 1,
+        "population": "public Solana PoCs (held-out split; eval/solana-poc)",
+        "precision": 0.0,
+        "reason": null,
+        "split": "heldout",
+        "status": "measured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ]
+      }
+    },
+    "severity": "warn",
+    "severity_note": "warn",
+    "slug": "no-baseline",
+    "summary": "A directional assertion (greater than, less than) checks a balance or state read that happens once, after the attack. Nothing records what it was before.",
+    "title": "The impact is measured without a before-value",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG10.md"
+  },
+  {
+    "id": "RG11",
+    "languages": [
+      "solidity",
+      "rust",
+      "typescript",
+      "javascript"
+    ],
+    "measured": {
+      "javascript": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "rust": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "solidity": {
+        "count_only": true,
+        "fp": 0,
+        "fresh": false,
+        "fresh_reason": "in-sample: DeFiVulnLabs was fresh only for the rule logic frozen at e9bea03 (docs/precision.md); it is an opened slice measured by that older binary, and the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 1,
+        "population": "Solidity public PoCs (DeFiVulnLabs)",
+        "precision": 1.0,
+        "reason": null,
+        "split": "fresh",
+        "status": "measured",
+        "tp": 1,
+        "unclear": 0,
+        "wilson95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "typescript": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "the rule raised no flag on a PoC in this language",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      }
+    },
+    "severity": "warn",
+    "severity_note": "warn",
+    "slug": "unpinned-fork",
+    "summary": "`vm.createSelectFork(url)` or `vm.createFork(url)` without a block number, and no later `vm.rollFork`.",
+    "title": "The fork is not pinned to a block",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG11.md"
+  },
+  {
+    "id": "RG12",
+    "languages": [
+      "solidity",
+      "rust",
+      "typescript",
+      "javascript",
+      "move"
+    ],
+    "measured": {
+      "javascript": {
+        "reason": "no measurement",
+        "status": "unmeasured"
+      },
+      "move": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no labelled Move corpus",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "rust": {
+        "reason": "no measurement",
+        "status": "unmeasured"
+      },
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "typescript": {
+        "reason": "no measurement",
+        "status": "unmeasured"
+      }
+    },
+    "severity": "error",
+    "severity_note": "error",
+    "slug": "attacker-in-foreign-transaction",
+    "summary": "realism.yaml declares a precondition the attacker performs with `boundary: victim_transaction`.",
+    "title": "An attacker step is declared inside someone else's transaction",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG12.md"
+  },
+  {
+    "id": "RG13",
+    "languages": [
+      "solidity",
+      "rust",
+      "typescript",
+      "javascript",
+      "move"
+    ],
+    "measured": {
+      "javascript": {
+        "reason": "no measurement",
+        "status": "unmeasured"
+      },
+      "move": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no labelled Move corpus",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "rust": {
+        "reason": "no measurement",
+        "status": "unmeasured"
+      },
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "typescript": {
+        "reason": "no measurement",
+        "status": "unmeasured"
+      }
+    },
+    "severity": "warn",
+    "severity_note": "warn",
+    "slug": "unordered-same-block",
+    "summary": "realism.yaml declares an attacker step with `boundary: same_block` and no `ordering_guarantee`.",
+    "title": "A same-block step has no ordering guarantee",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG13.md"
+  },
+  {
+    "id": "RG14",
+    "languages": [
+      "solidity",
+      "rust",
+      "typescript",
+      "javascript",
+      "move"
+    ],
+    "measured": {
+      "javascript": {
+        "reason": "no measurement",
+        "status": "unmeasured"
+      },
+      "move": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no labelled Move corpus",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "rust": {
+        "reason": "no measurement",
+        "status": "unmeasured"
+      },
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "typescript": {
+        "reason": "no measurement",
+        "status": "unmeasured"
+      }
+    },
+    "severity": "note",
+    "severity_note": "note",
+    "slug": "dependent-precondition",
+    "summary": "realism.yaml declares a precondition performed by the victim, a privileged role or a third party.",
+    "title": "The attack depends on another party acting",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG14.md"
+  },
+  {
+    "id": "RG15",
+    "languages": [
+      "solidity"
+    ],
+    "measured": {
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      }
+    },
+    "severity": "warn",
+    "severity_note": "warn",
+    "slug": "profit-ignores-costs",
+    "summary": "An assertion of attacker profit (a value named profit, gain, extracted, proceeds or pnl) does not subtract a fee, slippage or gas cost that the same test computes, or a sibling test shows that the same flow loses money once a fee applies.",
+    "title": "The asserted profit is not net of a cost the test itself measures",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG15.md"
+  },
+  {
+    "id": "RG16",
+    "languages": [
+      "solidity"
+    ],
+    "measured": {
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      }
+    },
+    "severity": "warn",
+    "severity_note": "warn",
+    "slug": "implausible-amount",
+    "summary": "`deal`, `vm.deal` or `mint` moves at least 10^30 raw units (or `type(uint256).max`), or, on a fork pinned to a block, at least 10^27 raw units.",
+    "title": "A dealt or minted amount is implausible",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG16.md"
+  },
+  {
+    "id": "RG17",
+    "languages": [
+      "solidity"
+    ],
+    "measured": {
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      }
+    },
+    "severity": "warn",
+    "severity_note": "warn; silenced for a name listed under deployment.evidence",
+    "slug": "unevidenced-setup",
+    "summary": "The test deploys a stand-in (a strategy, a malicious target, a hook) or calls `ship`, `dock` or `push` on a protocol contract, and `deployment.evidence` in realism.yaml does not name that contract or that actor.",
+    "title": "The test builds a counterparty the evidence does not cover",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG17.md"
+  },
+  {
+    "id": "RG18",
+    "languages": [
+      "solidity",
+      "move"
+    ],
+    "measured": {
+      "move": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no labelled Move corpus",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      },
+      "solidity": {
+        "fp": 7,
+        "fresh": false,
+        "fresh_reason": "in-sample: DeFiVulnLabs was fresh only for the rule logic frozen at e9bea03 (docs/precision.md); it is an opened slice measured by that older binary, and the P2R prompt §0.2 never pools numbers from different binaries",
+        "labelled": 7,
+        "population": "Solidity public PoCs (DeFiVulnLabs)",
+        "precision": 0.0,
+        "reason": null,
+        "split": "fresh",
+        "status": "measured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": [
+          0.0,
+          0.3543
+        ]
+      }
+    },
+    "severity": "warn",
+    "severity_note": "warn",
+    "slug": "revert-only",
+    "summary": "Every assertion in the test is `vm.expectRevert` (or, in Move, the test is `#[expected_failure]` and contains no `assert!`). Nothing checks a balance, a profit, or a stuck value.",
+    "title": "The only assertion is that a call reverts",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG18.md"
+  },
+  {
+    "id": "RG19",
+    "languages": [
+      "solidity"
+    ],
+    "measured": {
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      }
+    },
+    "severity": "error",
+    "severity_note": "error",
+    "slug": "setup-hides-storage-write",
+    "summary": "`setUp()` pranks as a privileged address and also writes protocol storage with `vm.store`, `stdstore`, `setArbitraryStorage` or `copyStorage`.",
+    "title": "setUp pranks as a role and writes storage",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG19.md"
+  },
+  {
+    "id": "RG20",
+    "languages": [
+      "solidity"
+    ],
+    "measured": {
+      "solidity": {
+        "fp": 0,
+        "fresh": false,
+        "labelled": 0,
+        "population": null,
+        "precision": null,
+        "reason": "no fresh Solidity labels; in-sample numbers are in docs/precision.md",
+        "split": null,
+        "status": "unmeasured",
+        "tp": 0,
+        "unclear": 0,
+        "wilson95": null
+      }
+    },
+    "severity": "error",
+    "severity_note": "error; runs only when --target and --target-commit are set",
+    "slug": "missing-citation",
+    "summary": "An import path, contract name or called function in the PoC is not present in the target tree at the pinned commit.",
+    "title": "A cited contract or function is not in the pinned target",
+    "url": "https://github.com/KhomDev/realism-gate/blob/main/docs/rules/RG20.md"
+  }
+]

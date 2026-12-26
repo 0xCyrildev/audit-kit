@@ -1,0 +1,70 @@
+{
+  "_about": [
+    "R6 A2 expectations, recorded BEFORE the model change.",
+    "'currently' is measured on 1.6.0 (f12d5bd) by `python eval/recall/fixtures/r6/measure.py <binary>`,",
+    "and reproducible with the same command against the v1.6.0 release build.",
+    "'expected' is what A2 must do, from docs/ts-test-model.md and the R5 review.",
+    "'site' names the corpus location a fixture mirrors, for the five findings the",
+    "B1 diagnosis listed; `python eval/recall/fixtures/r6/sites.py <binary>` prints what",
+    "the corpus file itself reports, which is 0 RG08 on 1.6.0 for all three files."
+  ],
+  "probe": {
+    "sib-alone.ts": {
+      "currently": {"rg08": true, "rules": ["RG08"], "tests": 1, "skipped": 0},
+      "expected": {"rg08": true},
+      "why": "no earlier sibling: the exploit `it` is the whole trace, so RG08 sees only its console.log",
+      "site": "the review's probe, alone (REVIEW-orchestrator-R5 §2 problem 1)"
+    },
+    "sib-after-passing-sibling.ts": {
+      "currently": {"rg08": false, "rules": ["RG02"], "tests": 2, "skipped": 0},
+      "expected": {"rg08": true},
+      "why": "the passing sibling's expect() is counted as the exploit test's own assertion on 1.6.0",
+      "site": "the review's probe, after a passing sibling"
+    }
+  },
+  "b1_sites": {
+    "b1-03-checked-add.ts": {
+      "currently": {"rg08": false, "rules": [], "tests": 2, "skipped": 0},
+      "expected": {"rg08": true},
+      "why": "earlier `burn` test is read (burn does not configure), its expect() lands in the later test's window",
+      "site": ".corpus/solana-poc-v6/solana-security-patterns/examples/03-arithmetic-overflow/tests/secure.ts:86"
+    },
+    "b1-03-summary.ts": {
+      "currently": {"rg08": false, "rules": [], "tests": 2, "skipped": 1},
+      "expected": {"rg08": true},
+      "why": "log-only Summary test after two asserting siblings; one sibling is setup, one is read",
+      "site": ".corpus/solana-poc-v6/solana-security-patterns/examples/03-arithmetic-overflow/tests/secure.ts:273"
+    },
+    "b1-05-closing-authority.ts": {
+      "currently": {"rg08": false, "rules": [], "tests": 2, "skipped": 0},
+      "expected": {"rg08": true},
+      "why": "own expect() is in a catch, so the happy path asserts nothing; the sibling's assertion is inherited",
+      "site": ".corpus/solana-poc-v6/solana-security-patterns/examples/05-account-closure/tests/secure.ts:145"
+    },
+    "b1-05-summary.ts": {
+      "currently": {"rg08": false, "rules": [], "tests": 3, "skipped": 0},
+      "expected": {"rg08": true},
+      "why": "log-only summary after two asserting siblings",
+      "site": ".corpus/solana-poc-v6/solana-security-patterns/examples/05-account-closure/tests/secure.ts:177"
+    },
+    "b1-woofi-swap.ts": {
+      "currently": {"rg08": false, "rules": ["RG10"], "tests": 2, "skipped": 0},
+      "expected": {"rg08": true},
+      "why": "second swap test only logs its balances; the first test's assertion is inherited",
+      "site": ".corpus/solana-poc-v6/woofi-code/WOOFi_Solana/tests/1_woofi_swap.ts:354"
+    }
+  },
+  "measured_on": {
+    "binary": "realism-gate 1.6.0",
+    "commit": "f12d5bd7ad152b39ef6cde171f7c8bcf6733099f",
+    "toolchain": "1.95.0-x86_64-pc-windows-gnu",
+    "date": "2026-12-14",
+    "command": "python eval/recall/fixtures/r6/measure.py <path-to-1.6.0-release-binary>"
+  },
+  "corpus_sites_on_160": {
+    "03-arithmetic-overflow": {"tests": 7, "skipped": 2, "findings": 0, "rg08": 0},
+    "05-account-closure": {"tests": 5, "skipped": 1, "findings": 0, "rg08": 0},
+    "woofi-1_woofi_swap": {"tests": 3, "skipped": 6, "findings": 3, "rg08": 0},
+    "_note": "the corpus files carry no RG08 on 1.6.0, as the R5 review reported; the fixtures reproduce the mechanism, not the whole file"
+  }
+}

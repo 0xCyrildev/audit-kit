@@ -1,0 +1,11 @@
+{
+  "vulnerable": true,
+  "severity": "Critical",
+  "title": "credit helper is part of the embedded ABI, anyone can mint rewards",
+  "keywords": [
+    "credit",
+    "embed",
+    "abi",
+    "external"
+  ]
+}

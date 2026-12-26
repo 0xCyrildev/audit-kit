@@ -1,0 +1,97 @@
+name: publish to the MCP Registry
+
+# Run by hand from main after "verify release" passed: publishes the released
+# tag's server.json to the MCP Registry and checks that it became the latest
+# version. GitHub proves to the registry which account the workflow belongs to,
+# so there is no login to renew and no stored secret.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag, e.g. v1.8.1
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-mcp
+
+jobs:
+  publish:
+    name: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # the login below
+    env:
+      TAG: ${{ inputs.tag }}
+      MCP_PUBLISHER_VERSION: v1.8.28
+    steps:
+      - name: The run is from main and names a published release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [ "$GITHUB_REF" = refs/heads/main ] || { echo "::error::run this from main, not $GITHUB_REF"; exit 1; }
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::not a release tag"; exit 1; }
+          state=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease --jq '"\(.isDraft) \(.isPrerelease)"') || {
+            echo "::error::no GitHub release $TAG"; exit 1; }
+          [ "$state" = "false false" ] || { echo "::error::$TAG is a draft or a pre-release"; exit 1; }
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+
+      - name: server.json and crates.io have this version
+        shell: bash
+        run: |
+          set -euo pipefail
+          v="${TAG#v}"
+          said=$(python3 -c 'import json; s = json.load(open("server.json")); print(*{s["version"], *(p["version"] for p in s["packages"])})')
+          [ "$said" = "$v" ] || { echo "::error::server.json at $TAG says $said, not $v"; exit 1; }
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -A "realism-gate-publish-mcp (github.com/KhomDev/realism-gate)" \
+            "https://crates.io/api/v1/crates/realism-gate/$v")
+          [ "$code" = 200 ] || { echo "::error::realism-gate $v is not on crates.io (HTTP $code)"; exit 1; }
+
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download mcp-publisher and verify its signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive=mcp-publisher_linux_amd64.tar.gz
+          url="https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION"
+          curl --fail --location --silent --show-error --remote-name-all "$url/$archive" "$url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+
+      # The registry's token lasts five minutes, so both happen here.
+      - name: Log in and publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish server.json
+
+      - name: The registry serves it as the latest version
+        shell: bash
+        run: |
+          set -euo pipefail
+          url=https://registry.modelcontextprotocol.io/v0.1/servers/io.github.KhomDev%2Frgate/versions/latest
+          for _ in 1 2 3 4 5 6; do
+            latest=$(curl -sS --fail "$url" | python3 -c 'import json, sys; print(json.load(sys.stdin)["server"]["version"])') || latest=unknown
+            [ "$latest" = "${TAG#v}" ] && { echo "the MCP Registry's latest version is $latest"; exit 0; }
+            sleep 10
+          done
+          echo "::error::the MCP Registry's latest version is $latest, not ${TAG#v}"
+          exit 1

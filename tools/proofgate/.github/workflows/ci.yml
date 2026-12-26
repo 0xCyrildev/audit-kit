@@ -1,0 +1,319 @@
+name: ci
+
+on:
+  push:
+    branches: [main, "release/**"]
+  pull_request:
+  # Work branches (p2/*) do not trigger the push filter and there is no PR
+  # for them, so the operator-approved CI has to be started by hand with
+  # `gh workflow run ci.yml --ref <branch>`. main/release pushes are unchanged.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  # ---------------------------------------------------------------- build & test
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install toolchain
+        run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
+
+      - name: Format check
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets --all-features -- -D warnings
+
+      # Includes tests/docs.rs: the rule pages and the README example are
+      # regenerated from the code and compared, so neither can drift.
+      - name: Test
+        run: cargo test --locked
+
+      - name: Smoke test
+        shell: bash
+        run: |
+          set -eu
+          cargo build --locked
+          ./target/debug/realism-gate --version
+          ./target/debug/rgate rules
+          ./target/debug/realism-gate explain RG06 > /dev/null
+          ./target/debug/realism-gate check tests/fixtures/good --no-declaration
+          # The severity floor ships every rule at `note` until a fresh cell
+          # passes it (docs/precision.md), so the rules must still fire on the
+          # bad fixtures: fail at `note`.
+          if ./target/debug/realism-gate check tests/fixtures/bad --no-declaration --fail-on note; then
+            echo "::error::the bad fixtures must fail the run"
+            exit 1
+          fi
+
+  # ------------------------------------------------------------ crates.io package
+  package:
+    name: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install toolchain
+        run: rustup toolchain install stable --profile minimal
+
+      # The published crate is the program, not the corpus or the fixtures.
+      # Anything outside src/ and the five top-level files is a mistake.
+      - name: Package contents
+        shell: bash
+        run: |
+          set -eu
+          cargo package -p realism-gate --list --locked > /tmp/files.txt
+          cat /tmp/files.txt
+          if grep -vE '^(src/.*\.rs|Cargo\.toml|Cargo\.toml\.orig|Cargo\.lock|README\.md|LICENSE|CHANGELOG\.md|\.cargo_vcs_info\.json)$' /tmp/files.txt; then
+            echo "::error::unexpected files in the crate"
+            exit 1
+          fi
+
+      # Plain `cargo package -p realism-gate --no-verify` fails until the
+      # workspace sub-crates are on crates.io: Cargo rewrites the path
+      # dependencies to their registry versions and resolves them before it
+      # writes the archive (PACKAGING.md). The script packages the same crate
+      # through a temporary [patch.crates-io] mapping, which proves the
+      # archive; publishing stays approval-gated.
+      - name: Package the binary crate
+        shell: bash
+        run: bash scripts/package-order.sh realism-gate
+
+  # --------------------------------------------------------------------- MSRV
+  msrv:
+    name: msrv
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Read the declared MSRV
+        id: msrv
+        shell: bash
+        run: |
+          set -eu
+          version=$(grep -E '^rust-version' Cargo.toml | head -n1 | sed -E 's/.*"(.*)".*/\1/')
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "MSRV from Cargo.toml: $version"
+
+      - name: Install MSRV toolchain
+        run: rustup toolchain install ${{ steps.msrv.outputs.version }} --profile minimal
+
+      - name: Test on MSRV
+        run: cargo +${{ steps.msrv.outputs.version }} test --locked
+
+  # The minimum is pinned to an exact release, not `stable`, so a new stable
+  # cannot move it silently. Check is enough here: the full test run is the
+  # job above, on the declared minimum.
+  msrv-pin:
+    name: msrv (1.95.0, check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install the pinned toolchain
+        run: rustup toolchain install 1.95.0 --profile minimal
+
+      - name: Check on 1.95.0
+        run: cargo +1.95.0 check --locked
+
+  # --------------------------------------------------------------- shell tests
+  shell-tests:
+    name: shell tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The Action's provenance gate, with a fake gh: default-on, a failed
+      # verification, a missing gh, and the opt-out, plus the action.yml wiring.
+      - name: Action attestation gate
+        shell: bash
+        run: bash scripts/test-verify-attestation.sh
+
+      # The release packager must be deterministic, because the reproducibility
+      # workflow compares its archive hash with the published SHA256SUMS entry.
+      - name: Release packaging determinism
+        shell: bash
+        run: bash scripts/test-package-release.sh
+
+  # ------------------------------------------------------- trace, in a container
+  trace:
+    name: trace (container)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install toolchain
+        run: rustup toolchain install stable --profile minimal
+
+      - name: Build
+        run: cargo build --locked
+
+      - name: Build the image from the printed Dockerfile
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./target/debug/realism-gate trace --print-dockerfile \
+            | docker build --build-arg SOLC=0.8.30 -t realism-gate-trace:1.5.1 -
+
+      # The fakes, the honest PoCs, and a project that tries to reach the
+      # network, the environment, the files and a shell.
+      - name: Run it
+        run: bash scripts/test-trace-container.sh target/debug/realism-gate
+
+  # ------------------------------------------------------------- supply chain
+  deny:
+    name: cargo-deny
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          command: check
+          arguments: --all-features
+
+  audit:
+    name: cargo-audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install toolchain
+        run: rustup toolchain install stable --profile minimal
+
+      - name: Install cargo-audit
+        uses: taiki-e/install-action@cdd500fcb345d29dabc5617aab1edf24d5211116 # cargo-audit tag
+
+      # .cargo/audit.toml ignores advisories for crates that are in Cargo.lock
+      # only as optional dependencies nobody enables. If one of them ever
+      # enters the real build graph, the ignore is no longer true: fail.
+      - name: Ignored vulnerable crates are not built
+        shell: bash
+        run: |
+          set -eu
+          for crate in crypto-bigint; do
+            if cargo tree -i "$crate" --target all -e all 2>/dev/null | grep -q .; then
+              echo "::error::$crate is now in the build graph; its advisory ignore must be revisited"
+              cargo tree -i "$crate" --target all -e all
+              exit 1
+            fi
+          done
+          echo "ignored crates are absent from the build graph"
+
+      - name: Audit
+        run: cargo audit
+
+  # ------------------------------------------------------- the no-network claim
+  no-network:
+    name: no network code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install toolchain
+        run: rustup toolchain install stable --profile minimal
+
+      # A PoC under review may be for an embargoed finding. The checker must
+      # never be able to send it anywhere, so this is a property, not a promise.
+      - name: Dependency graph carries no network crate
+        shell: bash
+        run: |
+          set -eu
+          cargo tree --edges normal --prefix none --no-dedupe \
+            | awk '{print $1}' | sort -u > /tmp/packages.txt
+          echo "packages in the normal dependency graph: $(wc -l < /tmp/packages.txt)"
+          deny='reqwest|hyper|ureq|curl|isahc|surf|attohttpc|tokio|async-std|native-tls|rustls|openssl|tungstenite'
+          if grep -E "^($deny)(-|$)" /tmp/packages.txt; then
+            echo "::error::realism-gate must not depend on a network crate"
+            exit 1
+          fi
+
+      - name: No socket or request code in src/
+        shell: bash
+        run: |
+          set -eu
+          if grep -rniE '(TcpStream|UdpSocket|TcpListener|std::net|reqwest|hyper|ureq|attohttpc|isahc)' src/ crates/*/src/ ; then
+            echo "::error::network code found in src/"
+            exit 1
+          fi
+
+  # ------------------------------------------------------------- repo hygiene
+  hygiene:
+    name: hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      # No host paths, no private-workspace strings, no platform or target
+      # names in fixtures and docs, no mojibake.
+      - name: Hygiene checks
+        run: python scripts/check_hygiene.py
+
+  # --------------------------------------------- the published corpus numbers
+  corpus:
+    name: corpus benchmark
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install toolchain
+        run: rustup toolchain install stable --profile minimal
+
+      - name: Build
+        run: cargo build --release --locked
+
+      # Re-measures the numbers in docs/benchmark.md against the pinned corpus
+      # commit and fails if they moved. A rule change that moves them must
+      # update the document in the same pull request.
+      - name: Measure and compare
+        run: bash scripts/bench-corpus.sh --check
+
+  # ------------------------------------------- the published precision numbers
+  eval:
+    name: precision evaluation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install toolchain
+        run: rustup toolchain install stable --profile minimal
+
+      - name: Build
+        run: cargo build --release --locked
+
+      # The "before" side of every before/after figure is the 0.1.0 release
+      # binary itself, checked against the release's SHA256SUMS.
+      - name: Fetch the 0.1.0 release binary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p /tmp/rg010 && cd /tmp/rg010
+          gh release download v0.1.0 --repo KhomDev/realism-gate \
+            --pattern 'realism-gate-0.1.0-x86_64-unknown-linux-gnu.tar.gz' --pattern SHA256SUMS
+          sha256sum -c SHA256SUMS --ignore-missing
+          tar xzf realism-gate-0.1.0-x86_64-unknown-linux-gnu.tar.gz
+
+      # Regenerates every flag file and the precision tables from the pinned
+      # corpora and the committed labels, and fails if anything differs or if
+      # a rule below the 80% floor ships as error (ruling R3).
+      - name: Reproduce the evaluation
+        run: bash eval/run.sh /tmp/rg010/realism-gate-0.1.0-x86_64-unknown-linux-gnu/realism-gate target/release/realism-gate --check

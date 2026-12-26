@@ -5,3 +5,10 @@ __pycache__/
 *.pyc
 .venv/
 node_modules/
+
+# Build artifacts (rebuildable — not committed)
+target/
+*.jar
+tools/oraclescan/src/jars/
+tools/proofgate/target/
+tools/precedent/target/

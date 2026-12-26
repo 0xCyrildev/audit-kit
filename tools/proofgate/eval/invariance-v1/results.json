@@ -1,0 +1,801 @@
+{
+  "seed": "rg-m1-invariance-2026-12-01",
+  "binary_sha256": "e404377fde9256c99cc0e27291a15f8af5ca90c55e5ddb78874c2a9011620e8a",
+  "sampled": 113,
+  "skipped_fragment": 7,
+  "comment_violations": 0,
+  "leading_violations": 0,
+  "cases": [
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2021-05/bEarn_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2022-12/FPR_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2023-11/TheStandard_io_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2024-02/GAIN_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2022-03/Fantasm_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2022-08/EGD_Finance_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2021-09/ZABU_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2026-07/SummerFi_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2021-10/Cream_2_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2023-07/MintoFinance_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2026-05/Ekubo_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2023-07/SUT_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2024-06/YYS_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2024-03/Woofi_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2022-10/INUKO_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2025-01/RoulettePotV2_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2023-07/GYMNET_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2024-09/unverified_a89f_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2022-11/SEAMAN_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2024-04/UPS_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2024-04/SQUID_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2025-06/WaleCoin_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2024-07/Spectra_finance_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2023-12/DominoTT_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2026-06/OLPC_exp.sol",
+      "findings": 3,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2022-10/XaveFinance_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2025-02/Venus_ZKSync_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2025-07/WhereIsMyDragonTreasure_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2024-06/Bazaar_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs",
+      "file": ".corpus/defihacklabs/src/test/2025-03/PTM_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2024-03/CGT_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2023-07/Civfund_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2024-05/OSN_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2024-04/NGFS_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2026-09/MUS_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2024-02/Babyloogn_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2024-07/DeFiPlaza_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2023-01/SHOCO_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2023-10/BelugaDex_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2021-08/WaultFinance_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2026-06/AztecConnect_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2026-09/BonfireSwap_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2026-10/X100Senate_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2021-03/dodo_flashloan_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2023-02/Starlink_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2023-11/KyberSwap_exp.eth.1.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2025-08/WXC_Token_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2023-11/KyberSwap/interfaces/oracle/IPoolOracle.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2022-06/Discover_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2021-09/DaoMaker_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2024-04/ATM_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2026-06/WHALE_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2022-09/ZoomproFinance_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2022-10/EFLeverVault_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2025-11/Moonwell_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2023-08/BTC20_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2026-09/GDC_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2021-05/bEarn_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2026-04/giddyvaultv3_compound_auth_exp.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defihacklabs-later",
+      "file": ".corpus/defihacklabs-later/src/test/2024-02/RuggedArt_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/Visibility.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/Flashloan-flaw.sol",
+      "findings": 2,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/Price_manipulation.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/Immunefi_ch1.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/TransientStorageMisuse.t.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/SignatureReplay.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/Selfdestruct.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/Oracle-stale.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/Randomness.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/Returnvalue.sol",
+      "findings": 2,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/SenseFinance_exp.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/unsafe-downcast.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/recoverERC20.sol",
+      "findings": 2,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/Reentrancy.sol",
+      "findings": 2,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/empty-loop.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/ApproveScam.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/payable-transfer.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/fee-on-transfer.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/phantom-permit.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/return-break.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/Storage-collision-audio.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/Invariant.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/NFT-transfer.sol",
+      "findings": 2,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/Array-deletion.sol",
+      "findings": 2,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/self-transfer.sol",
+      "findings": 2,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/Overflow2.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/UniswapV3ETHRefundExploit.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/UnsafeCall.sol",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/ERC777-reentrancy.sol",
+      "findings": 2,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "defivulnlabs",
+      "file": ".corpus/defivulnlabs/src/test/Precision-loss.sol",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/cs-solizardking--clawd-percolator/programs/percolator-prog/tests/build_profile.rs",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/pump-science/clients/js/src/generated/accounts/bondingCurve.ts",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/woofi-code/WOOFi_Solana/programs/woofi/src/errors.rs",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/cs-mm88nl-web--casi-app/tests/unit/casi-errors.test.ts",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/orderly-code/solana-vault/packages/solana/contracts/programs/solana-vault/src/instructions/oapp_instr/init_oapp.rs",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/ottersec-devcave-2025/pwn/cut-and-run/server/src/main.rs",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/cs-danielasaboro--solana_badger/tests/closing-accounts.test.ts",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/neodyme-solana-ctf/HalbornCTF_Rust_Solana/ctf/src/state.rs",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/orderly-code/solana-vault/packages/solana/contracts/programs/solana-vault/src/instructions/mod.rs",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/cs-danielasaboro--solana_badger/tests/pinocchio/integer-overflow.pinocchio.test.ts",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/solana-security-patterns/examples/01-missing-account-validation/tests/secure.ts",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/cs-solizardking--clawd-percolator/programs/percolator-prog/tests/v16_cu.rs",
+      "findings": 148,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/neodyme-workshop/pocs/src/bin/level3.rs",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/woofi-code/WOOFi_Solana/programs/woofi/src/util/decimals.rs",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/cs-mm88nl-web--casi-app/tests/unit/solitaire.test.ts",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/ottersec-devcave-2025/pwn/cut-and-run/program/tests/cut-and-run.ts",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/cs-neocryptoquant--solana-security-template/tests/multisig_payer.rs",
+      "findings": 1,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/ottersec-devcave-2025/pwn/cut-and-run/attachments/program/programs/cut-and-run/src/state.rs",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/ottersec-devcave-2025/pwn/e2e-nft-trading/attachments/server/src/main.rs",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/web3-master-audit-reports/immunefi/2026-05-onre/PoC.ts",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/ottersec-devcave-2025/pwn/cut-and-run/program/programs/cut-and-run/tests/solve_base_program_test.rs",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/cs-solizardking--clawd-percolator/programs/percolator-prog/tests/v16_fork_lp_vault_state_tests.rs",
+      "findings": 11,
+      "comment_ok": true,
+      "leading_ok": true
+    },
+    {
+      "corpus": "solana-poc-v6",
+      "file": ".corpus/solana-poc-v6/web3-master-audit-reports/immunefi/2026-05-ostium/PoC.ts",
+      "findings": 0,
+      "comment_ok": true,
+      "leading_ok": true
+    }
+  ]
+}

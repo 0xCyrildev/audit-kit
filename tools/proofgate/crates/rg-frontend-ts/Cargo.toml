@@ -1,0 +1,18 @@
+[package]
+name = "rg-frontend-ts"
+version = "1.8.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Anchor TypeScript frontend for realism-gate: lowers oxc's AST into the shared IR. Internal crate of realism-gate: no API stability guarantee outside that package."
+license-file.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords = ["realism-gate", "security", "poc"]
+
+[dependencies]
+rg-ir.workspace = true
+oxc_allocator.workspace = true
+oxc_ast.workspace = true
+oxc_parser.workspace = true
+oxc_span.workspace = true

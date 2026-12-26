@@ -1,0 +1,9 @@
+{
+  "vulnerable": true,
+  "severity": "High",
+  "title": "signed transfer has no nonce, signatures replay",
+  "keywords": [
+    "nonce",
+    "replay"
+  ]
+}

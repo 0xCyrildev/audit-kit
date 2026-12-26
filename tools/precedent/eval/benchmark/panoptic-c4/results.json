@@ -1,0 +1,1136 @@
+{
+  "schema": "priorart.benchmark.results/v1",
+  "generated_by": "eval/benchmark/run.py",
+  "corpus": {
+    "manifest_sha256": "6607c4d6c9f6807d6c30b974a8b5d90095d6cdafbf4200f5946055454cfd6336",
+    "labels_sha256": "88d4812d8b3dbe6b0e4cd6e16db131b8e0f2b9d59cae861bda8d545dd79f1778",
+    "sources": {
+      "prior_audit": {
+        "id": "c4-2023-11-panoptic-audit",
+        "repo": "code-423n4/2023-11-panoptic-findings",
+        "commit": "85bd107fdd5783e8ac5363490dec3e3e213e9f31",
+        "path": "report.md"
+      },
+      "known_issues": {
+        "id": "c4-2024-04-panoptic-contest",
+        "repo": "code-423n4/2024-04-panoptic",
+        "commit": "a65595a1de8ba388f15fadd8594738eab50d0331",
+        "path": "README.md",
+        "section": "## Automated Findings / Publicly Known Issues"
+      }
+    },
+    "prior_items": 28,
+    "findings": 367,
+    "accepted": 11,
+    "invalid": 356,
+    "duplicates": 80,
+    "known_prior": 3,
+    "seed": "priorart-bench-panoptic-c4-2026-11-25"
+  },
+  "label_agreement": {
+    "n": 20,
+    "agree": 19,
+    "rate": 0.95,
+    "wilson95": [
+      0.7639,
+      0.9911
+    ],
+    "method": "blinded second reader (a separate AI subagent) labelled the same 20 from the title and the prior-item list only, without the first reader's labels; the first reader's labels were stated before the blind result arrived",
+    "note": "label stability of one reader, not correctness; the labels and the sample are published"
+  },
+  "tool": {
+    "path": "target/release/priorart.exe",
+    "version": "priorart 0.2.2",
+    "binary_sha256": "b94598788be205483a3795b3097182564d2218e7a717857511e78d9865137128",
+    "matching_rule": ">= 2 strong identifiers, ranked top-k (EXECUTION-BRIEF 3.3)"
+  },
+  "frozen": {
+    "k": 5,
+    "seed": "priorart-bench-panoptic-c4-2026-11-25",
+    "manifest_sha256": "6607c4d6c9f6807d6c30b974a8b5d90095d6cdafbf4200f5946055454cfd6336",
+    "labels_sha256": "88d4812d8b3dbe6b0e4cd6e16db131b8e0f2b9d59cae861bda8d545dd79f1778",
+    "heldout_opened": true,
+    "harness_sha256": "25c9e17a69c076cf504582d23a17469343bb6a778f0d61ef9df3d5a728a13b6a"
+  },
+  "measurements": {
+    "known_prior_recall": {
+      "n": 3,
+      "hits": 0,
+      "recall": 0.0,
+      "wilson95": [
+        0.0,
+        0.5615
+      ],
+      "status": "underpowered",
+      "reason": "fewer than 5 defensible known-prior positives exist in this corpus; the value is reported with its n but is not a rate (see BENCHMARK.md dead ends)"
+    },
+    "false_alarm_rate": {
+      "n": 11,
+      "alarms": 6,
+      "rate": 0.5455,
+      "wilson95": [
+        0.2801,
+        0.7873
+      ],
+      "status": "measured",
+      "tool_errors": 0
+    },
+    "duplicate_recall": {
+      "n": 80,
+      "hits": 38,
+      "recall": 0.475,
+      "wilson95": [
+        0.3692,
+        0.583
+      ],
+      "status": "measured",
+      "note": "supplementary judged-duplicate retrieval, not the plan's known-issue metric"
+    }
+  },
+  "run_history": [],
+  "release": {
+    "measured_binary_sha256": "b94598788be205483a3795b3097182564d2218e7a717857511e78d9865137128",
+    "release_binary_sha256": null,
+    "source_commit": "ef065da30193704d2e90d34b0a25741f1940a091",
+    "tag": null,
+    "status": "the measured binary is a local release-profile build; record the published release binary hash and tag here when this corpus's measurement is tied to a release"
+  },
+  "per_query": [
+    {
+      "id": "inv:276",
+      "measure": "known_prior_recall",
+      "hit": false,
+      "expected": "c4-2023-11:M-02",
+      "returned": [
+        "item-0021"
+      ]
+    },
+    {
+      "id": "inv:390",
+      "measure": "known_prior_recall",
+      "hit": false,
+      "expected": "ki-2024-04:7",
+      "returned": [
+        "item-0008"
+      ]
+    },
+    {
+      "id": "inv:487",
+      "measure": "known_prior_recall",
+      "hit": false,
+      "expected": "ki-2024-04:16",
+      "returned": []
+    },
+    {
+      "id": "acc:363-M",
+      "measure": "false_alarm_rate",
+      "alarm": true,
+      "returned": [
+        "item-0021"
+      ]
+    },
+    {
+      "id": "acc:374-M",
+      "measure": "false_alarm_rate",
+      "alarm": true,
+      "returned": [
+        "item-0021"
+      ]
+    },
+    {
+      "id": "acc:438-H",
+      "measure": "false_alarm_rate",
+      "alarm": false,
+      "returned": []
+    },
+    {
+      "id": "acc:459-M",
+      "measure": "false_alarm_rate",
+      "alarm": true,
+      "returned": [
+        "item-0021"
+      ]
+    },
+    {
+      "id": "acc:462-M",
+      "measure": "false_alarm_rate",
+      "alarm": true,
+      "returned": [
+        "item-0021"
+      ]
+    },
+    {
+      "id": "acc:469-M",
+      "measure": "false_alarm_rate",
+      "alarm": false,
+      "returned": []
+    },
+    {
+      "id": "acc:479-M",
+      "measure": "false_alarm_rate",
+      "alarm": false,
+      "returned": []
+    },
+    {
+      "id": "acc:482-M",
+      "measure": "false_alarm_rate",
+      "alarm": false,
+      "returned": []
+    },
+    {
+      "id": "acc:497-H",
+      "measure": "false_alarm_rate",
+      "alarm": true,
+      "returned": [
+        "item-0021"
+      ]
+    },
+    {
+      "id": "acc:498-M",
+      "measure": "false_alarm_rate",
+      "alarm": true,
+      "returned": [
+        "item-0021",
+        "item-0008"
+      ]
+    },
+    {
+      "id": "acc:537-M",
+      "measure": "false_alarm_rate",
+      "alarm": false,
+      "returned": []
+    },
+    {
+      "id": "dup:374-M/140.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "acc:374-M",
+      "returned": [
+        "item-0005",
+        "item-0015",
+        "item-0730",
+        "item-0542",
+        "item-1003"
+      ]
+    },
+    {
+      "id": "dup:374-M/343.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "acc:374-M",
+      "returned": [
+        "item-0005",
+        "item-1055",
+        "item-0015",
+        "item-1307",
+        "item-0668"
+      ]
+    },
+    {
+      "id": "dup:374-M/444.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "acc:374-M",
+      "returned": [
+        "item-0730",
+        "item-0542",
+        "item-0041",
+        "item-0849",
+        "item-0777"
+      ]
+    },
+    {
+      "id": "dup:469-M/266.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "acc:469-M",
+      "returned": [
+        "item-0392",
+        "item-0021",
+        "item-0259",
+        "item-1415",
+        "item-0426"
+      ]
+    },
+    {
+      "id": "dup:497-H/098.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "acc:497-H",
+      "returned": [
+        "item-0036",
+        "item-1307",
+        "item-1003",
+        "item-0041",
+        "item-0730"
+      ]
+    },
+    {
+      "id": "dup:497-H/335.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "acc:497-H",
+      "returned": [
+        "item-0036",
+        "item-1003",
+        "item-0041",
+        "item-1500",
+        "item-1016"
+      ]
+    },
+    {
+      "id": "dup:497-H/340.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "acc:497-H",
+      "returned": [
+        "item-1003",
+        "item-0036",
+        "item-0015",
+        "item-1307",
+        "item-0041"
+      ]
+    },
+    {
+      "id": "dup:497-H/376.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "acc:497-H",
+      "returned": [
+        "item-1003",
+        "item-0036",
+        "item-1307",
+        "item-0015",
+        "item-1089"
+      ]
+    },
+    {
+      "id": "dup:497-H/461.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "acc:497-H",
+      "returned": [
+        "item-1003",
+        "item-0036",
+        "item-0015",
+        "item-1089",
+        "item-1500"
+      ]
+    },
+    {
+      "id": "dup:498-M/463.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "acc:498-M",
+      "returned": [
+        "item-0041",
+        "item-0547",
+        "item-0510",
+        "item-1461",
+        "item-0523"
+      ]
+    },
+    {
+      "id": "dup:498-M/465.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "acc:498-M",
+      "returned": [
+        "item-0547",
+        "item-0510",
+        "item-0041",
+        "item-1461",
+        "item-0523"
+      ]
+    },
+    {
+      "id": "dup:498-M/496.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "acc:498-M",
+      "returned": [
+        "item-0041",
+        "item-0510",
+        "item-1461",
+        "item-0547",
+        "item-0523"
+      ]
+    },
+    {
+      "id": "dup:537-M/030.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "acc:537-M",
+      "returned": [
+        "item-0153",
+        "item-0184",
+        "item-1504",
+        "item-0046",
+        "item-0912"
+      ]
+    },
+    {
+      "id": "dup:537-M/204.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "acc:537-M",
+      "returned": [
+        "item-0426",
+        "item-0713",
+        "item-1185",
+        "item-0446",
+        "item-1504"
+      ]
+    },
+    {
+      "id": "dup:537-M/351.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "acc:537-M",
+      "returned": [
+        "item-1504",
+        "item-0153",
+        "item-0184",
+        "item-0046",
+        "item-0912"
+      ]
+    },
+    {
+      "id": "dup:537-M/486.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "acc:537-M",
+      "returned": [
+        "item-0897",
+        "item-1055",
+        "item-0189",
+        "item-0476",
+        "item-0003"
+      ]
+    },
+    {
+      "id": "dup:537-M/547.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "acc:537-M",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-195/248.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-195",
+      "returned": [
+        "item-1432",
+        "item-0846",
+        "item-1443",
+        "item-1262",
+        "item-0575"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-195/309.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-195",
+      "returned": [
+        "item-1432",
+        "item-1262",
+        "item-0846",
+        "item-0575",
+        "item-1387"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-195/341.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-195",
+      "returned": [
+        "item-1432"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-195/344.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-195",
+      "returned": [
+        "item-1432",
+        "item-1262"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-195/437.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-195",
+      "returned": [
+        "item-1432",
+        "item-0774",
+        "item-0775",
+        "item-1318",
+        "item-1262"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-195/506.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-195",
+      "returned": [
+        "item-1432"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-195/536.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-195",
+      "returned": [
+        "item-1443",
+        "item-1262",
+        "item-1432",
+        "item-1501",
+        "item-0575"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-227/434.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-227",
+      "returned": [
+        "item-0998",
+        "item-1092",
+        "item-0925",
+        "item-0930",
+        "item-0002"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-239/268.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-239",
+      "returned": [
+        "item-1432",
+        "item-0846",
+        "item-1262",
+        "item-0575",
+        "item-1387"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-304/200.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-304",
+      "returned": [
+        "item-0595",
+        "item-1338",
+        "item-1272",
+        "item-1448",
+        "item-1449"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-304/292.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-304",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-304/520.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-304",
+      "returned": [
+        "item-0982",
+        "item-0239",
+        "item-0243",
+        "item-0983",
+        "item-1006"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-313/247.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-313",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-313/310.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-313",
+      "returned": [
+        "item-0810",
+        "item-1089",
+        "item-1090",
+        "item-0510",
+        "item-0351"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-313/581.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-313",
+      "returned": [
+        "item-0011",
+        "item-0013",
+        "item-0697",
+        "item-0002",
+        "item-0896"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-349/006.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-349",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-349/052.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-349",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-349/101.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-349",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-349/111.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-349",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-349/124.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-349",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-349/259.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-349",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-352/532.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-352",
+      "returned": [
+        "item-0547",
+        "item-0809",
+        "item-0041",
+        "item-1461",
+        "item-0510"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-357/049.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-357",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-357/224.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-357",
+      "returned": [
+        "item-0893",
+        "item-0885",
+        "item-1465",
+        "item-1469",
+        "item-0467"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-365/063.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-365",
+      "returned": [
+        "item-0708",
+        "item-0109",
+        "item-0263",
+        "item-0908",
+        "item-1203"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-365/108.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-365",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-365/149.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-365",
+      "returned": [
+        "item-0886",
+        "item-1073",
+        "item-0169",
+        "item-0892",
+        "item-0267"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-365/319.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-365",
+      "returned": [
+        "item-0109",
+        "item-0708",
+        "item-0263",
+        "item-0814",
+        "item-0685"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-365/331.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-365",
+      "returned": [
+        "item-1073",
+        "item-0267",
+        "item-0247",
+        "item-0892",
+        "item-0884"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-365/348.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-365",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-365/411.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-365",
+      "returned": [
+        "item-1073",
+        "item-0892",
+        "item-0888",
+        "item-0884",
+        "item-0267"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-365/447.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-365",
+      "returned": [
+        "item-0708",
+        "item-0263",
+        "item-0814",
+        "item-0685",
+        "item-0109"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-365/468.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-365",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-365/493.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-365",
+      "returned": [
+        "item-1073",
+        "item-0267",
+        "item-0247",
+        "item-0708",
+        "item-0109"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-365/543.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-365",
+      "returned": [
+        "item-1073",
+        "item-0267",
+        "item-0247",
+        "item-0884",
+        "item-0708"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-421/186.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-421",
+      "returned": [
+        "item-0041",
+        "item-0777",
+        "item-1387",
+        "item-1262",
+        "item-0145"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-435/415.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-435",
+      "returned": [
+        "item-1476",
+        "item-0280",
+        "item-0818",
+        "item-0189",
+        "item-1322"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-466/307.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-466",
+      "returned": [
+        "item-0777",
+        "item-1451",
+        "item-1262",
+        "item-0730",
+        "item-0542"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-500/025.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-500",
+      "returned": [
+        "item-0296",
+        "item-0101",
+        "item-1310"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-500/225.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-500",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-500/226.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-500",
+      "returned": [
+        "item-0296",
+        "item-0101",
+        "item-1310"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-500/298.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-500",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-501/043.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-501",
+      "returned": [
+        "item-1490",
+        "item-1430",
+        "item-0009",
+        "item-1492",
+        "item-0905"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-501/061.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-501",
+      "returned": [
+        "item-1490",
+        "item-1430",
+        "item-0009",
+        "item-1492",
+        "item-1491"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-501/229.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-501",
+      "returned": [
+        "item-1490",
+        "item-1468",
+        "item-0892",
+        "item-0441",
+        "item-0884"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-501/267.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-501",
+      "returned": [
+        "item-1490",
+        "item-0884",
+        "item-1464",
+        "item-1468",
+        "item-1208"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-501/300.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-501",
+      "returned": [
+        "item-1490",
+        "item-0814",
+        "item-0008",
+        "item-1430",
+        "item-0009"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-501/358.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-501",
+      "returned": [
+        "item-0008",
+        "item-1491",
+        "item-0884",
+        "item-1490",
+        "item-0467"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-501/370.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-501",
+      "returned": [
+        "item-1490",
+        "item-1430",
+        "item-0009",
+        "item-1492",
+        "item-0110"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-501/410.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-501",
+      "returned": [
+        "item-0109",
+        "item-0164",
+        "item-0814",
+        "item-0708",
+        "item-0263"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-501/513.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-501",
+      "returned": [
+        "item-1430",
+        "item-1490",
+        "item-1130",
+        "item-1152",
+        "item-0110"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-501/553.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-501",
+      "returned": [
+        "item-0008",
+        "item-1491",
+        "item-1490",
+        "item-0467",
+        "item-0885"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-523/089.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-523",
+      "returned": [
+        "item-1496",
+        "item-1325",
+        "item-1390",
+        "item-0916"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-523/153.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-523",
+      "returned": [
+        "item-0426",
+        "item-0713",
+        "item-0446",
+        "item-0916",
+        "item-1496"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-523/251.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-523",
+      "returned": [
+        "item-1496",
+        "item-1494",
+        "item-0426",
+        "item-0713",
+        "item-1403"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-531/207.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-531",
+      "returned": [
+        "item-1089",
+        "item-1500",
+        "item-1090",
+        "item-0849",
+        "item-0781"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-562/136.md",
+      "measure": "duplicate_recall",
+      "hit": true,
+      "expected": "inv:invalid-562",
+      "returned": [
+        "item-1504",
+        "item-0153",
+        "item-0184",
+        "item-0046",
+        "item-0912"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-562/431.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-562",
+      "returned": [
+        "item-1069",
+        "item-0184"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-562/483.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-562",
+      "returned": []
+    },
+    {
+      "id": "dup:invalid/invalid-571/058.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-571",
+      "returned": [
+        "item-0021",
+        "item-0392",
+        "item-0259"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-571/096.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-571",
+      "returned": [
+        "item-0392",
+        "item-0021",
+        "item-1073",
+        "item-0814",
+        "item-0708"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-571/209.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-571",
+      "returned": [
+        "item-0814",
+        "item-0708",
+        "item-0109",
+        "item-0263",
+        "item-1203"
+      ]
+    },
+    {
+      "id": "dup:invalid/invalid-571/552.md",
+      "measure": "duplicate_recall",
+      "hit": false,
+      "expected": "inv:invalid-571",
+      "returned": [
+        "item-0392",
+        "item-0021",
+        "item-0814",
+        "item-1073",
+        "item-0708"
+      ]
+    }
+  ],
+  "tool_errors": [],
+  "not_claimed": [
+    "not a measurement of whether priorart finds bugs: the corpus is judged human findings",
+    "not a false-positive rate on model-written hypotheses",
+    "not a duplicate-detector score for submissions against public reports: the duplicate variant is a reading list and never a duplicate verdict",
+    "the known-prior positives are one reader's grounding, not the judge's published reason",
+    "the corpus is smaller than the Tapioca corpus (9 audit prior items), so the false-alarm denominator is not comparable across the two corpora",
+    "the first measured run opened this corpus's frozen held-out split; the number is out-of-sample with respect to matcher development, but no held-out remainder is left"
+  ]
+}

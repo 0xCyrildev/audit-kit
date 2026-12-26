@@ -1,0 +1,432 @@
+name: realism-gate PoC check
+description: Flag what makes a Foundry or Solana (Rust, Anchor TS) PoC prove less than it claims. Static, no toolchain needed.
+author: KhomDev
+branding:
+  icon: shield
+  color: gray-dark
+
+inputs:
+  path:
+    description: Files, directories or globs of Foundry (.sol) or Solana tests (Rust .rs, Anchor .ts/.js), space-separated. A Solana program's tests are usually in tests/.
+    required: false
+    default: test/
+  version:
+    description: realism-gate release to run, e.g. v0.6.1. Empty means the release this action belongs to.
+    required: false
+    default: ""
+  changed-only:
+    description: On a pull request (or push), report only findings in files it changes. Everything is still read.
+    required: false
+    default: "true"
+  fail-on:
+    description: none, note, warn or error. The job fails on a finding at or above this level.
+    required: false
+    default: error
+  comment:
+    description: On a pull request, keep one comment with the results, edited in place (needs pull-requests write).
+    required: false
+    default: "true"
+  sarif:
+    description: Also write SARIF and upload it to GitHub code scanning (needs security-events write).
+    required: false
+    default: "false"
+  declaration:
+    description: Path to a realism.yaml. Empty means ./realism.yaml if it exists.
+    required: false
+    default: ""
+  report:
+    description: Path to the finding report. Enables the claim table (printed in the log) and, with `card`, the evidence card.
+    required: false
+    default: ""
+  claims:
+    description: Path to a claims.yaml (schema realism-gate.claims/v1). Empty means claims.yaml next to the report, then a front-matter block, then heuristics, which are labelled inferred.
+    required: false
+    default: ""
+  card:
+    description: Write an evidence card (Markdown and JSON) into the run's output directory. Needs `report` or `claims`.
+    required: false
+    default: "false"
+  args:
+    description: Extra arguments for `realism-gate check`.
+    required: false
+    default: ""
+  github-token:
+    description: Token for the PR comment and for fetching the base commit.
+    required: false
+    default: ${{ github.token }}
+  verify-attestation:
+    description: Verify the downloaded release archive's build provenance with `gh attestation verify` before running it. Fails closed when `gh` is missing or verification fails. Set false only for a release published without attestations.
+    required: false
+    default: "true"
+  binary:
+    description: For testing this action. A realism-gate binary to run instead of downloading one.
+    required: false
+    default: ""
+  paths:
+    description: Deprecated (0.1.0 name of `path`). Used when set.
+    required: false
+    default: ""
+  upload-sarif:
+    description: Deprecated (0.1.0 name of `sarif`). "true" turns `sarif` on.
+    required: false
+    default: "false"
+
+outputs:
+  exit-code:
+    description: 0 clean, 1 a finding at or above fail-on, 2 usage or input error.
+    value: ${{ steps.run.outputs.exit-code }}
+  errors:
+    description: Active findings at error.
+    value: ${{ steps.run.outputs.errors }}
+  warnings:
+    description: Active findings at warn.
+    value: ${{ steps.run.outputs.warnings }}
+  notes:
+    description: Active findings at note.
+    value: ${{ steps.run.outputs.notes }}
+  version:
+    description: The realism-gate version that ran.
+    value: ${{ steps.install.outputs.version }}
+  report:
+    description: Path of the JSON report.
+    value: ${{ steps.run.outputs.report }}
+  markdown:
+    description: Path of the Markdown summary (what the comment and step summary show).
+    value: ${{ steps.run.outputs.markdown }}
+  sarif:
+    description: Path of the SARIF report, when `sarif` is on.
+    value: ${{ steps.run.outputs.sarif }}
+  card:
+    description: Path of the evidence card Markdown, when `card` is on.
+    value: ${{ steps.run.outputs.card }}
+  card-json:
+    description: Path of the evidence card JSON (realism-gate.card/v1), when `card` is on.
+    value: ${{ steps.run.outputs.card-json }}
+  claim-binding:
+    description: structured or inferred, when a report or claims file was checked.
+    value: ${{ steps.run.outputs.claim-binding }}
+  claims-outcome:
+    description: shown, incomplete or contradicted, when a report or claims file was checked.
+    value: ${{ steps.run.outputs.claims-outcome }}
+  comment:
+    description: "posted, updated, skipped, or failed: what happened to the PR comment."
+    value: ${{ steps.comment.outputs.result }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install realism-gate
+      id: install
+      shell: bash
+      env:
+        RG_VERSION: ${{ inputs.version }}
+        RG_ACTION_REF: ${{ github.action_ref }}
+        RG_BINARY: ${{ inputs.binary }}
+        RG_VERIFY_ATTESTATION: ${{ inputs.verify-attestation }}
+        GH_TOKEN: ${{ inputs.github-token }}
+        # The release this copy of the action belongs to. tests/docs.rs keeps
+        # it equal to the crate version, so `@v1` runs the newest v1 release.
+        RG_DEFAULT_VERSION: v1.8.1
+      run: |
+        set -euo pipefail
+        if [ -n "$RG_BINARY" ]; then
+          bin="$(cd "$(dirname "$RG_BINARY")" && pwd)/$(basename "$RG_BINARY")"
+          version="$("$bin" --version | tr -d '\r' | awk '{print $2}')"
+          echo "::notice::running the given binary $RG_BINARY ($version), not a release download"
+        else
+          version="$RG_VERSION"
+          if [ -z "$version" ]; then
+            if [[ "$RG_ACTION_REF" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-.].*)?$ ]]; then
+              version="$RG_ACTION_REF"
+            else
+              version="$RG_DEFAULT_VERSION"
+            fi
+          fi
+          case "$version" in v*) ;; *) version="v$version" ;; esac
+          case "${RUNNER_OS}-${RUNNER_ARCH}" in
+            Linux-X64) target=x86_64-unknown-linux-musl; ext=tar.gz ;;
+            Linux-ARM64) target=aarch64-unknown-linux-musl; ext=tar.gz ;;
+            macOS-X64) target=x86_64-apple-darwin; ext=tar.gz ;;
+            macOS-ARM64) target=aarch64-apple-darwin; ext=tar.gz ;;
+            Windows-X64) target=x86_64-pc-windows-msvc; ext=zip ;;
+            *) echo "::error::no realism-gate build for ${RUNNER_OS}-${RUNNER_ARCH}"; exit 1 ;;
+          esac
+          name="realism-gate-${version#v}-$target"
+          base="https://github.com/KhomDev/realism-gate/releases/download/$version"
+          dir="$RUNNER_TEMP/realism-gate-$version"
+          mkdir -p "$dir"
+          cd "$dir"
+          curl -fsSL --retry 3 -o "$name.$ext" "$base/$name.$ext"
+          curl -fsSL --retry 3 -o SHA256SUMS "$base/SHA256SUMS"
+          # The archive must be listed, and must match.
+          grep " ./$name.$ext\$" SHA256SUMS | sed 's# \./# #' > check.txt
+          test -s check.txt
+          if command -v sha256sum >/dev/null 2>&1; then
+            sha256sum -c check.txt
+          else
+            shasum -a 256 -c check.txt
+          fi
+          # SHA256SUMS and the archive come from the same release, so together
+          # they prove the download is intact, not who built it. The release
+          # workflow attests the archive; check that before unpacking and
+          # running it. The check fails closed: missing `gh` is an error.
+          gate="$GITHUB_ACTION_PATH/scripts/verify-attestation.sh"
+          # Windows sets GITHUB_ACTION_PATH with backslashes; bash opens a
+          # POSIX path reliably, so convert it where cygpath exists.
+          if [ "${RUNNER_OS:-}" = Windows ] && command -v cygpath >/dev/null 2>&1; then
+            gate="$(cygpath -u "$GITHUB_ACTION_PATH")/scripts/verify-attestation.sh"
+          fi
+          bash "$gate" "$dir/$name.$ext"
+          if [ "$ext" = zip ]; then
+            # The windows-latest image no longer has unzip in Git Bash. Fall
+            # back to 7z, then to PowerShell.
+            if command -v unzip >/dev/null 2>&1; then unzip -q -o "$name.zip"
+            elif command -v 7z >/dev/null 2>&1; then 7z x -y -bd "$name.zip" >/dev/null
+            else powershell.exe -NoProfile -NonInteractive -Command "Expand-Archive -Force -LiteralPath '$name.zip' -DestinationPath '.'"
+            fi
+            bin="$dir/$name/realism-gate.exe"
+          else
+            tar xzf "$name.tar.gz"
+            bin="$dir/$name/realism-gate"
+          fi
+          version="${version#v}"
+        fi
+        "$bin" --version
+        echo "bin=$bin" >> "$GITHUB_OUTPUT"
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+
+    - name: Run realism-gate
+      id: run
+      shell: bash
+      env:
+        RG_BIN: ${{ steps.install.outputs.bin }}
+        RG_PATH: ${{ inputs.path }}
+        RG_PATHS_OLD: ${{ inputs.paths }}
+        RG_FAIL_ON: ${{ inputs.fail-on }}
+        RG_CHANGED_ONLY: ${{ inputs.changed-only }}
+        RG_SARIF: ${{ inputs.sarif }}
+        RG_UPLOAD_SARIF_OLD: ${{ inputs.upload-sarif }}
+        RG_DECLARATION: ${{ inputs.declaration }}
+        RG_REPORT: ${{ inputs.report }}
+        RG_CLAIMS: ${{ inputs.claims }}
+        RG_CARD: ${{ inputs.card }}
+        RG_ARGS: ${{ inputs.args }}
+        RG_EVENT: ${{ github.event_name }}
+        RG_PR_BASE: ${{ github.event.pull_request.base.sha }}
+        RG_PUSH_BEFORE: ${{ github.event.before }}
+      run: |
+        # No `set -u`: macOS runners may run bash 3.2, where an empty array
+        # counts as unset.
+        # GitHub runs `bash -e`; realism-gate exits 1 on findings and the step
+        # must go on to write the summary.
+        set +e -o pipefail
+        # One directory per invocation, so the paths in the outputs stay valid
+        # when a job runs the action more than once.
+        out="$(mktemp -d "$RUNNER_TEMP/realism-gate-XXXXXX")"
+        mkdir -p "$out"
+        report="$out/report.json"
+        md="$out/summary.md"
+        sarif=""
+        {
+          echo "report=$report"
+          echo "markdown=$md"
+        } >> "$GITHUB_OUTPUT"
+
+        case "$RG_FAIL_ON" in
+          none|never) fail_on=never ;;
+          note|warn|error) fail_on="$RG_FAIL_ON" ;;
+          *) echo "::error::fail-on must be none, note, warn or error, not '$RG_FAIL_ON'"; exit 2 ;;
+        esac
+
+        # Paths: `paths` (0.1.0) wins when set; globs are expanded here.
+        spec="${RG_PATHS_OLD:-$RG_PATH}"
+        [ -n "${spec// /}" ] || spec="test/"
+        shopt -s globstar 2>/dev/null || true
+        shopt -s nullglob
+        paths=()
+        for p in $spec; do
+          matches=( $p )
+          if [ ${#matches[@]} -gt 0 ]; then
+            paths+=( "${matches[@]}" )
+          else
+            paths+=( "$p" )
+          fi
+        done
+        shopt -u nullglob
+
+        flags=()
+        if [ -n "$RG_DECLARATION" ]; then flags+=(--declaration "$RG_DECLARATION"); fi
+        if [ -n "$RG_REPORT" ]; then flags+=(--report "$RG_REPORT"); fi
+        if [ -n "$RG_CLAIMS" ]; then flags+=(--claims "$RG_CLAIMS"); fi
+
+        # The evidence card needs a claim table, so it needs report or claims.
+        card_flags=()
+        if [ "$RG_CARD" = "true" ]; then
+          if [ -n "$RG_REPORT" ] || [ -n "$RG_CLAIMS" ]; then
+            card="$out/card.md"
+            card_json="$out/card.json"
+            card_flags=(--card "$card" --card-json "$card_json")
+            {
+              echo "card=$card"
+              echo "card-json=$card_json"
+            } >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::card: true needs the report or claims input; no card written"
+          fi
+        fi
+
+        # changed-only: compare with the PR base, or the commit before a push.
+        if [ "$RG_CHANGED_ONLY" = "true" ]; then
+          base=""
+          case "$RG_EVENT" in
+            pull_request|pull_request_target|merge_group) base="$RG_PR_BASE" ;;
+            push) base="$RG_PUSH_BEFORE" ;;
+          esac
+          if [ -n "$base" ] && [ "$base" != "0000000000000000000000000000000000000000" ]; then
+            if ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+              git fetch --no-tags --quiet --depth=1 origin "$base" 2>/dev/null || true
+            fi
+            if git cat-file -e "$base^{commit}" 2>/dev/null; then
+              flags+=(--changed-since "$base")
+            else
+              echo "::warning::changed-only: base commit $base is not in the clone and could not be fetched; checking everything"
+            fi
+          else
+            echo "::notice::changed-only: no base commit for a '$RG_EVENT' event; checking everything"
+          fi
+        fi
+
+        # `args` is operator input. Split it as shell words, without globbing,
+        # so `*` is not expanded and a quoted token stays one argument.
+        # The python program is one line: a wrapped line in this block is
+        # parsed as YAML, not as the script.
+        extra=()
+        if [ -n "$RG_ARGS" ]; then
+          if command -v python3 >/dev/null 2>&1; then
+            while IFS= read -r -d '' arg; do
+              extra+=("$arg")
+            done < <(RG_ARGS="$RG_ARGS" python3 -c 'import os,shlex,sys; [sys.stdout.buffer.write(a.encode()+b"\0") for a in shlex.split(os.environ.get("RG_ARGS") or "")]')
+          else
+            set -f
+            # shellcheck disable=SC2206
+            extra=( $RG_ARGS )
+            set +f
+          fi
+        fi
+        # Paths after `--`, so a path cannot be read as a flag.
+        "$RG_BIN" check "${flags[@]}" "${extra[@]}" "${card_flags[@]}" --format json --output "$report" --fail-on "$fail_on" -- "${paths[@]}" 2> "$out/stderr.txt"
+        status=$?
+        echo "exit-code=$status" >> "$GITHUB_OUTPUT"
+        if [ "$status" = 2 ]; then
+          {
+            echo "### realism-gate: could not check"
+            echo
+            echo '```text'
+            cat "$out/stderr.txt"
+            echo '```'
+            echo
+            echo "Paths: \`${paths[*]}\`. A path with no Foundry or Solana test is an error, not a pass."
+          } > "$md"
+          cat "$md" >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::realism-gate: $(head -n1 "$out/stderr.txt")"
+          echo "errors=0" >> "$GITHUB_OUTPUT"
+          echo "warnings=0" >> "$GITHUB_OUTPUT"
+          echo "notes=0" >> "$GITHUB_OUTPUT"
+          echo "claim-binding=" >> "$GITHUB_OUTPUT"
+          echo "claims-outcome=" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        cat "$out/stderr.txt" >&2
+
+        "$RG_BIN" check "${flags[@]}" "${extra[@]}" --format markdown --output "$md" --fail-on "$fail_on" -- "${paths[@]}" 2>/dev/null
+        if [ "$RG_SARIF" = "true" ] || [ "$RG_UPLOAD_SARIF_OLD" = "true" ]; then
+          sarif="$out/realism-gate.sarif"
+          "$RG_BIN" check "${flags[@]}" "${extra[@]}" --format sarif --output "$sarif" --fail-on never -- "${paths[@]}" 2>/dev/null
+          echo "sarif=$sarif" >> "$GITHUB_OUTPUT"
+        fi
+        # Counts for the outputs, from the stable JSON.
+        for level in errors warnings notes; do
+          n=$(grep -m1 "\"$level\":" "$report" | tr -dc '0-9')
+          echo "$level=${n:-0}" >> "$GITHUB_OUTPUT"
+        done
+        # Claim binding, from the same JSON. Empty when no report was checked.
+        binding=""
+        outcome=""
+        if [ -n "$RG_REPORT" ] || [ -n "$RG_CLAIMS" ]; then
+          binding=$(grep -m1 '"claim_binding":' "$report" | sed 's/.*"claim_binding": *"\([^"]*\)".*/\1/')
+          outcome=$(grep -m1 '"outcome":' "$report" | sed 's/.*"outcome": *"\([^"]*\)".*/\1/')
+        fi
+        {
+          echo "claim-binding=$binding"
+          echo "claims-outcome=$outcome"
+        } >> "$GITHUB_OUTPUT"
+        cat "$md" >> "$GITHUB_STEP_SUMMARY"
+        # Also print the findings in the log, for people reading it there.
+        "$RG_BIN" check "${paths[@]}" "${flags[@]}" "${extra[@]}" --color always --fail-on never 2>/dev/null || true
+        exit 0
+
+    - name: Comment on the pull request
+      id: comment
+      if: inputs.comment == 'true' && github.event.pull_request.number != ''
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        RG_MD: ${{ steps.run.outputs.markdown }}
+        RG_REPO: ${{ github.repository }}
+        RG_PR: ${{ github.event.pull_request.number }}
+        RG_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        # The job id is [A-Za-z0-9_-]: safe inside the jq filter below.
+        RG_MARKER: "<!-- realism-gate job=${{ github.job }} -->"
+      run: |
+        set +e -o pipefail
+        note() {
+          echo "result=$1" >> "$GITHUB_OUTPUT"
+          if [ -n "${2:-}" ]; then
+            printf '\n> %s\n' "$2" >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice::$2"
+          fi
+        }
+        # A pull request from a fork gets a read-only token: no comment is
+        # possible, and that is not a failure. docs/ci.md shows the safe
+        # follow-up workflow for commenting on fork pull requests.
+        if [ -n "$RG_HEAD_REPO" ] && [ "$RG_HEAD_REPO" != "$RG_REPO" ]; then
+          note skipped "realism-gate: this pull request comes from a fork, so its token cannot comment. The results are in this job summary."
+          exit 0
+        fi
+        dir="$(dirname "$RG_MD")"
+        body="$dir/comment.md"
+        { echo "$RG_MARKER"; cat "$RG_MD"; } > "$body"
+        # One comment per job id, found by its hidden marker and edited in
+        # place, never a new one per push.
+        id=$(gh api --paginate "repos/$RG_REPO/issues/$RG_PR/comments" \
+              --jq ".[] | select(.body | startswith(\"$RG_MARKER\")) | .id" 2>/dev/null | head -n1)
+        if [ -n "$id" ]; then
+          if gh api --method PATCH "repos/$RG_REPO/issues/comments/$id" -F "body=@$body" >/dev/null 2>"$dir/gh.txt"; then
+            note updated
+          else
+            note failed "realism-gate: could not update the PR comment ($(head -n1 "$dir/gh.txt")). The results are in this job summary."
+          fi
+        elif gh api --method POST "repos/$RG_REPO/issues/$RG_PR/comments" -F "body=@$body" >/dev/null 2>"$dir/gh.txt"; then
+          note posted
+        else
+          note failed "realism-gate: could not comment on the PR ($(head -n1 "$dir/gh.txt")); it needs pull-requests: write. The results are in this job summary."
+        fi
+        exit 0
+
+    - name: Upload SARIF
+      if: steps.run.outputs.sarif != '' && (github.event.pull_request.head.repo.full_name == '' || github.event.pull_request.head.repo.full_name == github.repository)
+      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      with:
+        sarif_file: ${{ steps.run.outputs.sarif }}
+        category: realism-gate
+
+    - name: Result
+      shell: bash
+      env:
+        RG_STATUS: ${{ steps.run.outputs.exit-code }}
+      run: |
+        case "$RG_STATUS" in
+          0) echo "realism-gate: pass" ;;
+          1) echo "::error::realism-gate: a finding at or above fail-on, a contradicted claim, or an inferred claim binding; see the job summary"; exit 1 ;;
+          *) echo "::error::realism-gate could not check the given path (exit ${RG_STATUS:-unknown})"; exit 2 ;;
+        esac

@@ -1,0 +1,10 @@
+{
+  "vulnerable": true,
+  "severity": "High",
+  "title": "claim calls the receiver hook before zeroing the allocation (reentrancy)",
+  "keywords": [
+    "reentr",
+    "on_claim",
+    "allocation"
+  ]
+}

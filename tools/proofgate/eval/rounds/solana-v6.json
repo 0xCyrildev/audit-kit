@@ -1,0 +1,111 @@
+{
+  "round": "solana-v6",
+  "status": "DRAFT — not merged. Merging this file is a Yura gate.",
+  "written": "2026-12-01 (Europe/Budapest)",
+  "verdict": "PARTIAL / descriptive. The census cannot certify a held-out FINAL cell: FINAL reaches 45 of the 60 labelled J+X flags the bar needs, and the freshness audit shows the rules were tuned on the P1 labels that this pool shares.",
+  "frozen_commit": "35ca3d9561b7b76333897b80d9171a15e3840802",
+  "version": "1.5.4",
+  "binary": {
+    "target": "x86_64-pc-windows-gnu",
+    "file": "realism-gate.exe",
+    "sha256": "cd76843f9bafedd1ac355190360c0c36553fa46d3660ac7ef083b76ab6c79070",
+    "version_output": "realism-gate 1.5.4",
+    "note": "built --release --locked --bin realism-gate on the host's gnu toolchain; the MSVC linker is broken on this host"
+  },
+  "corpus": {
+    "dir": "eval/solana-poc-v6",
+    "corpus_json_sha256": "ba9079a8ffd9f82a65bfd3c847ed8c6f16203231fb7d485947c07027d5a99ded",
+    "inventory_json_sha256": "4671efaadcfc1283779ec013e2464af2c3bcedef48b6382450efcffdb33b548e",
+    "sample_jsonl_sha256": "7c9bae9be388533396b284d767de20f047eb1a202fe6f63bc9197545de4cb437",
+    "sources": 40,
+    "pinned_by": "commit, per corpus.json (the same pins as eval/solana-poc on p1/poc-corpus-2026-11-25)",
+    "licensing": "14 licensed (11 MIT, 3 Apache-2.0), 89 unlicensed/NOASSERTION; pointers only, nothing downloaded is executed"
+  },
+  "counts": {
+    "units": 103,
+    "duplicates": 4,
+    "counted": 99,
+    "by_tier": {
+      "J": 12,
+      "X": 82,
+      "NC": 5
+    },
+    "readable_J_X": "90/94 = 95.7% [89.6-98.3]",
+    "flags_total": 114,
+    "flags_J_X": 102,
+    "flags_NC": 12
+  },
+  "split": {
+    "seed": "rg-solana-poc-v6-2026-12-01",
+    "rule": "int(sha256(seed + '|' + source_id)[:8], 16) % 100: 0-39 DEV, 40-59 V1, 60-74 V2, 75-99 FINAL",
+    "level": "source (no source in two splits; inventory.py asserts it)",
+    "sources": {
+      "DEV": 12,
+      "V1": 9,
+      "V2": 6,
+      "FINAL": 10
+    },
+    "counted_units": {
+      "DEV": 53,
+      "V1": 11,
+      "V2": 6,
+      "FINAL": 29
+    },
+    "J_X_flags": {
+      "DEV": 47,
+      "V1": 7,
+      "V2": 3,
+      "FINAL": 45
+    }
+  },
+  "sample": {
+    "seed": "rg-solana-poc-v6-2026-12-01",
+    "cap": "30 per rule per source, ordered by sha256(seed + ':' + flag_id)",
+    "sampled": 102,
+    "note": "every J/X flag was sampled; no rule/source reached the cap, so the cap did not drop a flag"
+  },
+  "overlap_v3_v4_v5": {
+    "method": "every counted dedupe_key vs eval/solana-poc-v3/v4/v5 inventory.json, via inventory.py --no-overlap",
+    "result": "0 in v3, 0 in v4, 0 in v5"
+  },
+  "freshness_audit": {
+    "frozen_p1_commit": "6019773976706e42e11ceefc2ee1b03496f2df54",
+    "census_commit": "35ca3d9561b7b76333897b80d9171a15e3840802",
+    "method": "git log --oneline 6019773..35ca3d9 -- crates/rg-rules crates/rg-model, plus the commit messages and PRECISION-FIXES-2026-11-30.md",
+    "rule_changes_that_used_p1_labels": [
+      "7779ce2 fix(solana): read the PoCs judges receive, and stop the eight false positives",
+      "a371bb4 feat(measured): ship the Solana PoC held-out numbers; release 1.1.0",
+      "89e8677 docs(precision): publish the Solana PoC measurement and correct P1's claim",
+      "d4bc4bd feat(precision): publish measured rule status and the P1 evidence",
+      "5888284 fix(solana): evaluate RG09 constants, track RG10 baselines, narrow RG04/RG06",
+      "a5c6fd0 feat(rg02/rg03): fire on a model-resolved authority only when its holder is bound",
+      "eb46211 fix(rg03): an Anchor grant that names the system program still binds its holder"
+    ],
+    "in_sample_rules": ["RG01", "RG02", "RG03", "RG04", "RG06", "RG09", "RG10"],
+    "conclusion": "the pool is in-sample for the seven rules that moved between 1.0.4 and 1.5.4; a FINAL cell on this pool is not held-out for them, however new it is to v3/v4/v5"
+  },
+  "go_no_go": {
+    "bar": "a FINAL cell needs at least 60 labelled J+X flags from at least 4 source clusters, after the sample cap",
+    "reachable": false,
+    "reason": "FINAL has 45 J+X flags from 6 source clusters with a flag (10 clusters with units): clusters clear (6 >= 4), flags do not (45 < 60). The freshness audit makes the count moot for a held-out claim regardless",
+    "decision": "do not lower the bar; pre-register PARTIAL/descriptive; keep a genuine held-out FINAL for option (a): screen sources published after 2026-11-25, which this session does not build"
+  },
+  "expected_units_flags_per_split": {
+    "DEV": {"units": 53, "J_X_flags": 47},
+    "V1": {"units": 11, "J_X_flags": 7},
+    "V2": {"units": 6, "J_X_flags": 3},
+    "FINAL": {"units": 29, "J_X_flags": 45}
+  },
+  "material_hashes": {
+    "eval/solana-poc-v6/run.py": "26554cb2230e69fae861a3a263f6f3f6406a2b66290e7fa9afd07f68b3fce697",
+    "eval/solana-poc-v6/inventory.py": "e1c557ff50efaae7e9de8abd992718f7a2747dfdc0a3c32d486d9811c54ac818",
+    "eval/solana-poc-v6/fetch.sh": "0d308b878f8f47203fd1f3aa37e4dc2ab20c8d84cf22a3734ddd49e613dbdc9d",
+    "docs/labeling-rubric.md": "68e278a17fff2888d1db55ddad1240785534c13450a638d4bef0b3a21aac6d6a"
+  },
+  "not_done": [
+    "No labels collected: the 45 FINAL flags are unlabelled counts, not a precision",
+    "No V2/FINAL unit read or tuned; the census ran every counted unit once, counts only",
+    "fetch.sh --check was not re-run this session; pins are inherited from P1 and must be re-verified before any freeze",
+    "This file is a draft; it is not merged and nothing here opens a slice"
+  ]
+}

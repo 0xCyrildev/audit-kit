@@ -1,0 +1,203 @@
+{
+  "round": "round-1",
+  "frozen_commit": "77c89d9083cc6f8d43ab6ceff62966e57067f42d",
+  "tag": "v1.5.1",
+  "version": "1.5.1",
+  "release": "https://github.com/KhomDev/realism-gate/releases/tag/v1.5.1",
+  "binary": {
+    "target": "x86_64-pc-windows-msvc",
+    "file": "realism-gate.exe",
+    "archive": "realism-gate-1.5.1-x86_64-pc-windows-msvc.zip",
+    "archive_sha256": "a3ecf4d4ddaec7dd05c957c5d2efb65b5abc7be5a090daa72c3368e63d67c503",
+    "sha256": "9e2af1795df815b8f23594f265760367d06680eacf08c8084fc9c2ca8258a5d6",
+    "version_output": "realism-gate 1.5.1"
+  },
+  "rubric": {
+    "version": "v3",
+    "file": "docs/labeling-rubric.md",
+    "sha256": "68e278a17fff2888d1db55ddad1240785534c13450a638d4bef0b3a21aac6d6a"
+  },
+  "preregistration": {
+    "file": "eval/P2R2_PREREGISTRATION_POST_MAIN.md",
+    "sha256": "8512cfab2cf448edcbdd93f6e90f436ab8ff297dc8af447c22f3e3fad744e256"
+  },
+  "golden_manifest": {
+    "file": "tests/golden/manifest.json",
+    "sha256": "3b1dbe7d09d8bed2963bdd602c40515b880e4441b53ec40ac401168d16b43496",
+    "note": "identical blob at d0d5e64, c28122a and 77c89d9, and equal to the hash in the pre-registration"
+  },
+  "relation_to_preregistration": {
+    "preregistration_names": "source tree d0d5e646",
+    "rule_code_changed": false,
+    "evidence": "git diff --name-only d0d5e64 77c89d9 -- '*.rs' lists only src/mcp.rs, src/bin/realism-gate-mcp.rs and tests/*.rs; no crates/*/src file differs; tests/golden/manifest.json is the same blob; the DEV flag ids of the 1.5.0 and 1.5.1 release binaries are identical in every corpus (409 of 409), and equal those of the pre-release binary c6df0c3d",
+    "differences": "1.5.1 adds the MCP server fixes (src/mcp.rs); 1.5.0 added crates.io packaging, version bumps and test fixes. The CLI the runners call is the same."
+  },
+  "scripts": {
+    "eval/solana-poc-v3/run.py": "3d92eed346811c5b0dc6a113c9df2d0b1c9b924aff1711acc68f8014e12d3e13",
+    "eval/solana-poc-v4/run.py": "c331d1921cd58a9c49176f2f70d358327a7197b2f61f2e9b307cc98e5cef5740",
+    "eval/solidity-poc-v1/run.py": "08677d26cee13793606a94fb3a905807ff5630851648566be5e65693e791a8c3",
+    "eval/solana-poc-v3/measure.py": "5cb9f8a870425a83bd34dfc0c60ba357481b4413d30e66a2800fe1d24248b5d0",
+    "eval/p2r_corpora.py": "bb8d4a4824575e7965828d58777d48182c129795484c71442319cc4d80069e0f",
+    "eval/p2r_packet.py": "8408fe2ed0b23e0ff01b6cf6813b9f2febdeca5fd394cbb834e71f54a90f76e7",
+    "eval/p2r_sheet.py": "c50131c27fa9dd05c50847e0c8a0aa47239c5dab2b9116bac2754e60aa2954fc",
+    "eval/p2r_counts.py": "53b0b67a0bd0a0bc62c52ba57b825e3c8abe25aafd68004e689c41f15b645453",
+    "eval/p2r_score_human.py": "2363d62e009286fabd130470c56eee3ee36ceba307886afe44399238097e2627",
+    "eval/solana-poc-v5/run.py": "f005c3391319aca0f6c73633fafa0ecf1574a5579065529d36f91d80573dba08",
+    "eval/solidity-poc-v2/run.py": "aa2961333ade9413a5e755873fcec96a3dc8fc206c277d09cef87af967b848a7"
+  },
+  "scripts_note": "sha256 of the committed blobs at the commit that adds this file; the runners are unchanged since v1.5.0. The runners' CAP = 30 shapes only sample.jsonl and is not used for labelling: labelling reads every tier-J/X flag via p2r_packet.py / p2r_sheet.py --all-flags.",
+  "labellers": "see eval/rounds/round-1-labellers.json (amendment A3). Two of 30 slots assigned by slot id (L19 solana-rust R-all; L23 priorart-duplicates P1 role A / sheet P1-A). 28 slots unfilled. Identities are recorded privately, not in this repo; consent_to_be_named is null for every slot.",
+  "labelling": "every held-out tier-J/X flag, no cap, two labellers, kappa >= 0.70 or the cell is inconclusive",
+  "ai_labels": "none. No AI reader labelled V1; every V1 figure from this round is a count, never a precision",
+  "opens": [
+    {
+      "corpus": "solana-poc-v3",
+      "split": "V1",
+      "expected_units": 27
+    },
+    {
+      "corpus": "solana-poc-v4",
+      "split": "V1",
+      "expected_units": 5
+    },
+    {
+      "corpus": "solidity-poc-v1",
+      "split": "V1",
+      "expected_units": 111
+    },
+    {
+      "corpus": "solana-poc-v5",
+      "split": "V1",
+      "expected_units": 2
+    },
+    {
+      "corpus": "solidity-poc-v2",
+      "split": "V1",
+      "expected_units": 62
+    }
+  ],
+  "does_not_open": [
+    "FINAL (all corpora)",
+    "V2 (all corpora)"
+  ],
+  "priorart": {
+    "repo": "https://github.com/KhomDev/priorart",
+    "main_commit": "c57697d508357f1e20761169c96c702391c5516f",
+    "pr": "https://github.com/KhomDev/priorart/pull/41",
+    "version_output": "priorart 0.2.2",
+    "build": "cargo +1.95.0-x86_64-pc-windows-gnu build --release --locked --offline --no-default-features (CARGO_PROFILE_RELEASE_LTO=false)",
+    "binary_sha256": "54d23059b3ffc2d7a6f9602f3e03cd1d58b71cc333e487304301dad14df06478",
+    "sealed_pairs_V1": {
+      "status": "run once on 2026-11-27 (Budapest); --check reproduced it byte-identically",
+      "judge": "Code4rena judges' public GitHub labels (selected for report, duplicate-N). Not human or AI raters: the tool's recall@5 and FAR on these are judge-labelled.",
+      "branch": "https://github.com/KhomDev/priorart/tree/p2/pairs-v1",
+      "branch_commit": "3ab2547",
+      "pairs_file": {
+        "path": "eval/dupbench/pairs-swap/pairs_v1_swapped.json",
+        "sha256": "7e475fc07420fe299f4221e3ccf302e69bd3f74d1d0d9f61dd2cc190988bf132",
+        "note": "pairs.json v1 is unchanged and still pinned by the pre-registration; run with --pairs"
+      },
+      "scripts": {
+        "eval/dupbench/pairs_run.py": "005b4fe48ea94aceab368943a17fb004f01e4a49c9a429357cbdb09d7223f55d",
+        "eval/dupbench/pairs-swap/collect_pair_labels.py": "73f5d4ce4870196f4fd021899fa87a09617f6e74f717da8af30b7f8e28dffd3a",
+        "eval/dupbench/pairs-swap/make_pairs_v1.py": "6d5b3ad3b4c038a3c8955435fdc422dc8eb027062cc7f81376dd663c32851fe9",
+        "eval/dupbench/pairs-swap/sealed_optA.json": "d2af4796618a1ba48411f72017e8713fec35067217268e256236878eb97940a7"
+      },
+      "judge_labels": {
+        "labels.json_sha256": "2b7789b2f7ce4890ba4db8c95990f7ddf8c5a07c67f215e02253984378b1c647",
+        "pair-labels.lock.json_sha256": "779720a75c124e3d6a6fe48dc72ddbb462c7acb3f9799378cb964ed157da27aa",
+        "stored": "outside the repo (contains third-party issue text): _orchestration/logs/p2r2/pairs/pair-labels",
+        "contests": {
+          "2024-03-revert-lend": {
+            "paid_unique": 33,
+            "duplicates": 150
+          },
+          "2024-10-loopfi": {
+            "paid_unique": 7,
+            "duplicates": 6
+          },
+          "2022-11-paraspace": {
+            "paid_unique": 34,
+            "duplicates": 145
+          },
+          "2023-02-ethos": {
+            "paid_unique": 17,
+            "duplicates": 34
+          },
+          "2023-09-venus": {
+            "paid_unique": 5,
+            "duplicates": 75
+          },
+          "2023-07-arcade": {
+            "paid_unique": 8,
+            "duplicates": 35
+          }
+        }
+      },
+      "command": "python -I eval/dupbench/pairs_run.py --mode pairs --pairs eval/dupbench/pairs-swap/pairs_v1_swapped.json --round round-1 --version 0.2.2 --binary-sha256 54d23059b3ffc2d7a6f9602f3e03cd1d58b71cc333e487304301dad14df06478 --pair-labels <dir> --out <file>",
+      "result": {
+        "file": "eval/rounds/round-1-pairs.json (in the priorart repo, branch p2/pairs-v1)",
+        "sha256": "e44f85dec33bbec000ecf5ab74374e873dbe47fb93fcba4df904e6d98f829e39",
+        "pooled_V1_fresh": "recall@5 350/445 = 78.65% [74.61, 82.21]; FAR at alarm 2/104 = 1.92% [0.53, 6.74]; warning precision 43/48 = 89.58% [77.83, 95.47]; abstention 81/549 = 14.75% [12.03, 17.97]",
+        "caveat": "judge-labelled (Code4rena judges), not human or AI raters; pooled Wilson ignores clustering by contest; six contests, one binary"
+      }
+    },
+    "dupbench": "validation split was already used for DEV tuning and is reported as in-sample, never as held-out; FINAL stays sealed"
+  },
+  "amendments": [
+    {
+      "id": "A1",
+      "recorded": "2026-11-27T17:56:44+01:00 (Europe/Budapest)",
+      "authority": "Yura, relayed 17:44 Budapest: open solana-poc-v5 V1 and solidity-poc-v2 V1 (once each, same procedure, counts only); create the priorart sealed-pairs judge labels and run pairs_run.py",
+      "changes": [
+        "opens gains solana-poc-v5 V1 and solidity-poc-v2 V1; does_not_open loses them",
+        "scripts gains the two runners' blob sha256 (unchanged since v1.5.0)",
+        "priorart.sealed_pairs_V1 now pins the swapped pairs file, the judge labels and the scripts"
+      ],
+      "unchanged": "binary, rubric, pre-registration, golden manifest, V1 of solana-poc-v3, solana-poc-v4 and solidity-poc-v1 (already opened once), V2 and FINAL stay sealed",
+      "order": "this file is merged to main before solana-poc-v5 V1 and solidity-poc-v2 V1 are opened and before pairs_run.py is run"
+    },
+    {
+      "id": "A2",
+      "recorded": "2026-11-27 (Europe/Budapest), after A1 and after solana-poc-v5 V1, solidity-poc-v2 V1 and the priorart pairs were run",
+      "authority": "Yura, relayed 17:44 Budapest (labellers: unpaid, 30, English, three areas; commit the V1 counts report)",
+      "changes": [
+        "scripts[eval/p2r_sheet.py] 057018f40607... -> c50131c27fa9...: the builder gained the sherlock-report-section-block pin kind and reads the page-pre-block pin without pre_index; it did not read tool output or labels. The solidity-poc-v1 sheet rebuilds byte-identically with it",
+        "adds eval/rounds/round-1-labellers.template.json (identities null) and eval/rounds/round-1-v1-counts.{md,json}",
+        "priorart.sealed_pairs_V1 records the run result hash"
+      ],
+      "unchanged": "binary, rubric, pre-registration, golden manifest, opened slices; V2 and FINAL stay sealed"
+    },
+    {
+      "id": "A3",
+      "recorded": "2026-11-28T23:05:00+01:00 (Europe/Budapest)",
+      "recorded_after_labels": false,
+      "authority": "Yura, in chat on 2026-11-28. 18:16 Budapest: 'yes' to creating the local labels-incoming folder and recording the two researchers who had accepted and been sent packets in amendment A3 of eval/rounds/round-1.json, before any label is used. 22:57 Budapest: 'merge it also mark anchor pr ready once ci is green' (merge of this amendment).",
+      "slots_recorded": {
+        "L19": {
+          "area": "solana-rust",
+          "batch": "R-all",
+          "sheet": "all 15 solana flags",
+          "packet_sent": "2026-11-28 (Europe/Budapest), about 17:02",
+          "private_record_made": "2026-11-28T18:16:47+01:00"
+        },
+        "L23": {
+          "area": "priorart-duplicates",
+          "batch": "P1",
+          "role": "A",
+          "sheet": "P1-A",
+          "packet_sent": "2026-11-28 (Europe/Budapest), about 16:58",
+          "private_record_made": "2026-11-28T18:16:47+01:00"
+        }
+      },
+      "changes": [
+        "adds eval/rounds/round-1-labellers.json, copied from round-1-labellers.template.json (schema, plan and paid: false unchanged). Two of 30 slots are assigned, by slot id only (L19, L23); the other 28 stay null. identity, handle_or_alias, consent_to_be_named and conflicts_declared are null for every slot. contact_recorded_where on L19 and L23 points at a private local file that is not in this repo or in priorart. consent_to_be_named is null everywhere: no one is named publicly until they have finished and agreed",
+        "recorded_after_labels is false: at this recording no label file had been returned for any slot (the local labels-incoming folder holds no label files and its intake log does not exist yet). If a label is ever used that arrived before this amendment merged, the results must say so; this value is not to be edited after the fact",
+        "labellers field of this file updated from 'none yet' to point at round-1-labellers.json",
+        "sheet-builder hashes at this recording (sha256 of git blobs): realism-gate eval/p2r_sheet.py c50131c27fa9dd05c50847e0c8a0aa47239c5dab2b9116bac2754e60aa2954fc (same as the A2 pin in scripts); priorart eval/dupbench/pairs-swap/judging_sheet.py 22af09f87fe2dbbc93eed842e6eeb8c7533238c8f870e2237d0e155ff6e9c3fa; priorart eval/dupbench/pairs-swap/JUDGING_RUBRIC.md 8773cd7f941aee417783ba5836e30860d961c0fd26e716e6e1f42a702518d5c8 (priorart main c42449c735ec1a90666c29d65cd3046a17aab6e0)",
+        "records that the Solidity labelling plan (18 slots S1-A..S9-B: 9 batches of 20,20,20,20,20,19,19,19,19 flags from the 176 non-anchor flags, plus 3 shared anchor flags read by all 18, two readers per flag, per-slot seeded row order) was fixed before any Solidity packet was sent. Its private plan file, which holds the row keys and seeds and stays local, has sha256 f3c07abbf36999ce747494e1546c399e1a360faf6abc0d81fe5194e8ed547f38. The row keys are not published here; no Solidity slot is assigned yet"
+      ],
+      "unchanged": "binary, rubric, pre-registration, golden manifest and the sealed slices (V2 and FINAL stay sealed; only the V1 slices opened under A1 and A2 have been read); the scripts pins including p2r_sheet.py; the priorart pairs V1 result"
+    }
+  ]
+}

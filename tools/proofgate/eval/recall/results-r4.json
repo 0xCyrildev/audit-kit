@@ -1,0 +1,132 @@
+{
+  "cells": {
+    "RG08": {
+      "rust": {
+        "detected": 7,
+        "interval": null,
+        "tests_not_read": {
+          "the test drives no Solana harness, so the tool does not read it": 4
+        },
+        "valid": 7
+      },
+      "solidity": {
+        "detected": 27,
+        "interval": [
+          0.8754449685379289,
+          1.0
+        ],
+        "tests_not_read": {},
+        "valid": 27
+      },
+      "typescript": {
+        "detected": 43,
+        "interval": [
+          0.9179901955865446,
+          1.0
+        ],
+        "tests_not_read": {
+          "the tool reads this test as setup for the tests after it, not as a PoC": 334
+        },
+        "valid": 43
+      }
+    },
+    "RG09": {
+      "rust": {
+        "detected": 34,
+        "interval": [
+          0.8984854444077807,
+          0.9999999999999999
+        ],
+        "tests_not_read": {
+          "the test drives no Solana harness, so the tool does not read it": 17
+        },
+        "valid": 34
+      },
+      "solidity": {
+        "detected": 2,
+        "interval": null,
+        "tests_not_read": {},
+        "valid": 2
+      },
+      "typescript": {
+        "detected": 41,
+        "interval": [
+          0.9143324285798755,
+          1.0
+        ],
+        "tests_not_read": {
+          "the tool reads this test as setup for the tests after it, not as a PoC": 339
+        },
+        "valid": 41
+      }
+    },
+    "RG10": {
+      "rust": {
+        "detected": 0,
+        "interval": null,
+        "tests_not_read": {
+          "the test drives no Solana harness, so the tool does not read it": 17
+        },
+        "valid": 0
+      },
+      "solidity": {
+        "detected": 0,
+        "interval": null,
+        "tests_not_read": {},
+        "valid": 0
+      },
+      "typescript": {
+        "detected": 0,
+        "interval": null,
+        "tests_not_read": {
+          "the tool reads this test as setup for the tests after it, not as a PoC": 365
+        },
+        "valid": 0
+      }
+    },
+    "RG11": {
+      "rust": {
+        "detected": 0,
+        "interval": null,
+        "tests_not_read": {
+          "the test drives no Solana harness, so the tool does not read it": 17
+        },
+        "valid": 0
+      },
+      "solidity": {
+        "detected": 147,
+        "interval": [
+          0.9745331362492389,
+          1.0
+        ],
+        "tests_not_read": {},
+        "valid": 147
+      },
+      "typescript": {
+        "detected": 0,
+        "interval": null,
+        "tests_not_read": {
+          "the tool reads this test as setup for the tests after it, not as a PoC": 380
+        },
+        "valid": 0
+      }
+    }
+  },
+  "misses": [],
+  "seed": "rg-recall-mutate-2026-12-02",
+  "sources": {
+    "rust": {
+      "eligible_sources": 464,
+      "scanned": 150
+    },
+    "solidity": {
+      "eligible_sources": 948,
+      "scanned": 150
+    },
+    "typescript": {
+      "eligible_sources": 244,
+      "scanned": 150
+    }
+  },
+  "split": "all"
+}

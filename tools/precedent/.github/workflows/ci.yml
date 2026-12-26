@@ -1,0 +1,252 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Rust 1.98.0
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master (no version tags)
+        with:
+          toolchain: 1.98.0
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --locked --all-targets --all-features -- -D warnings
+      - name: Test
+        run: cargo test --locked --release
+      - name: Build
+        run: cargo build --locked --release
+      - name: Smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin="./target/release/priorart"
+          [ -x "$bin" ] || bin="./target/release/priorart.exe"
+          "$bin" --version
+          "$bin" rules
+          "$bin" vocab list
+          "$bin" build examples/dossier-demo
+          "$bin" check examples/finding-demo.md --dossier examples/dossier-demo/dossier-demo.dossier
+          "$bin" ledger validate examples/ledger.example.yaml
+          "$bin" rejections summary
+          "$bin" explain privileged_role
+
+  msrv:
+    name: msrv (1.95.0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master (no version tags)
+        with:
+          toolchain: "1.95.0"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo build --locked
+      - run: cargo test --locked --release
+
+  cargo-deny:
+    name: cargo-deny
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          command: check
+
+  cargo-audit:
+    name: cargo-audit
+    runs-on: ubuntu-latest
+    # audit-check creates a check run for its result, which needs checks:write.
+    # Job-level permissions replace the workflow-level `contents: read`.
+    permissions:
+      contents: read
+      checks: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: rustsec/audit-check@69366f33c96575abad1ee0dba8212993eecbe998 # v2.0.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+  no-network:
+    name: no network
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master (no version tags)
+        with:
+          toolchain: 1.98.0
+      # ureq is allowed only as the optional fetch client. Every other HTTP
+      # stack is still banned, and no source file opens a socket itself.
+      - name: No HTTP client except the fetch feature
+        run: |
+          set -euo pipefail
+          for banned in reqwest hyper isahc curl surf attohttpc minreq awc tokio; do
+            if grep -q "name = \"${banned}\"" Cargo.lock; then
+              echo "HTTP stack in the lockfile: ${banned}" >&2
+              exit 1
+            fi
+          done
+          if ! grep -q 'name = "ureq"' Cargo.lock; then
+            echo "ureq missing from Cargo.lock" >&2
+            exit 1
+          fi
+      - name: No sockets in source
+        run: |
+          set -euo pipefail
+          if grep -rn --include='*.rs' -E 'TcpStream|UdpSocket' src/; then
+            echo "A source file opens a socket" >&2
+            exit 1
+          fi
+          # The fetch client resolves names itself to refuse private addresses.
+          if grep -rn --include='*.rs' -E 'std::net::' src/ | grep -v 'src/fetch/ureq_client.rs:'; then
+            echo "std::net is named outside src/fetch/ureq_client.rs" >&2
+            exit 1
+          fi
+          if grep -rn --include='*.rs' -E 'ureq::' src/ | grep -v 'src/fetch/ureq_client.rs:'; then
+            echo "ureq is named outside src/fetch/ureq_client.rs" >&2
+            exit 1
+          fi
+      - name: Default-off build has no HTTP crate
+        run: |
+          set -euo pipefail
+          cargo tree --locked --no-default-features > /tmp/tree-offline.txt
+          if grep -E 'ureq|reqwest|hyper|rustls|tokio|native-tls' /tmp/tree-offline.txt; then
+            echo "HTTP crate in the --no-default-features tree" >&2
+            exit 1
+          fi
+          cargo test --locked --no-default-features -j 2
+          cargo build --locked --no-default-features -j 2
+      - name: build, check, candidates, anchors and taxonomy do not use the network
+        run: |
+          set -euo pipefail
+          cargo build --locked -j 2
+          bin=./target/debug/priorart
+          # A client that honoured the proxy environment would fail closed.
+          export http_proxy=http://127.0.0.1:9
+          export https_proxy=http://127.0.0.1:9
+          export HTTP_PROXY=http://127.0.0.1:9
+          export HTTPS_PROXY=http://127.0.0.1:9
+          export ALL_PROXY=http://127.0.0.1:9
+          export all_proxy=http://127.0.0.1:9
+          "$bin" build examples/dossier-demo
+          "$bin" check examples/finding-demo.md --dossier examples/dossier-demo/dossier-demo.dossier
+          "$bin" candidates tests/fixtures/candidates/findings/finding-shared-function.md \
+            --corpus tests/fixtures/candidates/corpus \
+            --repo tests/fixtures/candidates-repo \
+            --repo-id example/candidates-fixture \
+            --commit 0000000000000000000000000000000000000000
+          "$bin" anchors index tests/fixtures/anchors-repo
+          "$bin" taxonomy classify tests/fixtures/taxonomy/finding-clean.md
+
+  examples:
+    name: examples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master (no version tags)
+        with:
+          toolchain: 1.98.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: README example is generated, not hand-copied
+        run: bash scripts/regen-readme-examples.sh --check
+      - name: Fixtures build and check
+        run: |
+          set -euo pipefail
+          cargo build --locked
+          ./target/debug/priorart build examples/dossier-demo
+          ./target/debug/priorart check examples/finding-demo.md --dossier examples/dossier-demo/dossier-demo.dossier
+          ./target/debug/priorart ledger validate examples/ledger.example.yaml examples/tier-shapes.example.yaml
+
+  links:
+    name: links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Relative links in markdown resolve
+        run: python3 scripts/check_links.py
+
+  eval-python:
+    name: eval python (unit tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Eval scripts compile
+        run: python3 -m compileall -q eval scripts
+      - name: Judging-sheet unit tests
+        run: python3 -I -m unittest discover -v -s eval/dupbench/pairs-swap -p "test_*.py"
+
+  # ----------------------------------------------------------------- action
+  action:
+    name: action (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run the action on the demo program
+        id: demo
+        uses: ./
+        with:
+          finding: examples/finding-demo.md
+          program: examples/dossier-demo
+          # A released version, so the job does not depend on the tag being cut.
+          version: v0.2.2
+
+      - name: Check the outputs
+        shell: bash
+        env:
+          CODE: ${{ steps.demo.outputs.exit-code }}
+          VERSION: ${{ steps.demo.outputs.version }}
+          REPORT: ${{ steps.demo.outputs.report }}
+          TEXT: ${{ steps.demo.outputs.text }}
+        run: |
+          set -eu
+          test "$CODE" = 0
+          test -n "$VERSION"
+          test -s "$TEXT"
+          grep -q '"schema": *"priorart.check/v1"' "$REPORT"
+
+      - name: A missing finding is an input error
+        id: missing
+        continue-on-error: true
+        uses: ./
+        with:
+          finding: examples/no-such-finding.md
+          version: v0.2.2
+          dossier: examples/dossier-demo/dossier-demo.dossier
+
+      # A failed composite step does not pass its outputs on, so check the
+      # outcome and the report the action wrote.
+      - name: Check the error
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.missing.outcome }}
+        run: |
+          set -eu
+          test "$OUTCOME" = failure
+          test -s "$RUNNER_TEMP/priorart-action/report.txt"
+          ! grep -q 'priorart.check/v1' "$RUNNER_TEMP/priorart-action/report.json"

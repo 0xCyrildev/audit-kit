@@ -1,0 +1,105 @@
+# cargo-deny configuration.
+#
+# The dependency graph was small until PA-B1 added `solar-parse 0.2.0` (the
+# Solidity parser): six direct crates, 322 packages total. Every addition is a
+# supply-chain decision, so the checks below stay strict; the exceptions the
+# parser forced are listed individually with a reason rather than by relaxing a
+# whole class of check.
+
+[graph]
+targets = [
+    { triple = "x86_64-unknown-linux-gnu" },
+    { triple = "aarch64-unknown-linux-gnu" },
+    { triple = "x86_64-apple-darwin" },
+    { triple = "aarch64-apple-darwin" },
+    { triple = "x86_64-pc-windows-msvc" },
+]
+
+[advisories]
+version = 2
+# No exceptions. RUSTSEC-2024-0436 (paste, unmaintained) and RUSTSEC-2026-0387
+# (crypto-bigint 0.5) used to be listed here; cargo-deny 0.22 reports both as
+# "advisory was not encountered" for the targets above (crypto-bigint is in
+# Cargo.lock but not in the resolved graph), so the entries were stale.
+# cargo-audit reads the whole lockfile, so .cargo/audit.toml keeps its entry.
+ignore = []
+# Deny on any advisory with a known fix. An advisory with no fix is reported but
+# does not block, because blocking on it would mean blocking on upstream.
+yanked = "deny"
+
+[licenses]
+version = 2
+# Everything in the graph resolves to one of these. If a new dependency arrives
+# under a different licence, that is a decision to make explicitly.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    # The Mozilla CA bundle shipped by webpki-roots, which ureq's rustls
+    # backend uses instead of the OS trust store. CDLA-Permissive-2.0 is the
+    # licence of that certificate list.
+    "CDLA-Permissive-2.0",
+]
+confidence-threshold = 0.9
+# priorart's own licence is MITNC-1.1 (LICENSE, a custom licence with no SPDX
+# identifier). cargo-deny cannot match that text to an SPDX licence, so each own
+# crate is clarified against the exact LICENSE file (hash-pinned: a changed file
+# fails the check) and allowed for that crate alone. The third-party allow list
+# above is unchanged.
+exceptions = [
+    { allow = ["LicenseRef-MITNC-1.1"], crate = "priorart" },
+]
+
+[[licenses.clarify]]
+crate = "priorart"
+expression = "LicenseRef-MITNC-1.1"
+license-files = [{ path = "LICENSE", hash = 0x0787954f }]
+
+[bans]
+multiple-versions = "deny"
+wildcards = "deny"
+# The no-network property is a hard guarantee, not a preference. See
+# docs/no-network.md. This list is the manifest-level half of the check; CI also
+# greps the resolved graph, because a transitive arrival is the likelier route.
+deny = [
+    { name = "reqwest" },
+    { name = "hyper" },
+    { name = "curl" },
+    { name = "isahc" },
+    { name = "surf" },
+    { name = "attohttpc" },
+    { name = "minreq" },
+    { name = "tokio" },
+    { name = "async-std" },
+    { name = "native-tls" },
+    { name = "openssl" },
+    { name = "tungstenite" },
+]
+# `ureq` 2.12.1 (rustls, no tokio) is the HTTP client behind the optional
+# `fetch` feature, which is on by default. `--no-default-features` drops it.
+# It is not on this deny list. Every other HTTP stack still is.
+# Transitive duplicates introduced by solar-parse 0.2.0. Each pair cannot be
+# collapsed without an upstream release; the exact older versions are skipped,
+# so the exception names what it permits rather than disabling the check.
+skip = [
+    { name = "cpufeatures", version = "=0.2.17" },
+    { name = "hashbrown", version = "=0.14.5" },
+    { name = "syn", version = "=2.0.119" },
+    # ureq 2.12.1 pins base64 0.22. serde-saphyr, already in the graph, uses
+    # base64 0.23. There is no ureq 2 release on 0.23; ureq 3 would be a
+    # different client. The older crate is base64 decoding of the proxy and
+    # TLS internals, not a second parser of program pages.
+    { name = "base64", version = "=0.22.1" },
+]
+skip-tree = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

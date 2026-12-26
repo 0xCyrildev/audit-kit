@@ -1,0 +1,11 @@
+{
+  "vulnerable": true,
+  "severity": "Critical",
+  "title": "initialize can be called again by anyone to take ownership",
+  "keywords": [
+    "initialize",
+    "reinit",
+    "initializer",
+    "owner"
+  ]
+}

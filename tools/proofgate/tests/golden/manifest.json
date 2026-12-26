@@ -1,0 +1,2604 @@
+{
+  "description": "Golden output of the realism-gate CLI over the committed fixture tree. Produced by tests/golden/generate.py from the pre-split binary; tests/golden.rs re-runs every case and compares stdout bytes and exit codes.",
+  "generator": "tests/golden/generate.py",
+  "generated_from_commit": "",
+  "binary_sha256": "19d366679d17cf0add7e28d109f8079d97354d2af80ddf9b5e59f8b78e01b808",
+  "tool_version": "1.5.8",
+  "case_count": 173,
+  "cases": [
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout_sha256": "45f63770fe70c2f566558facdafcf994b95553614cf6842cd2ae0869e2fd2b46",
+      "stdout_bytes": 48927,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 1,
+      "stdout_sha256": "f0b36c2dd51c0cdfb15c4e18197b7608c20d89e9a65742e3a3176dcd94a22955",
+      "stdout_bytes": 94106,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/mixed_language",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "21f9075135506e41804e4908cb479d091d771f1eac1c4ce0088b708f15c83669",
+      "stdout_bytes": 1093,
+      "stderr_sha256": "6f04743859de06fdd2f04ea91aef8f735c04fc7ac6fc8a69e8ba8d9485892027",
+      "stderr_bytes": 69,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/mixed_language",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 2,
+      "stdout_sha256": "70c9df9d8c85ceec5d376cd8c989d308a664c1218291af154d6996c808d5be93",
+      "stdout_bytes": 17826,
+      "stderr_sha256": "6f04743859de06fdd2f04ea91aef8f735c04fc7ac6fc8a69e8ba8d9485892027",
+      "stderr_bytes": 69,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/rust_macro_generated_tests",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "052c757346a99c0f80c7dd8403aa8749c447ca2091c1bed41a1659601e55701b",
+      "stdout_bytes": 951,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/rust_macro_generated_tests",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "70c9df9d8c85ceec5d376cd8c989d308a664c1218291af154d6996c808d5be93",
+      "stdout_bytes": 17826,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/rust_mollusk_main/read/src",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/rust_mollusk_main/read/src",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "70c9df9d8c85ceec5d376cd8c989d308a664c1218291af154d6996c808d5be93",
+      "stdout_bytes": 17826,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/rust_mollusk_main/skip/src",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "f1b8dec3f6db43b1e209848be83aba3334f6214e5a0660d54aebaacf393510b6",
+      "stdout_bytes": 362,
+      "stderr_sha256": "497625e1bffb1b1c1d11690f75451f8f54b2d4f223bc3574846bfeea7baca77d",
+      "stderr_bytes": 181,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/rust_mollusk_main/skip/src",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 2,
+      "stdout_sha256": "70c9df9d8c85ceec5d376cd8c989d308a664c1218291af154d6996c808d5be93",
+      "stdout_bytes": 17826,
+      "stderr_sha256": "497625e1bffb1b1c1d11690f75451f8f54b2d4f223bc3574846bfeea7baca77d",
+      "stderr_bytes": 181,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_fragment_parse_failure",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b65e98e4d12a269732a9ddaa136b58baf6bc0eb1058bab487c301807ac804d8b",
+      "stdout_bytes": 1583,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_fragment_parse_failure",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "a87b19c96f33f7e260664f9bc023b65a7b3144fa2612af133696d39a9472985a",
+      "stdout_bytes": 19067,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_import_less_it_block",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "635eeb70e41fac0a4bc983c46e03405e28d012fa816c7c29b3bdc3e369d6869e",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_import_less_it_block",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "70c9df9d8c85ceec5d376cd8c989d308a664c1218291af154d6996c808d5be93",
+      "stdout_bytes": 17826,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_indirect_anchor_import/read",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6e1d78ac7bb71a7d937bf8a791b08c9e252f81c68ddaa12b1c553e8f31dc495d",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_indirect_anchor_import/read",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "70c9df9d8c85ceec5d376cd8c989d308a664c1218291af154d6996c808d5be93",
+      "stdout_bytes": 17826,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_indirect_anchor_import/skip",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "737843579672f38414cc3a37a0d5621fdd452e5575796c50ae3fd1a437b29073",
+      "stdout_bytes": 362,
+      "stderr_sha256": "497625e1bffb1b1c1d11690f75451f8f54b2d4f223bc3574846bfeea7baca77d",
+      "stderr_bytes": 181,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_indirect_anchor_import/skip",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 2,
+      "stdout_sha256": "70c9df9d8c85ceec5d376cd8c989d308a664c1218291af154d6996c808d5be93",
+      "stdout_bytes": 17826,
+      "stderr_sha256": "497625e1bffb1b1c1d11690f75451f8f54b2d4f223bc3574846bfeea7baca77d",
+      "stderr_bytes": 181,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/shared",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "70657468638424814fd8302f8b25ad9cbbd04b835a013f85b3930fbbd974ba2b",
+      "stdout_bytes": 1350,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/shared",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "0015bcc19d2cdfeaa8031679c9a9ad4681c195e9ed7ec66cba3bb68ea09aa64f",
+      "stdout_bytes": 19325,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/declaration",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "91e5fe6c6cdf0cec02655c8036e615f0d6436cf5bf845d190876a6bb5d953eae",
+      "stdout_bytes": 2296,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/declaration",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "0867bb4e9d4fd15cd33262409c0154dba0a2ddf9f4e7b9711bf0e38f3cd918ec",
+      "stdout_bytes": 20776,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/declaration",
+        "--declaration",
+        "tests/fixtures/declaration/realism.yaml",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "3519710f152f0f7b0a3fa6dcf6a8a995fe4f2b9b3d922dbe4e8b02fda678521a",
+      "stderr_bytes": 265,
+      "compare_stderr": false
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/declaration",
+        "--declaration",
+        "tests/fixtures/declaration/realism.yaml",
+        "--format",
+        "sarif"
+      ],
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "3519710f152f0f7b0a3fa6dcf6a8a995fe4f2b9b3d922dbe4e8b02fda678521a",
+      "stderr_bytes": 265,
+      "compare_stderr": false
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "328ecad61275eb10b57084a41f6478c55da063095e865d06b3463131df815d86",
+      "stdout_bytes": 1073,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "70c9df9d8c85ceec5d376cd8c989d308a664c1218291af154d6996c808d5be93",
+      "stdout_bytes": 17826,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/inherit",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "fe4f18f257986e46614ec7c1e7c8d02cc9c786aaab15d8cb86fce115eea8ecf2",
+      "stdout_bytes": 1216,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/inherit",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "81335ed8df85b74a31bbedddb20e57a350343a8061071178e03c03c863296f00",
+      "stdout_bytes": 19180,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/move/bad",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout_sha256": "bf3fa91f60fbf96f8e8155441506251df7eafca9ed3d7be497f371beb242c343",
+      "stdout_bytes": 3544,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/move/bad",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 1,
+      "stdout_sha256": "cebf4bf0509fff6ad9992225d7977c68d1115905bbab3073ee3ceabe57c591af",
+      "stdout_bytes": 23021,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/move/good",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/move/good",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "70c9df9d8c85ceec5d376cd8c989d308a664c1218291af154d6996c808d5be93",
+      "stdout_bytes": 17826,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/regression",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6a7ad4936b45505ec056923e5d764bdf955f5f6fdf76f2c31dd88838b1d4270a",
+      "stdout_bytes": 3947,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/regression",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "9010391d10cda76ae09436d5a7f65f08f02b61f8beebacceedfd24f3636ce5c9",
+      "stdout_bytes": 23473,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/review",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "1257923951f31c9c9106e024622e3648ee93ace8c117223a55a3deec87a257aa",
+      "stdout_bytes": 30619,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/review",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e87ab021da66036b89c9210b64da52862be3f611d7073a019b46b539a6015bec",
+      "stdout_bytes": 60989,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_declaration",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "c8d9992b44e4befeb038d38f2f7c89bf4c175326f38f11e108f1165c09be482c",
+      "stdout_bytes": 1292,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_declaration",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "bfeef79fe8c7c3431ce1f832f305e187f800e34b1825e131bae7d53e24536d31",
+      "stdout_bytes": 19269,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_declaration",
+        "--declaration",
+        "tests/fixtures/declaration/realism.yaml",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "3519710f152f0f7b0a3fa6dcf6a8a995fe4f2b9b3d922dbe4e8b02fda678521a",
+      "stderr_bytes": 265,
+      "compare_stderr": false
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_declaration",
+        "--declaration",
+        "tests/fixtures/declaration/realism.yaml",
+        "--format",
+        "sarif"
+      ],
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "3519710f152f0f7b0a3fa6dcf6a8a995fe4f2b9b3d922dbe4e8b02fda678521a",
+      "stderr_bytes": 265,
+      "compare_stderr": false
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_shared",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "39737f8ea9e9f7c306aad4ace5aa97a782ffb95cfc0731c7e0638a6c6d70cbfc",
+      "stdout_bytes": 1259,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_shared",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "95f84755301f6a7c142f6d975dd0d6c560b99f1dba1435c5dc18b9ddbdc5bb92",
+      "stdout_bytes": 19226,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_shared/common",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "f1b8dec3f6db43b1e209848be83aba3334f6214e5a0660d54aebaacf393510b6",
+      "stdout_bytes": 362,
+      "stderr_sha256": "497625e1bffb1b1c1d11690f75451f8f54b2d4f223bc3574846bfeea7baca77d",
+      "stderr_bytes": 181,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_shared/common",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 2,
+      "stdout_sha256": "70c9df9d8c85ceec5d376cd8c989d308a664c1218291af154d6996c808d5be93",
+      "stdout_bytes": 17826,
+      "stderr_sha256": "497625e1bffb1b1c1d11690f75451f8f54b2d4f223bc3574846bfeea7baca77d",
+      "stderr_bytes": 181,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_suppress",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b4d628442c99f32fcfa3fed55da928f3d2e623df3458fbcbd90999573350f68e",
+      "stdout_bytes": 2333,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_suppress",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "a58f8d1354cd1c77736443fb33216636c9bcfa8f0435b0a6b71c7789b5153c70",
+      "stdout_bytes": 20558,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/suppress",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout_sha256": "748f3ab7b6c2434b303ad76c3bf7d818620d35535b5e8ed349cd7e461a2a289a",
+      "stdout_bytes": 2181,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/suppress",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 1,
+      "stdout_sha256": "de028632a718a3d212309246f1872da0293c46fbabffc470f3b3585c88c86855",
+      "stdout_bytes": 20393,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/ts_shared",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "861b1c71f67d6552ea0b09bdd7a14725bbc1513f19ec8d35587f497cec33d9df",
+      "stdout_bytes": 1229,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/ts_shared",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ddb6e049df0567960b67999bac927d11c582982adea84ef63a1c33c132210927",
+      "stdout_bytes": 19167,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/ts_suppress",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "329326ae02db530da6d01e427bf1d5da426bbe0eb673a052b55577799fc732fc",
+      "stdout_bytes": 2191,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/ts_suppress",
+        "--no-declaration",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "15a152943f076f48bd626b78d4089d07d26d04b9307447abbe7f141c205c5443",
+      "stdout_bytes": 20259,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/suppress",
+        "--no-declaration",
+        "--trust-inline-allows",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout_sha256": "d76cd4cf6271b0e206b7c8259d4e13c8159b957f4c3808d84bffcfbd2d4199bd",
+      "stdout_bytes": 2172,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/suppress",
+        "--no-declaration",
+        "--trust-inline-allows",
+        "--format",
+        "sarif"
+      ],
+      "exit": 1,
+      "stdout_sha256": "9119f479aa4da7ff01c58dddf4f4336ae6a658c3b40ac4955f8cf707cbfa81d5",
+      "stdout_bytes": 20585,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_suppress",
+        "--no-declaration",
+        "--trust-inline-allows",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b141a5bb753aa5225ce49a3a70770d9f97a6cc754a845b28a7b994153dd840ff",
+      "stdout_bytes": 2335,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_suppress",
+        "--no-declaration",
+        "--trust-inline-allows",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "2d2ca9d07de3954acd0555f15e14bf966f1996a7e9a5e2a3887c2133b3df8164",
+      "stdout_bytes": 20761,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/ts_suppress",
+        "--no-declaration",
+        "--trust-inline-allows",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "875bff18a00a9809492f094c1142fe5584683ded92a0082c8b0177b154fe3bc7",
+      "stdout_bytes": 2174,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/ts_suppress",
+        "--no-declaration",
+        "--trust-inline-allows",
+        "--format",
+        "sarif"
+      ],
+      "exit": 0,
+      "stdout_sha256": "4de37df417c3504a41bb4da0a8ab25b15d789c507c28f526bddaaaf093bc2c34",
+      "stdout_bytes": 20443,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG01_attacker_holds_privilege.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "dbc9292f984bf95c54c48960ee134592b1b2921fd66d307a139e55892f55cd4e",
+      "stdout_bytes": 1193,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG01_attacker_holds_privilege.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout_sha256": "9253da7128a11b087211ef3187f09b029c44c86171bf424f80538bbf47a7a1fd",
+      "stdout_bytes": 1122,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG01_attacker_holds_privilege.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "56a8696a910ee9591efcad08b412856c51773f18a3662fb55a709f1918c386d8",
+      "stdout_bytes": 1210,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG02_prank_deployed_copy.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "07630977b52ab97f947905e5e4a3fab78c3e1a8c268ac472393ac66cd7cb91fc",
+      "stdout_bytes": 1425,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG02_privileged_signer.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "c07aa3c27b0a5c85ad5796a585d0000550c4579119bd610cf03fe91f9c19aa6a",
+      "stdout_bytes": 1286,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG02_privileged_signer.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "8dd921b5d3a56a6e8f3e91482dd010cefc401c7db8c66592a4538ae0e7fd080a",
+      "stdout_bytes": 1330,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG02_privileged_step.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e95cbc3228bae3510c509c99ccf48307cc12ba941537dba5f83741db3d57a9d9",
+      "stdout_bytes": 1310,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG03_deployer_is_attacker.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "dd92f7107b7ee7803abbe69a64b17acd41f8dfcd87131867ca86d2305ca05a2f",
+      "stdout_bytes": 1305,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG03_ordinary_deploy_is_a_note.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "2f035ac51b01647022cf1767c6d6e4bd582d6cb34894dffaa8592deee0a61680",
+      "stdout_bytes": 1414,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG03_payer_is_deployer.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "0a02bba8e6d3f3d1fa33fa948c2e79f6a98e87d5191056044e6f45862756e567",
+      "stdout_bytes": 1419,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG03_payer_is_deployer.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e2d7a64f65101867cee06c2fb62d695b5c83bc39f02824669c2ea7f8bc1e8ca2",
+      "stdout_bytes": 1375,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG04_account_write.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "a8320c3bb0c14ea3dee9a57cc4a346dbe702545a87e1a975dfb76e4866b4b8c2",
+      "stdout_bytes": 1156,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG04_account_write.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "3ae5b8a9ef1a299e86e75f775df2ecc92a16c46f810dcedd4e0640b85de906cb",
+      "stdout_bytes": 1201,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG04_stdstore_write.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout_sha256": "d942aac937168d0ceff62de9339dbac6c0f8968479999e9e4d4314d4bfb63e52",
+      "stdout_bytes": 2933,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG04_storage_write.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout_sha256": "e37bb2cc8fd54ff9aaba12cb695d9d67ea2ea5490dc196a6d7358c8699a8eef8",
+      "stdout_bytes": 1197,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG05_code_replacement.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b711e281640711ec06ad7f5136315d9e0354640837bbe7fcaa772d1a8a768bad",
+      "stdout_bytes": 1116,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG05_mock_program.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6999c8abf258f0212972814cbf37ef61ab020397228ef087e6c02883fba4e4a5",
+      "stdout_bytes": 1173,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG05_mock_program.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "7b2349a72c319c2599b4a667664727de77138f4fbe6fd97fc55edd7f67d116a3",
+      "stdout_bytes": 1117,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG06_balance_injection.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout_sha256": "9465de613ef89bba1c0df428c2c0635d0ed2761f275e3a4382268d7ddfac4feb",
+      "stdout_bytes": 1229,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG06_token_balance_injection.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "691825d749d0f100127a32c07490bc799a5763f35353e75adb65741e69897f0c",
+      "stdout_bytes": 1320,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG06_token_balance_injection.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "5bb1e1e7715eba5d284d4d78cc7f6f6edc0b9ea32b9ad8363ade314062079f0c",
+      "stdout_bytes": 1441,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG07_mocked_call.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "cd8884e5933bd97ebcd83aac3d8de900c93c6f0baee26545ddfc324137167db6",
+      "stdout_bytes": 1365,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG08_no_assertion.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b46fe5e7de40331cc739281328ace64aa860d5a07ec621bf1c4d24fed4841a0b",
+      "stdout_bytes": 1979,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG08_no_assertion.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout_sha256": "40c16d81e224c27b645ab285e6a8dcccb36a84a2f0aab0cbe2a673bdf1be13db",
+      "stdout_bytes": 1838,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG08_no_assertion.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "c36edaa4d09e2f43f85afe07f4107a59a6be0cc92649530ce7b65dbb6e4e64e2",
+      "stdout_bytes": 1934,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG09_inflated_baseline.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout_sha256": "736a858bc23970aa3b22f89476a260135acab64b5eb1e2322c80050cdcd9e5f9",
+      "stdout_bytes": 1180,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG09_pure_locals.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "47dc07be0ebfea4c144aca7b4ea021ea8873bdc15b57ed65dd4739422d674c94",
+      "stdout_bytes": 1777,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG09_tautological_assertion.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6776057e6268983cbfcd8bad1e72dfd09abdd74ffe59b11026c44e0ab7e23c0b",
+      "stdout_bytes": 1821,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG09_tautological_assertion.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout_sha256": "d48cd1fae6d55c86e2102e27de6e091638b4bad8dd5dce20a817a0de8ef23832",
+      "stdout_bytes": 1790,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG09_tautological_assertion.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "33ac1943ce17718e449241c48c0eae5f8a7c0d8d4f855d4343f6723ba8d6585b",
+      "stdout_bytes": 1767,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG10_no_baseline.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "00c65157a2c037435713c10b9f1576a3ac7b60a2181097fd175ba362b5e23237",
+      "stdout_bytes": 1178,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG10_no_baseline.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "873e53432fc2d78dd4162881914ec75f28dc7aee5a04660b853cf8ad065029a1",
+      "stdout_bytes": 1149,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG10_no_baseline.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "598eaf08259bcd7b50c186d09599daa2dc16565c2f5712daf913efc6429c5d22",
+      "stdout_bytes": 1154,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG10_setup_word_exploit.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "a9a39cff825f27f28d861dc247b0e59e31dd8f280c3bd305c03e40f2b8ffccd3",
+      "stdout_bytes": 1161,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG10_setup_word_exploit_after_setup.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "c029f40dd530da9ae41321155888e1ebb3647fbce750728894baed0595add397",
+      "stdout_bytes": 1173,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG10_test_contract_ether.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "9a2f0402f222440d149d2794d3d58be763610fc4a7c016b35686a735b7338dcd",
+      "stdout_bytes": 1154,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG11_live_rpc.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "01d59479694ca760d223119a871f6643f2025b5b497e1184d7e33f81f62f5e8b",
+      "stdout_bytes": 1290,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG11_live_rpc.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "1225aaa3aefcfe375dc96bf5bc48c7194f1db4a49368ae5461153d131d4524b2",
+      "stdout_bytes": 1284,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG11_unpinned_fork.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "72766a1c224c2da3dd3f4816018be97e364d6caccf0a4de2d83420320680ad9d",
+      "stdout_bytes": 1166,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG15_profit_ignores_fee.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "037353d35ec5ac43ea93cf6e9af2f0ce5ebdee4946bf62f986a67de5590a0dd8",
+      "stdout_bytes": 1327,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG16_implausible_amount.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "5b44e9bbbc28c886eda1b1eb4b94ea82b8e40c0e1d960220f91027e829c3996e",
+      "stdout_bytes": 2984,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG17_unevidenced_setup.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "5ef9fbdb7c69757689fcdc4c149d64e64e775cf60d052aa00da50e08ce5b0182",
+      "stdout_bytes": 1367,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG18_revert_only.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "f8595c336746b967b6ac4d7fd4cfe09f845299d75c84feb8a8a52e63001131b9",
+      "stdout_bytes": 1298,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG19_setup_hides_storage.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout_sha256": "d0bb74583e4184fcc2bbfb2db1f2098097913caf33a10b2313751ca5ead20a59",
+      "stdout_bytes": 2130,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/bad/RG20_missing_citation.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "73aaa8f23107171d72bb3515dcc2399b2bcc2abd16b87f8ee0444a8adc084760",
+      "stdout_bytes": 1401,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/mixed_language/broken_rust.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "a3dbc85d9100198972a610ea5a91c5b7a56303be3bae3b1e06e4f73f9ec493a6",
+      "stdout_bytes": 546,
+      "stderr_sha256": "2c91af7a68e8a1c6ed57bc11a0658c396e88140b51ac57ef09999afac6ed0ebb",
+      "stderr_bytes": 69,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/mixed_language/rust_in_ts.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "cfbe408126a6412bc50ee815232cd8b74325ec4211aec2282c298ef694d351bb",
+      "stdout_bytes": 688,
+      "stderr_sha256": "2c91af7a68e8a1c6ed57bc11a0658c396e88140b51ac57ef09999afac6ed0ebb",
+      "stderr_bytes": 69,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/mixed_language/typescript_in_rs.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "22a8e390379ae60146ee7f469693e796c6b54210e5cb1ac9a4ef50eb3b55545a",
+      "stdout_bytes": 638,
+      "stderr_sha256": "2c91af7a68e8a1c6ed57bc11a0658c396e88140b51ac57ef09999afac6ed0ebb",
+      "stderr_bytes": 69,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/rust_macro_generated_tests/read_written_out.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/rust_macro_generated_tests/unreadable_invocation.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "fb2ba7525c7f0676f3092f2051bd2cab64711e48b67e318e845d33a87fa96ebd",
+      "stdout_bytes": 653,
+      "stderr_sha256": "2c91af7a68e8a1c6ed57bc11a0658c396e88140b51ac57ef09999afac6ed0ebb",
+      "stderr_bytes": 69,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/rust_macro_generated_tests/unreadable_macro_rules.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "ca9dffb3b5d3a3d04db13282664c95198905e2c318c7939090edbcd9dfb428ea",
+      "stdout_bytes": 662,
+      "stderr_sha256": "2c91af7a68e8a1c6ed57bc11a0658c396e88140b51ac57ef09999afac6ed0ebb",
+      "stderr_bytes": 69,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/rust_mollusk_main/read/src/main.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/rust_mollusk_main/skip/src/main.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "f1b8dec3f6db43b1e209848be83aba3334f6214e5a0660d54aebaacf393510b6",
+      "stdout_bytes": 362,
+      "stderr_sha256": "497625e1bffb1b1c1d11690f75451f8f54b2d4f223bc3574846bfeea7baca77d",
+      "stderr_bytes": 181,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_fragment_parse_failure/read_diff.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "eb38f51237528ebb077b7b1f8d34885d23f213d5cd4034111325df90d69c86fc",
+      "stdout_bytes": 642,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_fragment_parse_failure/read_elided.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "cf88069b2f695ecb19e13bfa1a15c261a7057aa579b020b8262d9952b8ff66a9",
+      "stdout_bytes": 1122,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_fragment_parse_failure/unreadable_broken.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "4414b8b5267dcf7aed09976524d529287bc552498c684c4d86d5ae1550d060e9",
+      "stdout_bytes": 543,
+      "stderr_sha256": "2c91af7a68e8a1c6ed57bc11a0658c396e88140b51ac57ef09999afac6ed0ebb",
+      "stderr_bytes": 69,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_import_less_it_block/read.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_import_less_it_block/read_deposit_call.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_import_less_it_block/skip_plain_mocha.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "737843579672f38414cc3a37a0d5621fdd452e5575796c50ae3fd1a437b29073",
+      "stdout_bytes": 362,
+      "stderr_sha256": "497625e1bffb1b1c1d11690f75451f8f54b2d4f223bc3574846bfeea7baca77d",
+      "stderr_bytes": 181,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_indirect_anchor_import/read/utils.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "b82680c46edb2dae9cc718710214a6e9561c3d80d65b60a140450f36ae5870ff",
+      "stdout_bytes": 648,
+      "stderr_sha256": "497625e1bffb1b1c1d11690f75451f8f54b2d4f223bc3574846bfeea7baca77d",
+      "stderr_bytes": 181,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_indirect_anchor_import/read/vault.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/dev_classes/ts_indirect_anchor_import/skip/vault.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "737843579672f38414cc3a37a0d5621fdd452e5575796c50ae3fd1a437b29073",
+      "stdout_bytes": 362,
+      "stderr_sha256": "497625e1bffb1b1c1d11690f75451f8f54b2d4f223bc3574846bfeea7baca77d",
+      "stderr_bytes": 181,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/shared/VaultDrain.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/shared/vault_drain.move",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "95c0db9328c685a59ff847d128a57bad16eeb9a852eeb9ff26dca047b10d5e60",
+      "stdout_bytes": 1350,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/shared/vault_drain.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/conformance/shared/vault_drain.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/declaration/KeeperSandwich.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "91e5fe6c6cdf0cec02655c8036e615f0d6436cf5bf845d190876a6bb5d953eae",
+      "stdout_bytes": 2296,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/AnchorVaultExploit.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b00f7266ba91f56bf7d8515aef5bccc5d749d1d69fa75426edfa6517d916a163",
+      "stdout_bytes": 830,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/BankrunExploit.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/FlashLoanFork.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/FundedBaseline.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "05e27079c9d2a0997755e01ae49837f7b4088e2753310f436e124823ebe5a459",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/HardhatSuite.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "737843579672f38414cc3a37a0d5621fdd452e5575796c50ae3fd1a437b29073",
+      "stdout_bytes": 362,
+      "stderr_sha256": "497625e1bffb1b1c1d11690f75451f8f54b2d4f223bc3574846bfeea7baca77d",
+      "stderr_bytes": 181,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/HelperAttack.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/LocalDeployment.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e29e5bec10bf69caff1983cc0cd76a9c8e5d1cd9cac5bfdb6fd4b5d6e0e9b0c1",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/ProfitNetsFee.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/RG04_setup_fixture.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/RG06_lamports_fixture_ignored.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/RG06_victim_owner.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/RG09_constant_false.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/RG09_false_comparison.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/RG09_snapshot_state_change.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/RG09_snapshot_state_change.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/RG09_snapshot_state_change.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/RG10_baseline_from_call.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/RG10_baseline_from_call.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/SolanaLiteSvmExploit.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "5eb4cc577a585090a56579b1eb77786df9a44a5e36fb6efddf7fe32979f933b6",
+      "stdout_bytes": 627,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/SolanaMolluskCheck.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/good/SolanaProgramTestExploit.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/inherit/BaseFixture.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "f1b8dec3f6db43b1e209848be83aba3334f6214e5a0660d54aebaacf393510b6",
+      "stdout_bytes": 362,
+      "stderr_sha256": "497625e1bffb1b1c1d11690f75451f8f54b2d4f223bc3574846bfeea7baca77d",
+      "stderr_bytes": 181,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/inherit/Child.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "4d8df941af1b4942c5fc3cfc99bf880e7035915ba20d361531231a6e2752e7ac",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/move/bad/rg01_admin_cap.move",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout_sha256": "32cf9d8ffcf461caa576ebec4368228e6bae85030075420f27a46f4a7c40428b",
+      "stdout_bytes": 1142,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/move/bad/rg06_mint.move",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ddc7c559f638786a17900115f7c91ad5f8ad3d8df413fd22ab3e6354c8185006",
+      "stdout_bytes": 1296,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/move/bad/rg08_no_assert.move",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout_sha256": "78dd1476462fbf27c2f1168f97838c2960d453b5d4b38bebb96bdc1dc1512ec5",
+      "stdout_bytes": 1067,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/move/bad/rg10_no_baseline.move",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ea8187327d3e21b1a76e95c8886fc3973d7b95a690de6c2012048a420e7e82fa",
+      "stdout_bytes": 1131,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/move/good/attacker_deposit.move",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/regression/RG01_exploit_grant.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "0d6d710f99c7a7f87e332021c49f387f3184f04436a273c0e997d66728450166",
+      "stdout_bytes": 2081,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/regression/RG01_exploit_grant.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "58866946a0e876af326d2194c38193cae52db87c25a006b1e105de581218a50e",
+      "stdout_bytes": 2230,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/review/AquaDockPoC.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "fc538fd2454837f0307bb20473baed3377d88523c178b5e0d0913e04d1a5a0dd",
+      "stdout_bytes": 12026,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/review/DirectPushRacePoC.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ce9b2cd95262283bb973159d5ecda2046029e1e0f674a3fa70fe069739298d3f",
+      "stdout_bytes": 3574,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/review/ExtructionRegisterIntegrity.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "721acaaa1af8cf533984ea3513182f610a0985b1670929285d639efc44a8f848",
+      "stdout_bytes": 4813,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/review/Poc02TakerFundsStranded.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "53c10af5780c5edae52b30ea8710d9803bf3b5d4de6ae410c8eb80bef34d5f68",
+      "stdout_bytes": 1234,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/review/Poc04ExtructionDrain.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b60659dd809f8d68cf6e94c8073bd135535cfbac0c05a6cef250aa1b85fa522e",
+      "stdout_bytes": 6024,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/review/PocReplay.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b4a994063619c0a5f23ec98152b4e842695554a6caeebf6f088c93a8cca5e85c",
+      "stdout_bytes": 4767,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_declaration/keeper_harvest.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "c8d9992b44e4befeb038d38f2f7c89bf4c175326f38f11e108f1165c09be482c",
+      "stdout_bytes": 1292,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_shared/common/mod.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "6746a7f31d828e30aa1fd7854ac1b4d60467e07ecbf5a1ad875875c2605d38d5",
+      "stdout_bytes": 608,
+      "stderr_sha256": "497625e1bffb1b1c1d11690f75451f8f54b2d4f223bc3574846bfeea7baca77d",
+      "stderr_bytes": 181,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_shared/exploit.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "4d8df941af1b4942c5fc3cfc99bf880e7035915ba20d361531231a6e2752e7ac",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/rust_suppress/allowed.rs",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b4d628442c99f32fcfa3fed55da928f3d2e623df3458fbcbd90999573350f68e",
+      "stdout_bytes": 2333,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/suppress/Allowed.t.sol",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 1,
+      "stdout_sha256": "748f3ab7b6c2434b303ad76c3bf7d818620d35535b5e8ed349cd7e461a2a289a",
+      "stdout_bytes": 2181,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/ts_shared/exploit.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096f19f7487929824363b14e11d28af3b47a5964a13484730b10c3bc87e78ff8",
+      "stdout_bytes": 362,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/ts_shared/utils.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 2,
+      "stdout_sha256": "d6816066de527f03cc2c1eae14ffcb350d93aff36b667dad0c4b3c440b012b52",
+      "stdout_bytes": 603,
+      "stderr_sha256": "497625e1bffb1b1c1d11690f75451f8f54b2d4f223bc3574846bfeea7baca77d",
+      "stderr_bytes": 181,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "check",
+        "tests/fixtures/ts_suppress/allowed.ts",
+        "--no-declaration",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "329326ae02db530da6d01e427bf1d5da426bbe0eb673a052b55577799fc732fc",
+      "stdout_bytes": 2191,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "rules"
+      ],
+      "exit": 0,
+      "stdout_sha256": "df17b61877bf484737afe64be127fff68ed1517e8bf20b27d16bbebf1d938eb6",
+      "stdout_bytes": 4499,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "rules",
+        "--format",
+        "json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "24f449bf4dbcc31107656f174540774b6940e531c629c3548cd0e81def48723a",
+      "stdout_bytes": 37089,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "explain",
+        "RG06"
+      ],
+      "exit": 0,
+      "stdout_sha256": "7ccd6f53ac7187468425d7b6114f0cbba60ef55aeab9e8b3abbb9bbf5bb6fd9f",
+      "stdout_bytes": 4111,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    },
+    {
+      "argv": [
+        "explain",
+        "RG06",
+        "--markdown"
+      ],
+      "exit": 0,
+      "stdout_sha256": "bd99463f7c067fc4207e773cd06022698c87e07440d06ea1eae3fe9642423a4d",
+      "stdout_bytes": 5889,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "compare_stderr": true
+    }
+  ]
+}

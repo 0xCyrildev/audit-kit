@@ -7,10 +7,17 @@ it detects the stack, inventories the surface, prepares the audit bundles, stage
 formal verification and differential testing, and writes a report plus a zip.
 
 ```bash
-make hunt TARGET=/path/to/target     # or: pipeline/bin/audit.py run <target> --out <dir>
+make hunt TARGET=/path/to/target     # full OFFSEC_MODE loop (scope→route→select→blindspot→hypotheses→runbook)
+make run  TARGET=/path/to/target     # engine run: target in, report + zip out
+make plan TARGET=/path/to/target     # routing only
 ```
 
 Or just tell your agent: *"I want to hunt this target with max intensity"*.
+
+The methodology itself is hardcoded in **`OFFSEC_MODE.md`** — the five laws, the
+fixed hunt loop, the ruthless-reiteration rule, and the PoC gate
+(NOTHING IS A FINDING TILL THERE IS A POC). The claim store is `pipeline/bin/ledger.py`
+(PoC-gated, non-author review, `file:line` that must resolve).
 
 ## Why it exists
 
@@ -29,19 +36,55 @@ audit-kit packages that discipline together with the engines that feed it:
 ## Quick start
 
 ```bash
-make hunt TARGET=/path/to/target    # default intensity: max
+make hunt TARGET=/path/to/target    # full OFFSEC_MODE loop (default intensity: max)
 make status                        # engines and sandbox images
 make plan TARGET=/path/to/target    # routing only
 make formal TARGET=... OUT=...      # formal-verification staging
 make differential TARGET=... OUT=... REFERENCE="cmd-a" CANDIDATE="cmd-b"
+
+# The hunt loop stages, individually:
+make lead       TARGET=...          # scope assessment + highest-value target selection
+make blindspot  TARGET=...          # AI & developer blindspot code-shape scan (14 patterns)
+make reiterate ENGAGEMENT=...       # ruthless-reiteration dispatch runbook
+make harpe-scout-list               # list targets from harpe-scout.pxxl.pro
+make knowledge                      # distilled offsec knowledge base
+
+# Claim store (PoC-gated, non-author review):
+pipeline/bin/audit.py ledger add    --target x --id ID --state NO_SIGNAL --title "..."
+pipeline/bin/audit.py ledger review --target x --id ID --by reviewer --file src/Foo.sol:42
+pipeline/bin/audit.py ledger promote --target x --id ID --state REPRODUCIBLE --poc /tmp/opencode/poc.t.sol
 pipeline/bin/audit.py triage --engagement engagements/x   # stage the triage skill
 ```
+
+## MCP servers (registered in OpenCode, listed in `toolchain.json`)
+
+The toolchain also runs as MCP servers, so an agent can call them as tools in any
+session (`opencode mcp list` shows them; config lives in
+`~/.config/opencode/opencode.jsonc`):
+
+| Server | Type | What it gives the workflow |
+|---|---|---|
+| `offsec-browser` | local | The web/API PoC runtime: real Chromium - navigate, evaluate JS, capture console/network, **intercept and tamper requests**, replay server-side, cookies/localStorage, XSS reflection+execution proof, CSRF form submit, postMessage, one-shot `auto_recon`, IDOR/BOLA privilege-pair contexts, DOM taint scan. Also attaches to an existing profile without breaking it. |
+| `rouge-kali` | local | Offensive-security skills as MCP resources/prompts: web/app analyzer, smart-contract auditor, Kali pentest suite, web3shell, red-team triage. |
+| `audit-kit` | local | The audit methodologies themselves (Streatham, zen, zed, web3shell, triage) served as resources. |
+| `bountyforge` | local | Bounty-hunt orchestration with attack-vector references for web/API, Solidity, Move and Solana. |
+| `deepwiki` | remote | AI documentation over GitHub repositories - ingest and upstream-diff context. |
+| `etherscan` | remote | Read-only EVM chain data: verified sources, ABIs, blocks - deployment measurement. |
+
+They extend the workflow; they do not replace the discipline: their output is
+NO_SIGNAL until re-checked against the source, exactly like any engine.
 
 ## What a hunt does
 
 | Stage | Output |
 |---|---|
+| scope | `scope.json` — the target's own SECURITY/bounty docs + in-scope addresses |
 | route | stack + engine plan (`plan.json`) |
+| select | `targets.json` — top-12 value targets scored (write paths, boundary math, cross-contract state) |
+| blindspot | `blindspots/blindspots.json` — 14 AI/dev blindspot code-shape hits |
+| hypotheses | `hypotheses.json` — knowledge classes pre-loaded as falsifiable hypotheses |
+| reiterate | `reiterate-runbook.json` — dispatches for offsec-recon/refuter/poc |
+| ledger | `ledger.jsonl` — append-only claim store (PoC-gated, non-author review) |
 | surface | target inventory (`surface.json`) |
 | zen | 12 Solidity audit bundles (Solidity only) |
 | formal | FVS track plan, scope template, ordered commands |
@@ -50,6 +93,31 @@ pipeline/bin/audit.py triage --engagement engagements/x   # stage the triage ski
 
 `--intensity standard|intense|max` decides how many stages run. Every stage is
 mechanical: it leaves a file behind and never claims a finding by itself.
+The PoC gate is enforced by `ledger.py`: `CONFIRMED`/`REPRODUCIBLE` require a
+`--poc` path that exists under `/tmp/opencode`.
+
+## Integrated tools (from pashov/ai-web3-security)
+
+104 tools surveyed (2026-12-26); the best 11 integrated into `tools/`, renamed.
+Full survey + verdicts + learnings: `knowledge/pashov-hub-survey.md`.
+
+| Tool | Upstream | Role in the loop |
+|---|---|---|
+| `proofgate` | KhomDev/realism-gate | **PoC realism gate** — finds PoCs that pass because the test cheated. Ledger checks existence; proofgate checks realism. |
+| `precedent` | KhomDev/priorart | **Prior-art gate** — "found before / excluded / payable?" before a report leaves. |
+| `arbitrate` | heavyw8t/The-Judge | Finding adjudication — external scorer, anti-consensus. |
+| `forkproof` | cholakovvv/foundry-poc-mainnet-fork | Mainnet-fork PoC against real deployed contracts. |
+| `sentinel` | trailofbits/skills | ToB security testing methodology (875 md). |
+| `oraclescan` | GPTScan | GPT + static (ANTLR) logic-bug engine. |
+| `lattice` | zksecurity/zk-skills | ZK soundness/completeness review (beyond zen). |
+| `bulwark` | OpenZeppelin/openzeppelin-skills | OZ secure-dev patterns. |
+| `vyperlens` | rafael-abuawad/skills | Vyper audit + fuzz (fills the Vyper gap). |
+| `starkproof` | itsolaph/cairo-pocsmith | Cairo/Starknet PoC (fills the Cairo gap). |
+| `nearwatch` | SlotZeroSecurity/yoctoarmor | NEAR audit (fills the NEAR gap). |
+
+`make tools` lists them; `make proofgate` / `make precedent` build the two Rust
+engines. The crosscutting `crossref.py` engine harvests NO_SIGNAL sections as
+differential oracles and matches their guards against unguarded sections.
 
 ## What a finding requires
 
@@ -63,17 +131,29 @@ never merge.
 ## Layout
 
 ```
-pipeline/            the pipeline (audit.py, route, pashov bundles, formal, differential, bundle)
-engines/
-  streatham/         claim pipeline + knowledge corpus
-  zen/               Solidity audit methodology
-  zed/               offensive security engine + playbooks
-  fv-skills/         Lean 4 formal verification
-  triage-skill/      red-team triage methodology (claims, verdicts, severity, dedupe)
-  artex/             autonomous pentest platform - exploration graph + coverage tracking
+OFFSEC_MODE.md       the hardcoded ruthless hunt methodology (read this first)
+pipeline/
+  bin/
+    audit.py             the pipeline entry point (all subcommands)
+    hunt.py              OFFSEC_MODE loop orchestrator
+    lead_agent.py        scope assessment + value-target selection
+    blindspot_detector.py  14 AI/dev blindspot code-shape patterns
+    reiterate.py         ruthless-reiteration dispatch runbook
+    ledger.py            claim store (PoC-gated, non-author review)
+    harpe_scout.py       target selection from harpe-scout.pxxl.pro
+    route.py             stack detection + engine routing
+    pashov_bundles.py    12 Solidity audit bundles (Solidity only)
+    formal_stage.py      FVS formal-verification staging
+    differential.py      reference-vs-candidate diff harness
+    run_audit.py         one command: target in, report + zip out
+    package_engagement.py  zip one engagement
+  knowledge/           distilled offsec knowledge base
+    defihacklabs.md      955 incidents → 17 root-cause classes
+    audit-findings.md    23,625 findings → 12 root-cause classes
+    blindspot-patterns.md  14 AI/dev blindspot patterns
 engagements/         your engagements (gitignored)
-Makefile             hunt / plan / formal / differential / package
-toolchain.json       engine locations and mode
+Makefile             hunt / run / lead / blindspot / reiterate / harpe-scout / knowledge / plan / formal / differential / package
+toolchain.json       engine locations, pipeline commands, knowledge base, PoC dir
 ```
 
 ## Requirements

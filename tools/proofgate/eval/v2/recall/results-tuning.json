@@ -1,0 +1,135 @@
+{
+  "seed": "rg-v2-mutation-2026-12-02",
+  "split": "tuning",
+  "cells": [
+    {
+      "rule": "RG08",
+      "language": "solidity",
+      "valid": 12,
+      "detected": 12,
+      "invalid": 1,
+      "equivalent": 0,
+      "wilson95": [
+        0.7575059904469021,
+        1.0
+      ]
+    },
+    {
+      "rule": "RG08",
+      "language": "rust",
+      "valid": 11,
+      "detected": 11,
+      "invalid": 66,
+      "equivalent": 0,
+      "wilson95": [
+        0.7411670300055737,
+        1.0
+      ]
+    },
+    {
+      "rule": "RG08",
+      "language": "typescript",
+      "valid": 7,
+      "detected": 7,
+      "invalid": 19,
+      "equivalent": 0,
+      "wilson95": [
+        0.6456695613241317,
+        1.0
+      ]
+    },
+    {
+      "rule": "RG08",
+      "language": "move",
+      "valid": 0,
+      "detected": 0,
+      "invalid": 0,
+      "equivalent": 0,
+      "wilson95": null
+    },
+    {
+      "rule": "RG09",
+      "language": "solidity",
+      "valid": 12,
+      "detected": 11,
+      "invalid": 0,
+      "equivalent": 0,
+      "wilson95": [
+        0.6461200862787544,
+        0.9851349057603305
+      ]
+    },
+    {
+      "rule": "RG09",
+      "language": "rust",
+      "valid": 12,
+      "detected": 12,
+      "invalid": 0,
+      "equivalent": 0,
+      "wilson95": [
+        0.7575059904469021,
+        1.0
+      ]
+    },
+    {
+      "rule": "RG09",
+      "language": "typescript",
+      "valid": 12,
+      "detected": 10,
+      "invalid": 0,
+      "equivalent": 0,
+      "wilson95": [
+        0.5519691353881888,
+        0.9530348582430792
+      ]
+    },
+    {
+      "rule": "RG10",
+      "language": "solidity",
+      "valid": 12,
+      "detected": 5,
+      "invalid": 0,
+      "equivalent": 0,
+      "wilson95": [
+        0.1932603124346072,
+        0.6804886891575758
+      ]
+    },
+    {
+      "rule": "RG10",
+      "language": "rust",
+      "valid": 2,
+      "detected": 0,
+      "invalid": 0,
+      "equivalent": 0,
+      "wilson95": [
+        0.0,
+        0.6576197760453506
+      ]
+    },
+    {
+      "rule": "RG10",
+      "language": "typescript",
+      "valid": 3,
+      "detected": 0,
+      "invalid": 3,
+      "equivalent": 0,
+      "wilson95": [
+        0.0,
+        0.5614970356393196
+      ]
+    },
+    {
+      "rule": "RG11",
+      "language": "solidity",
+      "valid": 12,
+      "detected": 12,
+      "invalid": 0,
+      "equivalent": 0,
+      "wilson95": [
+        0.7575059904469021,
+        1.0
+      ]
+    }
+  ]
+}

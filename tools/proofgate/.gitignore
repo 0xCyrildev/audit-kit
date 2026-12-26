@@ -1,0 +1,52 @@
+# .gitignore for realism-gate.
+#
+# This repository ships a checker, not anyone's PoCs. Keep your own tests,
+# declarations and reports out of the tree: a PoC for a live finding may be
+# under embargo.
+
+# --- your own PoCs and reports (never commit) --------------------------------
+/poc/
+/private/
+*.PRIVATE.*
+realism-report*.json
+realism-report*.sarif
+
+# --- benchmark checkouts (fetched by scripts/bench-corpus.sh) ---------------
+/.corpus/
+
+# --- the throwaway git repo examples/rain-usdr/make-target-repo.sh builds ----
+/examples/rain-usdr/.target-repo/
+
+# --- secrets -----------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# --- build / tooling ---------------------------------------------------------
+target/
+mutants.out/
+mutants/
+mutants-*.log
+mutants-*-done.txt
+eval/recall/sample-rg0910.jsonl
+eval/recall/sample-extra.jsonl
+eval/recall/*.log
+fuzz/artifacts/
+dist/
+__pycache__/
+*.py[cod]
+
+# --- scratch -------------------------------------------------------------------
+tmp/
+.tmp/
+
+# --- editors / OS ------------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+eval/recall/tmp*/
+eval/recall/sample-rg09.jsonl

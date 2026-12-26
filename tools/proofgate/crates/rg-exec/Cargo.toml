@@ -1,0 +1,20 @@
+[package]
+name = "rg-exec"
+version = "1.8.1"
+edition.workspace = true
+rust-version.workspace = true
+description = "Opt-in verify-fix execution sandbox for realism-gate. Internal crate of realism-gate: no API stability guarantee outside that package."
+license-file.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords = ["realism-gate", "security", "poc"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha3.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

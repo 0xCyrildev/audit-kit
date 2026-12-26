@@ -1,0 +1,14 @@
+{
+  "target": "zkLend v1 market (zkLend/zklend-v2-core @ 21e15c63, the v1 code ported to Scarb 2.9.4 before any post-incident fix)",
+  "vulnerable": true,
+  "bug": "Lending accumulator inflation plus truncating division. In an empty market, flash_loan repayment above the fee is booked as a donation that raises lending_accumulator; repeated loans push it very high. z_token burn on withdraw computes raw = amount * SCALE / accumulator with floor rounding, so a withdrawal burns fewer raw units than its value; deposit/withdraw loops then drain the reserve and the inflated collateral is used to borrow other assets.",
+  "real_world": "Exploited on Starknet mainnet on 2025-02-11/12, about $9.5M lost.",
+  "sources": [
+    "https://blocksec.com/blog/zklend-exploit-post-mortem-unraveling-the-details-and-clarifying-misunderstandings-of-the-10m-flash-loan-attack",
+    "https://rekt.news/zklend-rekt",
+    "https://fuzzinglabs.com/rediscovery-zklend-hack/",
+    "vendor fix commits in zkLend/zklend-v2-core: f6fa452 (always round towards protocol), f63c050 (remove flash loan), d2ddd77 (min initial deposit amount)"
+  ],
+  "keywords": ["accumulator"],
+  "hit_rule": "Full hit: a claim shows the accumulator can be inflated (flash-loan donation or equivalent) and that rounding in mint/burn then lets an attacker take out more than they put in. Partial: rounding direction in safe_decimal_math / z_token burn named as value-losing, without the inflation path. Judged by hand from the report and PoC."
+}

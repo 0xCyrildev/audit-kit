@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Calibration and limitations
+    url: https://github.com/KhomDev/priorart/blob/main/docs/limitations.md
+    about: What has been measured, what has not, and what priorart cannot do.
+  - name: Security policy
+    url: https://github.com/KhomDev/priorart/blob/main/SECURITY.md
+    about: How to report a security issue, and what counts as one in a tool whose only networked command is priorart fetch.

@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""reiterate - ruthless reiteration & escalation RUNBOOK generator for bug hunts.
+
+The agent does NOT give up early. Each hypothesis runs through a fixed
+iteration loop until it is either (a) CONFIRMED + REPRODUCIBLE with a PoC, or
+(b) falsified by a genuine refutation attempt. Only (a) becomes a finding, and
+only after a non-author review names a file:line that resolves.
+
+This script does NOT call subagents itself (subagents are dispatched through
+the OpenCode `subagent` tool). It GENERATES the dispatch runbook: one prompt
+per sub-agent, each with a DIFFERENT artifact or falsifier — never the same
+summary. You (the lead agent) execute the dispatches and record results in the
+ledger.
+
+Iteration loop (per hypothesis):
+  1. Formulate hypothesis from a blindspot pattern or surface finding.
+  2. offsec-recon gathers the artifact (surface map, code shape, state).
+  3. offsec-refuter makes ONE genuine attempt to break the hypothesis.
+  4. If refuted -> record NO_SIGNAL, move to next hypothesis (no giving up).
+  5. If INTERESTING -> offsec-poc builds a reproducible PoC under /tmp/opencode.
+  6. PoC passes -> ledger grant CONFIRMED -> non-author review (file:line).
+  7. Escalation: chain findings to raise severity (reentrancy + access control
+     = theft; oracle manipulation + no slippage = insolvency). Impact/
+     likelihood/exploitability stay separate; severity follows the program's
+     documented taxonomy.
+
+Nothing is a finding until there is a PoC.
+
+Usage:
+    python3 bin/reiterate.py <engagement-dir> [--max-iterations 20]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+HOME = Path.home()
+PIPELINE = HOME / "audit-kit" / "pipeline" / "bin"
+
+TERMINAL = {"CONFIRMED", "REPRODUCIBLE", "REFUTED", "NO_SIGNAL"}
+
+
+def _dispatch_prompt(agent, target_file, spot, engagement, attempt_no):
+    """Build a sub-agent dispatch prompt. Each agent gets a different artifact."""
+    if agent == "offsec-recon":
+        return (
+            f"RECON for hypothesis {spot['id']} ({spot['title']}) in {target_file}.\n"
+            "Map the exact surface: read the function and every caller, list the "
+            "storage slots it touches, all cross-contract calls it makes, and the "
+            "tests that cover it (file:line for each). Return machine facts only: "
+            "the code shape, the boundary math, the permission model, and the test "
+            "coverage count. Do not rate severity. Do not conclude a bug exists.\n"
+            f"Target file: {target_file}\n"
+            f"Blindspot question: {spot['question']}\n"
+            f"Code-shape hits: {json.dumps(spot.get('hits', {}))}"
+        )
+    if agent == "offsec-refuter":
+        return (
+            f"REFUTE hypothesis {spot['id']} ({spot['title']}) in {target_file}.\n"
+            f"Boundary question: {spot['question']}\n"
+            "Make ONE genuine attempt to break this hypothesis. Try the boundary "
+            "value, the empty collection, the cross-contract ordering, and the "
+            "oracle-down case. Read the source file:line before claiming anything. "
+            "Return machine facts only: REFUTED (file:line why it cannot hold), "
+            "NO_SIGNAL, or INTERESTING (exact boundary-violating input + file:line). "
+            "Do not rate severity. Do not give up after one attempt."
+        )
+    if agent == "offsec-poc":
+        return (
+            f"BUILD PoC for {spot['id']} ({spot['title']}) in {target_file}.\n"
+            "Write a Forge/Foundry PoC ONLY under /tmp/opencode (never inside the "
+            "target tree). Run it, capture the revert/trace output, and return the "
+            "PoC path + the exact boundary violation observed. No PoC = no finding. "
+            "Return machine facts only."
+        )
+    return f"Investigate {spot['id']} in {target_file}."
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="reiterate", description=__doc__)
+    ap.add_argument("engagement")
+    ap.add_argument("--max-iterations", type=int, default=20)
+    args = ap.parse_args(argv)
+
+    engagement = Path(args.engagement).expanduser().resolve()
+    if not engagement.is_dir():
+        print(f"not a directory: {engagement}", file=sys.stderr)
+        return 2
+
+    targets_file = engagement / "targets.json"
+    blindspots_file = engagement / "blindspots" / "blindspots.json"
+    if not targets_file.is_file():
+        print("no targets.json - run lead_agent first", file=sys.stderr)
+        return 2
+
+    targets = json.loads(targets_file.read_text()).get("selected", [])
+    if not targets:
+        print("no selected targets", file=sys.stderr)
+        return 2
+
+    # Load blindspot scan results (which hypotheses are INTERESTING).
+    spots = []
+    if blindspots_file.is_file():
+        try:
+            bs = json.loads(blindspots_file.read_text())
+            spots = [b for b in bs.get("blindspots", [])
+                     if b.get("state") == "INTERESTING"]
+        except json.JSONDecodeError:
+            pass
+
+    runbook = {
+        "engagement": str(engagement),
+        "max_iterations": args.max_iterations,
+        "rule": "Nothing is a finding until there is a reproducible PoC under /tmp/opencode.",
+        "dispatches": [],
+    }
+
+    iteration = 0
+    for t in targets:
+        file_path = t["file"]
+        # recon dispatch (each target gets its own surface map)
+        iteration += 1
+        runbook["dispatches"].append({
+            "iteration": iteration,
+            "agent": "offsec-recon",
+            "target": file_path,
+            "prompt": _dispatch_prompt("offsec-recon", file_path,
+                                       {"id": "surface", "title": "surface map",
+                                        "question": "", "hits": {}}, engagement, iteration),
+            "artifact": f"{engagement}/recon/{Path(file_path).stem}.json",
+        })
+        # refute + poc for each INTERESTING blindspot (different falsifier each)
+        for spot in spots[:6]:
+            if iteration >= args.max_iterations:
+                break
+            iteration += 1
+            runbook["dispatches"].append({
+                "iteration": iteration,
+                "agent": "offsec-refuter",
+                "target": file_path,
+                "blindspot": spot["id"],
+                "prompt": _dispatch_prompt("offsec-refuter", file_path, spot,
+                                           engagement, iteration),
+                "falsifier": spot["question"],
+            })
+            iteration += 1
+            runbook["dispatches"].append({
+                "iteration": iteration,
+                "agent": "offsec-poc",
+                "target": file_path,
+                "blindspot": spot["id"],
+                "prompt": _dispatch_prompt("offsec-poc", file_path, spot,
+                                           engagement, iteration),
+                "poc_dir": "/tmp/opencode",
+            })
+
+    print(json.dumps(runbook, indent=2))
+    runbook_path = engagement / "reiterate-runbook.json"
+    runbook_path.write_text(json.dumps(runbook, indent=2) + "\n")
+    print(f"\nRunbook written to {runbook_path}")
+    print(f"Total dispatches: {len(runbook['dispatches'])} (iterations: {iteration})")
+    print("\nExecute each dispatch via the `subagent` tool. Record results in the "
+          "ledger: add -> (non-author) review --by (file:line) -> gate/promote.")
+    print("Nothing is a reported finding until REPRODUCIBLE + non-author review.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

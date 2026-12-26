@@ -1,4 +1,5 @@
 {
+  "mode_of_operation": "/home/zeroxcyril/audit-kit/OFFSEC_MODE.md",
   "engines": {
     "streatham": "/home/zeroxcyril/streatham",
     "fv-skills": "/home/zeroxcyril/audit/fv-skills",
@@ -7,6 +8,130 @@
     "triage-skill": "/home/zeroxcyril/audit/triage-skill",
     "artex": "/home/zeroxcyril/audit/artex"
   },
+  "mcp": {
+    "offsec-browser": {
+      "kind": "local",
+      "command": ["node", "/home/zeroxcyril/mcp/offsec-browser/server.mjs"],
+      "use": "web/API runtime PoC: intercept, replay, cookies, XSS proof, IDOR harnesses (needs Chromium)"
+    },
+    "rouge-kali": {
+      "kind": "local",
+      "command": ["/home/zeroxcyril/mcp/mcp-hub/servers/skill-mcp/.venv/bin/python", "/home/zeroxcyril/mcp/mcp-hub/servers/skill-mcp/skill_mcp.py", "/home/zeroxcyril/mcp/mcp-hub/servers/skill-mcp/manifests/rouge-kali.json"],
+      "use": "offensive-security skills as MCP: web/app analyzer, smart-contract auditor, Kali suite, web3shell, triage"
+    },
+    "audit-kit": {
+      "kind": "local",
+      "command": ["/home/zeroxcyril/mcp/mcp-hub/servers/skill-mcp/.venv/bin/python", "/home/zeroxcyril/mcp/mcp-hub/servers/skill-mcp/skill_mcp.py", "/home/zeroxcyril/mcp/mcp-hub/servers/skill-mcp/manifests/audit-kit.json"],
+      "use": "the audit methodologies themselves (streatham, zen, zed, web3shell, triage) as MCP resources"
+    },
+    "bountyforge": {
+      "kind": "local",
+      "command": ["/home/zeroxcyril/mcp/mcp-hub/servers/skill-mcp/.venv/bin/python", "/home/zeroxcyril/mcp/mcp-hub/servers/skill-mcp/skill_mcp.py", "/home/zeroxcyril/mcp/mcp-hub/servers/skill-mcp/manifests/bountyforge.json"],
+      "use": "bounty hunt orchestration with attack-vector references (web/API, Solidity, Move, Solana)"
+    },
+    "deepwiki": {
+      "kind": "remote",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "use": "AI documentation over GitHub repos: ingest phase and upstream-diff context"
+    },
+    "etherscan": {
+      "kind": "remote",
+      "url": "https://mcp-keyless.etherscan.io/mcp",
+      "use": "read-only chain data: verified sources, ABIs, blocks - deployment measurement"
+    }
+  },
   "mode": "copy",
-  "pipeline": "/home/zeroxcyril/audit-pipeline"
+  "pipeline": "/home/zeroxcyril/audit-pipeline",
+  "pipeline_commands": {
+    "plan": "route a target and print the engine plan",
+    "pashov": "build the 12 Solidity audit bundles (Solidity only)",
+    "formal": "stage the FVS formal-verification track",
+    "differential": "diff a corpus through reference vs candidate",
+    "bundle": "assemble the whole toolchain into one repo-ready dir",
+    "run": "one command: target in, report + zip out (engine run)",
+    "hunt": "full OFFSEC_MODE loop: scope→route→select→blindspot→hypotheses→reiterate-runbook",
+    "triage": "stage the red-team triage skill into an engagement",
+    "package": "zip one engagement",
+    "lead": "lead agent: scope assess + select highest-value targets",
+    "blindspot": "scan for AI & developer blindspot code shapes (14 patterns)",
+    "reiterate": "ruthless reiteration & escalation runbook",
+    "harpe-scout": "select targets from harpe-scout.pxxl.pro",
+    "knowledge": "show the distilled offsec knowledge base",
+    "ledger": "claim store: add/note/review/promote/list/show (PoC-gated, non-author review)"
+  },
+  "knowledge_base": "/home/zeroxcyril/audit-kit/knowledge",
+  "poc_dir": "/tmp/opencode",
+  "claim_store": "/home/zeroxcyril/audit-kit/pipeline/bin/ledger.py",
+  "evidence_ladder": ["NO_SIGNAL", "WEAK_SIGNAL", "INTERESTING", "LIKELY", "CONFIRMED", "REPRODUCIBLE"],
+  "poc_gate": "nothing is a finding until CONFIRMED/REPRODUCIBLE with a PoC under /tmp/opencode",
+  "integrated_tools": {
+    "_source": "https://github.com/pashov/ai-web3-security (104 tools), surveyed 2026-12-26",
+    "_survey": "/home/zeroxcyril/audit-kit/knowledge/pashov-hub-survey.md",
+    "proofgate": {
+      "upstream": "KhomDev/realism-gate",
+      "path": "/home/zeroxcyril/audit-kit/tools/proofgate",
+      "kind": "rust-engine+mcp",
+      "use": "PoC realism gate: finds exploit PoCs that pass because the test cheated (owner storage write, admin prank, invented victim balance, empty assert). Strengthens the PoC gate — ledger.py checks existence, proofgate checks realism."
+    },
+    "precedent": {
+      "upstream": "KhomDev/priorart",
+      "path": "/home/zeroxcyril/audit-kit/tools/precedent",
+      "kind": "rust-engine+mcp",
+      "use": "Prior-art gate: 'has this finding been found before, is it excluded, can it be paid?' Answers with quoted lines + page numbers. Strengthens crossref.py — ours is code-shape delta, precedent is report/known-issue delta."
+    },
+    "arbitrate": {
+      "upstream": "heavyw8t/The-Judge",
+      "path": "/home/zeroxcyril/audit-kit/tools/arbitrate",
+      "kind": "skill",
+      "use": "Finding adjudication: judges and scores audit findings. External adjudicator distinct from the author (supports non-author review)."
+    },
+    "forkproof": {
+      "upstream": "cholakovvv/foundry-poc-mainnet-fork",
+      "path": "/home/zeroxcyril/audit-kit/tools/forkproof",
+      "kind": "skill",
+      "use": "Foundry mainnet-fork PoC against real deployed contracts — end-to-end reproduction on a fork, not mocks."
+    },
+    "sentinel": {
+      "upstream": "trailofbits/skills",
+      "path": "/home/zeroxcyril/audit-kit/tools/sentinel",
+      "kind": "skill-bundle",
+      "use": "Trail of Bits security dev & testing skills (875 md): agentic-actions-auditor, audit-context-building, building-secure-contracts, constant-time-analysis, cvss-scoring, and more."
+    },
+    "oraclescan": {
+      "upstream": "GPTScan/GPTScan",
+      "path": "/home/zeroxcyril/audit-kit/tools/oraclescan",
+      "kind": "python-engine",
+      "use": "GPT + static analysis (ANTLR) to catch logic bugs — a static+LLM logic-bug pass."
+    },
+    "lattice": {
+      "upstream": "zksecurity/zk-skills",
+      "path": "/home/zeroxcyril/audit-kit/tools/lattice",
+      "kind": "skill-bundle",
+      "use": "ZK/Circom soundness, completeness & constraint review — complements zen's under-constraint scan."
+    },
+    "bulwark": {
+      "upstream": "OpenZeppelin/openzeppelin-skills",
+      "path": "/home/zeroxcyril/audit-kit/tools/bulwark",
+      "kind": "skill-bundle",
+      "use": "OpenZeppelin secure-dev skills — authoritative patterns from the library authors."
+    },
+    "vyperlens": {
+      "upstream": "rafael-abuawad/skills (vyper-auditor + fyzz)",
+      "path": "/home/zeroxcyril/audit-kit/tools/vyperlens",
+      "kind": "skill-bundle",
+      "use": "Vyper multi-pass audit + stateful Hypothesis fuzz suites — fills the Vyper language gap."
+    },
+    "starkproof": {
+      "upstream": "itsolaph/cairo-pocsmith",
+      "path": "/home/zeroxcyril/audit-kit/tools/starkproof",
+      "kind": "skill",
+      "use": "Cairo audit skill proving findings with snforge exploit tests — fills the Cairo/Starknet gap."
+    },
+    "nearwatch": {
+      "upstream": "SlotZeroSecurity/slotzero-yoctoarmor",
+      "path": "/home/zeroxcyril/audit-kit/tools/nearwatch",
+      "kind": "skill-bundle",
+      "use": "Multi-agent NEAR audit framework — fills the NEAR gap."
+    }
+  }
 }

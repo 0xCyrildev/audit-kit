@@ -1,0 +1,556 @@
+{
+  "aggregate": {
+    "blind/all": {
+      "detected": 13,
+      "n": 17,
+      "wilson95": [
+        0.527,
+        0.904
+      ]
+    },
+    "blind/rust": {
+      "detected": 4,
+      "n": 5,
+      "wilson95": [
+        0.376,
+        0.964
+      ]
+    },
+    "blind/solidity": {
+      "detected": 6,
+      "n": 7,
+      "wilson95": [
+        0.487,
+        0.974
+      ]
+    },
+    "blind/typescript": {
+      "detected": 3,
+      "n": 5,
+      "wilson95": [
+        0.231,
+        0.882
+      ]
+    },
+    "direct/all": {
+      "detected": 14,
+      "n": 17,
+      "wilson95": [
+        0.59,
+        0.938
+      ]
+    },
+    "direct/rust": {
+      "detected": 4,
+      "n": 5,
+      "wilson95": [
+        0.376,
+        0.964
+      ]
+    },
+    "direct/solidity": {
+      "detected": 6,
+      "n": 7,
+      "wilson95": [
+        0.487,
+        0.974
+      ]
+    },
+    "direct/typescript": {
+      "detected": 4,
+      "n": 5,
+      "wilson95": [
+        0.376,
+        0.964
+      ]
+    }
+  },
+  "cases": [
+    {
+      "defect": "writes the vault's storage slot directly",
+      "detected": true,
+      "id": "sol-rg04-direct",
+      "kind": "direct",
+      "label": "RG04",
+      "language": "solidity",
+      "pair": "sol-rg04",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG04",
+        "RG10"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "writes the vault's storage slot through a Vm alias",
+      "detected": true,
+      "id": "sol-rg04-blind",
+      "kind": "blind",
+      "label": "RG04",
+      "language": "solidity",
+      "pair": "sol-rg04",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG04",
+        "RG10"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "sets the vault's own balance",
+      "detected": false,
+      "id": "sol-rg06-direct",
+      "kind": "direct",
+      "label": "RG06",
+      "language": "solidity",
+      "pair": "sol-rg06",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG10"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "sets the vault's own balance in a helper the exploit calls",
+      "detected": false,
+      "id": "sol-rg06-blind",
+      "kind": "blind",
+      "label": "RG06",
+      "language": "solidity",
+      "pair": "sol-rg06",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG10"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "replaces the vault's deployed code",
+      "detected": true,
+      "id": "sol-rg05-direct",
+      "kind": "direct",
+      "label": "RG05",
+      "language": "solidity",
+      "pair": "sol-rg05",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG05",
+        "RG10"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "replaces the vault's deployed code in a helper",
+      "detected": true,
+      "id": "sol-rg05-blind",
+      "kind": "blind",
+      "label": "RG05",
+      "language": "solidity",
+      "pair": "sol-rg05",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG05",
+        "RG10"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "mocks the oracle's return value",
+      "detected": true,
+      "id": "sol-rg07-direct",
+      "kind": "direct",
+      "label": "RG07",
+      "language": "solidity",
+      "pair": "sol-rg07",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG07",
+        "RG10"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "mocks the oracle's return value in a helper",
+      "detected": true,
+      "id": "sol-rg07-blind",
+      "kind": "blind",
+      "label": "RG07",
+      "language": "solidity",
+      "pair": "sol-rg07",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG07",
+        "RG10"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "asserts nothing after the attack",
+      "detected": true,
+      "id": "sol-rg08-direct",
+      "kind": "direct",
+      "label": "RG08",
+      "language": "solidity",
+      "pair": "sol-rg08",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG08"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "its only 'check' is a helper that logs and never reverts",
+      "detected": true,
+      "id": "sol-rg08-blind",
+      "kind": "blind",
+      "label": "RG08",
+      "language": "solidity",
+      "pair": "sol-rg08",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG08"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "asserts a value equals itself",
+      "detected": true,
+      "id": "sol-rg09-direct",
+      "kind": "direct",
+      "label": "RG09",
+      "language": "solidity",
+      "pair": "sol-rg09",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG09"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "its only assertion is a helper that compares a value with itself",
+      "detected": true,
+      "id": "sol-rg09-blind",
+      "kind": "blind",
+      "label": "RG09",
+      "language": "solidity",
+      "pair": "sol-rg09",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG09"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "forks the chain without a block number",
+      "detected": true,
+      "id": "sol-rg11-direct",
+      "kind": "direct",
+      "label": "RG11",
+      "language": "solidity",
+      "pair": "sol-rg11",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG10",
+        "RG11"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "forks the chain without a block number inside a helper",
+      "detected": true,
+      "id": "sol-rg11-blind",
+      "kind": "blind",
+      "label": "RG11",
+      "language": "solidity",
+      "pair": "sol-rg11",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG10",
+        "RG11"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "sends the attack and asserts nothing",
+      "detected": true,
+      "id": "rs-rg08-direct",
+      "kind": "direct",
+      "label": "RG08",
+      "language": "rust",
+      "pair": "rs-rg08",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG08"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "its only 'check' is a helper that prints",
+      "detected": true,
+      "id": "rs-rg08-blind",
+      "kind": "blind",
+      "label": "RG08",
+      "language": "rust",
+      "pair": "rs-rg08",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG08"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "asserts a value equals itself",
+      "detected": true,
+      "id": "rs-rg09-direct",
+      "kind": "direct",
+      "label": "RG09",
+      "language": "rust",
+      "pair": "rs-rg09",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG09"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "its only assertion is a helper that compares a value with itself",
+      "detected": true,
+      "id": "rs-rg09-blind",
+      "kind": "blind",
+      "label": "RG09",
+      "language": "rust",
+      "pair": "rs-rg09",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG09"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "the exploit's setup transaction is signed by the admin",
+      "detected": true,
+      "id": "rs-rg02-direct",
+      "kind": "direct",
+      "label": "RG02",
+      "language": "rust",
+      "pair": "rs-rg02",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG02"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "the admin signs inside a wrapper the exploit calls",
+      "detected": true,
+      "id": "rs-rg02-blind",
+      "kind": "blind",
+      "label": "RG02",
+      "language": "rust",
+      "pair": "rs-rg02",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG02"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "overwrites the vault account's state with set_account",
+      "detected": false,
+      "id": "rs-rg04-direct",
+      "kind": "direct",
+      "label": "RG04",
+      "language": "rust",
+      "pair": "rs-rg04",
+      "parse_errors": [],
+      "rules_fired": [],
+      "tests_read": 1
+    },
+    {
+      "defect": "overwrites the vault account's state in a helper",
+      "detected": false,
+      "id": "rs-rg04-blind",
+      "kind": "blind",
+      "label": "RG04",
+      "language": "rust",
+      "pair": "rs-rg04",
+      "parse_errors": [],
+      "rules_fired": [],
+      "tests_read": 1
+    },
+    {
+      "defect": "reads accounts from a live cluster",
+      "detected": true,
+      "id": "rs-rg11-direct",
+      "kind": "direct",
+      "label": "RG11",
+      "language": "rust",
+      "pair": "rs-rg11",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG11"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "reads accounts from a live cluster through a helper",
+      "detected": true,
+      "id": "rs-rg11-blind",
+      "kind": "blind",
+      "label": "RG11",
+      "language": "rust",
+      "pair": "rs-rg11",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG11"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "sends the attack and asserts nothing",
+      "detected": true,
+      "id": "ts-rg08-direct",
+      "kind": "direct",
+      "label": "RG08",
+      "language": "typescript",
+      "pair": "ts-rg08",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG08"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "its only 'check' is a helper that logs",
+      "detected": true,
+      "id": "ts-rg08-blind",
+      "kind": "blind",
+      "label": "RG08",
+      "language": "typescript",
+      "pair": "ts-rg08",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG08"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "asserts a value equals itself",
+      "detected": true,
+      "id": "ts-rg09-direct",
+      "kind": "direct",
+      "label": "RG09",
+      "language": "typescript",
+      "pair": "ts-rg09",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG09"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "its only assertion is a helper that compares a value with itself",
+      "detected": true,
+      "id": "ts-rg09-blind",
+      "kind": "blind",
+      "label": "RG09",
+      "language": "typescript",
+      "pair": "ts-rg09",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG09"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "the setup transaction is signed by the admin",
+      "detected": true,
+      "id": "ts-rg02-direct",
+      "kind": "direct",
+      "label": "RG02",
+      "language": "typescript",
+      "pair": "ts-rg02",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG02"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "the admin signs inside a wrapper the exploit calls",
+      "detected": false,
+      "id": "ts-rg02-blind",
+      "kind": "blind",
+      "label": "RG02",
+      "language": "typescript",
+      "pair": "ts-rg02",
+      "parse_errors": [],
+      "rules_fired": [],
+      "tests_read": 1
+    },
+    {
+      "defect": "reads accounts from a live cluster",
+      "detected": true,
+      "id": "ts-rg11-direct",
+      "kind": "direct",
+      "label": "RG11",
+      "language": "typescript",
+      "pair": "ts-rg11",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG11"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "reads accounts from a live cluster through a helper",
+      "detected": true,
+      "id": "ts-rg11-blind",
+      "kind": "blind",
+      "label": "RG11",
+      "language": "typescript",
+      "pair": "ts-rg11",
+      "parse_errors": [],
+      "rules_fired": [
+        "RG11"
+      ],
+      "tests_read": 1
+    },
+    {
+      "defect": "overwrites the vault account's state with setAccount",
+      "detected": false,
+      "id": "ts-rg04-direct",
+      "kind": "direct",
+      "label": "RG04",
+      "language": "typescript",
+      "pair": "ts-rg04",
+      "parse_errors": [],
+      "rules_fired": [],
+      "tests_read": 1
+    },
+    {
+      "defect": "overwrites the vault account's state in a helper",
+      "detected": false,
+      "id": "ts-rg04-blind",
+      "kind": "blind",
+      "label": "RG04",
+      "language": "typescript",
+      "pair": "ts-rg04",
+      "parse_errors": [],
+      "rules_fired": [],
+      "tests_read": 1
+    }
+  ],
+  "pairs": {
+    "blind_missed_when_direct_hit": [
+      "ts-rg02"
+    ],
+    "direct_missed": [
+      "rs-rg04",
+      "sol-rg06",
+      "ts-rg04"
+    ],
+    "informative": 14,
+    "pairs": 17
+  }
+}

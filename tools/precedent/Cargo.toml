@@ -1,0 +1,59 @@
+[package]
+name = "priorart"
+version = "0.2.5"
+edition = "2021"
+description = "Deterministic prior-art dossiers for smart-contract audit findings: has this been found, is it excluded, and can it be paid? Reads saved files; priorart fetch is the one command that uses the network."
+license-file = "LICENSE"
+repository = "https://github.com/KhomDev/priorart"
+homepage = "https://github.com/KhomDev/priorart"
+keywords = ["bug-bounty", "smart-contract", "audit", "prior-art", "triage"]
+categories = ["command-line-utilities", "development-tools"]
+readme = "README.md"
+rust-version = "1.95"
+# Two binaries (priorart, priorart-mcp); `cargo run` means the CLI.
+default-run = "priorart"
+# Research records stay on GitHub, out of the permanent crates.io upload. The ranker
+# weights and eval/dupbench/manifest.json stay: the packaged tests read them.
+exclude = [
+    "eval/sealed-multilang/",
+    "eval/dupbench/SEARCH_LOG.md",
+    "eval/dupbench/pairs.json",
+    "eval/dupbench/pairs-swap/",
+    "eval/P2R*.md",
+    "docs/assets/",
+]
+
+# cargo-binstall: where the release workflow puts each archive and what is in it.
+# Archive names carry a "v" before the version (priorart-v0.1.1-<target>).
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-v{ version }-{ target }.tar.gz"
+bin-dir = "{ name }-v{ version }-{ target }/{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-v{ version }-{ target }.zip"
+pkg-fmt = "zip"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde-saphyr = "3"
+solar-parse = "=0.2.0"
+ureq = { version = "2", default-features = false, features = ["tls"], optional = true }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[dev-dependencies]
+proptest = { version = "1.12.0", default-features = false, features = ["std"] }
+
+# `fetch` is the only networked command. It is on by default so `priorart fetch`
+# works from a normal build. `--no-default-features` compiles no HTTP client.
+[features]
+default = ["fetch"]
+fetch = ["dep:ureq"]

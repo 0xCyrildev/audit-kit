@@ -1,0 +1,27 @@
+{
+  "name": "priorart",
+  "owner": {
+    "name": "KhomDev"
+  },
+  "metadata": {
+    "description": "Claude Code plugin for priorart, the prior-art, exclusion and payability check for audit findings. The plugin does not run priorart fetch."
+  },
+  "plugins": [
+    {
+      "name": "priorart",
+      "source": "./plugin",
+      "description": "Check an audit or bug-bounty finding against saved prior audits, known issues and scope before submitting. Installs the pinned priorart release from crates.io.",
+      "version": "0.2.5",
+      "category": "security",
+      "keywords": ["security", "audit", "bug-bounty", "smart-contract", "triage", "prior-art"]
+    },
+    {
+      "name": "priorart-lite",
+      "source": "./plugin-directory",
+      "description": "Anthropic Directory build of priorart: the skill and read-only commands. It does not install or run the CLI; you run the checker yourself.",
+      "version": "0.2.5",
+      "category": "security",
+      "keywords": ["security", "audit", "bug-bounty", "smart-contract", "triage", "prior-art"]
+    }
+  ]
+}

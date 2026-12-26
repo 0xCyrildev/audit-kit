@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """audit - the primary audit pipeline entry point.
 
-Routes a target to its stack, runs the stack's engines, packages the result,
-and delegates hunt-owned stages to the hunt harness (~/hunt), which stays
-usable standalone and is never modified from here.
+Routes a target to its stack, runs the stack's engines, packages the result.
+The hunt stages (scope, select, blindspot, hypotheses, reiteration runbook) are
+owned here now — ~/hunt was deleted; audit-kit IS the hunt toolchain.
 
     audit plan <target> [--json]
     audit pashov --source-dir <dir> --out <dir>     # Solidity only (exit 3 otherwise)
     audit package --engagement <dir> --out <zip>
-    audit hunt <hunt.py args...>
+    audit hunt <target-dir> [--out engagements/<name>] [--intensity max]
     audit status
 """
 from __future__ import annotations
@@ -29,9 +29,14 @@ import package_engagement  # noqa: E402
 import pashov_bundles  # noqa: E402
 import route as router  # noqa: E402
 import run_audit  # noqa: E402
+import blindspot_detector  # noqa: E402
+import harpe_scout  # noqa: E402
+import hunt as hunt_stage  # noqa: E402
+import lead_agent  # noqa: E402
+import ledger  # noqa: E402
+import reiterate  # noqa: E402
 
 HOME = Path.home()
-HUNT = HOME / "hunt"
 ENGINES = {
     "rouge-kali-oxjade": HOME / "rouge-kali-oxjade",
     "pashov-skills": HOME / "audit" / "pashov-skills",
@@ -39,7 +44,6 @@ ENGINES = {
     "triage-skill": HOME / "audit" / "triage-skill",
     "artex": HOME / "audit" / "artex",
     "streatham": HOME / "streatham",
-    "hunt": HUNT,
 }
 
 
@@ -127,19 +131,57 @@ def cmd_triage(args) -> int:
     return 0
 
 
+def cmd_lead(args) -> int:
+    return lead_agent.main([args.target, "--out", args.out])
+
+
+def cmd_reiterate(args) -> int:
+    return reiterate.main([args.engagement, "--max-iterations", str(args.max_iterations)])
+
+
+def cmd_blindspot(args) -> int:
+    return blindspot_detector.main([args.target, "--out", args.out])
+
+
+def cmd_harpe_scout(args) -> int:
+    argv = []
+    if args.list:
+        argv.append("--list")
+    if args.pick:
+        argv += ["--pick", args.pick]
+    if args.out:
+        argv += ["--out", args.out]
+    if args.min_score:
+        argv += ["--min-score", str(args.min_score)]
+    if args.stack:
+        argv += ["--stack", args.stack]
+    return harpe_scout.main(argv)
+
+
+def cmd_knowledge(args) -> int:
+    kb = HOME / "audit-kit" / "knowledge"
+    if not kb.is_dir():
+        print(f"knowledge base not found at {kb}", file=sys.stderr)
+        return 2
+    if args.cat:
+        p = kb / args.cat
+        if not p.is_file():
+            print(f"not found: {p}", file=sys.stderr)
+            return 2
+        print(p.read_text())
+        return 0
+    for p in sorted(kb.glob("*.md")):
+        print(f"### {p.name}")
+        print(p.read_text()[:2000])
+        print("...")
+    return 0
+
+
 def cmd_package(args) -> int:
     argv = ["--engagement", args.engagement, "--out", args.out]
     if args.name:
         argv += ["--name", args.name]
     return package_engagement.main(argv)
-
-
-def cmd_hunt(args) -> int:
-    entry = HUNT / "bin" / "hunt.py"
-    if not entry.is_file():
-        print(f"hunt harness not found at {entry}", file=sys.stderr)
-        return 2
-    return subprocess.run([sys.executable, str(entry), *args.hunt_args], cwd=str(HUNT)).returncode
 
 
 def cmd_status(args) -> int:
@@ -163,11 +205,46 @@ def cmd_status(args) -> int:
     return 0
 
 
+def cmd_hunt(args) -> int:
+    argv = [args.target]
+    if args.out:
+        argv += ["--out", args.out]
+    if args.intensity:
+        argv += ["--intensity", args.intensity]
+    return hunt_stage.main(argv)
+
+
+def cmd_ledger(args) -> int:
+    argv = [args.action]
+    if args.target:
+        argv += ["--target", args.target]
+    if args.id:
+        argv += ["--id", args.id]
+    if args.state:
+        argv += ["--state", args.state]
+    if args.title:
+        argv += ["--title", args.title]
+    if args.refs:
+        argv += ["--refs", *args.refs]
+    if args.text:
+        argv += ["--text", args.text]
+    if args.by:
+        argv += ["--by", args.by]
+    if args.file:
+        argv += ["--file", args.file]
+    if args.verdict:
+        argv += ["--verdict", args.verdict]
+    if args.poc:
+        argv += ["--poc", args.poc]
+    if args.impact:
+        argv += ["--impact", args.impact]
+    if args.observation:
+        argv += ["--observation", args.observation]
+    return ledger.main(argv)
+
+
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
-    if argv and argv[0] == "hunt":
-        # Everything after `hunt` belongs to hunt.py, including option-looking args.
-        return cmd_hunt(argparse.Namespace(hunt_args=argv[1:]))
     parser = argparse.ArgumentParser(
         prog="audit", description="The primary audit pipeline (routes, runs, packages).")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -215,15 +292,60 @@ def main(argv=None) -> int:
     p.add_argument("--engagement", required=True)
     p.set_defaults(func=cmd_triage)
 
+    p = sub.add_parser("lead", help="lead agent: scope assess + select value targets")
+    p.add_argument("target")
+    p.add_argument("--out", default=None)
+    p.set_defaults(func=cmd_lead)
+
+    p = sub.add_parser("blindspot", help="scan for AI & developer blindspot code shapes")
+    p.add_argument("target")
+    p.add_argument("--out", default=None)
+    p.set_defaults(func=cmd_blindspot)
+
+    p = sub.add_parser("reiterate", help="ruthless reiteration & escalation runbook")
+    p.add_argument("engagement")
+    p.add_argument("--max-iterations", type=int, default=20)
+    p.set_defaults(func=cmd_reiterate)
+
+    p = sub.add_parser("harpe-scout", help="select targets from harpe-scout.pxxl.pro")
+    p.add_argument("--list", action="store_true", help="list scout targets")
+    p.add_argument("--pick", metavar="TARGET_ID", help="stage one target into engagements/")
+    p.add_argument("--out", default=None)
+    p.add_argument("--min-score", type=int, default=0)
+    p.add_argument("--stack", default=None)
+    p.set_defaults(func=cmd_harpe_scout)
+
+    p = sub.add_parser("knowledge", help="show the distilled offsec knowledge base")
+    p.add_argument("--cat", metavar="FILE.md", default=None)
+    p.set_defaults(func=cmd_knowledge)
+
+    p = sub.add_parser("hunt", help="full OFFSEC_MODE hunt loop: scope→route→select→blindspot→hypotheses→runbook")
+    p.add_argument("target")
+    p.add_argument("--out", default=None, help="engagement dir (default engagements/<target>)")
+    p.add_argument("--intensity", choices=["standard", "intense", "max"], default="max")
+    p.set_defaults(func=cmd_hunt)
+
+    p = sub.add_parser("ledger", help="claim store: add/note/review/promote/list/show (PoC-gated, non-author review)")
+    p.add_argument("action", choices=["add", "note", "review", "promote", "list", "show"])
+    p.add_argument("--target", required=True, help="engagement name")
+    p.add_argument("--id", default=None)
+    p.add_argument("--state", default=None)
+    p.add_argument("--title", default=None)
+    p.add_argument("--refs", nargs="*")
+    p.add_argument("--text", default=None)
+    p.add_argument("--by", default=None)
+    p.add_argument("--file", default=None)
+    p.add_argument("--verdict", default=None)
+    p.add_argument("--poc", default=None)
+    p.add_argument("--impact", default=None)
+    p.add_argument("--observation", default=None)
+    p.set_defaults(func=cmd_ledger)
+
     p = sub.add_parser("package", help="zip one engagement")
     p.add_argument("--engagement", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--name", default=None)
     p.set_defaults(func=cmd_package)
-
-    p = sub.add_parser("hunt", help="delegate to the hunt harness (~/hunt)", add_help=False)
-    p.add_argument("hunt_args", nargs=argparse.REMAINDER)
-    p.set_defaults(func=cmd_hunt)
 
     p = sub.add_parser("status", help="installed engines and sandbox images")
     p.set_defaults(func=cmd_status)

@@ -1,0 +1,14 @@
+[package]
+name = "rg-ir"
+version = "1.8.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Parser-independent IR shared by realism-gate's frontends, model and rules. Internal crate of realism-gate: no API stability guarantee outside that package."
+license-file.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords = ["realism-gate", "security", "poc"]
+
+[dependencies]
+serde.workspace = true

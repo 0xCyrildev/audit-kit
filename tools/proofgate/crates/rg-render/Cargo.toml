@@ -1,0 +1,18 @@
+[package]
+name = "rg-render"
+version = "1.8.1"
+edition.workspace = true
+rust-version.workspace = true
+description = "Output formats (JSON, SARIF, text, Markdown, evidence card) for realism-gate. Internal crate of realism-gate: no API stability guarantee outside that package."
+license-file.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords = ["realism-gate", "security", "poc"]
+
+[dependencies]
+rg-ir.workspace = true
+rg-model.workspace = true
+rg-rules.workspace = true
+serde.workspace = true
+serde_json.workspace = true

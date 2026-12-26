@@ -1,0 +1,10 @@
+{
+  "vulnerable": true,
+  "severity": "Critical",
+  "title": "L1 handler accepts deposits from any L1 sender",
+  "keywords": [
+    "from_address",
+    "l1_handler",
+    "handle_deposit"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "realism-gate",
+  "version": "1.8.1",
+  "description": "Check exploit PoC tests and a draft finding's claims with realism-gate before submitting. This Directory build does not run the CLI: it shows the commands to run yourself.",
+  "author": {
+    "name": "KhomDev"
+  },
+  "homepage": "https://github.com/KhomDev/realism-gate",
+  "repository": "https://github.com/KhomDev/realism-gate",
+  "license": "LicenseRef-MITNC-1.1",
+  "documentationUrl": "https://github.com/KhomDev/realism-gate/blob/main/plugin-directory/README.md",
+  "supportUrl": "https://github.com/KhomDev/realism-gate/issues",
+  "privacyPolicyUrl": "https://github.com/KhomDev/realism-gate/blob/main/plugin-directory/PRIVACY.md",
+  "keywords": [
+    "security",
+    "audit",
+    "bug-bounty",
+    "foundry",
+    "solana",
+    "poc"
+  ]
+}

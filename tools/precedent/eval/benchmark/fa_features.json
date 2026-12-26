@@ -1,0 +1,5160 @@
+{
+ "binary_sha256": "90b8a403e4d8a8fbb5157fbbb046aad52d0ea8b4c137560a7c048fd0520a3e48",
+ "corpora": [
+  {
+   "corpus": "default",
+   "dup_hits_expected": 35,
+   "dup_hits_got": 35,
+   "false_alarms_expected": 15,
+   "false_alarms_got": 15,
+   "rank1_available": 26,
+   "reproduced": true,
+   "rows": [
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:002-H",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_getcallerreward": [
+       "code"
+      ],
+      "_liquidateuser": [
+       "code"
+      ],
+      "bigbang": [
+       "body",
+       "link"
+      ],
+      "exchange_rate_precision": [
+       "code"
+      ],
+      "fee_precision": [
+       "code"
+      ],
+      "toamount": [
+       "code"
+      ],
+      "userborrowpart[user]": [
+       "code"
+      ]
+     },
+     "max_df": 0.34,
+     "min_df": 0.0133,
+     "n_shared": 7,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_getcallerreward",
+      "_liquidateuser",
+      "exchange_rate_precision",
+      "fee_precision",
+      "toamount",
+      "userborrowpart[user]",
+      "bigbang"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:009-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": true,
+      "title": false
+     },
+     "locations": {
+      "_addcollateral": [
+       "code",
+       "recommendation"
+      ],
+      "_allowedborrow": [
+       "code"
+      ],
+      "toshare": [
+       "code"
+      ]
+     },
+     "max_df": 0.16,
+     "min_df": 0.06,
+     "n_shared": 3,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_addcollateral",
+      "_allowedborrow",
+      "toshare"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:010-H",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "rewardtokenindex": [
+       "code"
+      ],
+      "twtap": [
+       "code"
+      ]
+     },
+     "max_df": 0.0467,
+     "min_df": 0.0267,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "rewardtokenindex",
+      "twtap"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:011-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_lzsend": [
+       "code"
+      ],
+      "addresstobytes32": [
+       "code"
+      ]
+     },
+     "max_df": 0.0533,
+     "min_df": 0.0333,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_lzsend",
+      "addresstobytes32"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:013-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_issolvent": [
+       "code"
+      ],
+      "fee_precision": [
+       "code"
+      ],
+      "market.sol": [
+       "link"
+      ]
+     },
+     "max_df": 0.0933,
+     "min_df": 0.04,
+     "n_shared": 3,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_issolvent",
+      "fee_precision",
+      "market.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:015-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_allowedborrow": [
+       "code"
+      ],
+      "toshare": [
+       "code"
+      ]
+     },
+     "max_df": 0.16,
+     "min_df": 0.1133,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_allowedborrow",
+      "toshare"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:018-H",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_addtokens": [
+       "code"
+      ],
+      "_allowedborrow": [
+       "code"
+      ],
+      "toshare": [
+       "code"
+      ]
+     },
+     "max_df": 0.16,
+     "min_df": 0.0467,
+     "n_shared": 3,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_addtokens",
+      "_allowedborrow",
+      "toshare"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:020-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_accrue": [
+       "body",
+       "code"
+      ],
+      "bigbang": [
+       "body",
+       "code",
+       "link"
+      ],
+      "totalborrow.elastic": [
+       "code"
+      ]
+     },
+     "max_df": 0.34,
+     "min_df": 0.0667,
+     "n_shared": 3,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_accrue",
+      "totalborrow.elastic",
+      "bigbang"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:023-H",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_addcollateral": [
+       "code"
+      ],
+      "_addtokens": [
+       "code"
+      ],
+      "_allowedborrow": [
+       "code"
+      ],
+      "logaddcollateral": [
+       "code"
+      ],
+      "toshare": [
+       "code"
+      ]
+     },
+     "max_df": 0.16,
+     "min_df": 0.02,
+     "n_shared": 5,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_addcollateral",
+      "_addtokens",
+      "_allowedborrow",
+      "logaddcollateral",
+      "toshare"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:025-H",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_allowedborrow": [
+       "code"
+      ],
+      "toshare": [
+       "code"
+      ]
+     },
+     "max_df": 0.16,
+     "min_df": 0.1133,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_allowedborrow",
+      "toshare"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:026-H",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_lzsend": [
+       "code"
+      ],
+      "addresstobytes32": [
+       "code"
+      ]
+     },
+     "max_df": 0.0533,
+     "min_df": 0.0333,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_lzsend",
+      "addresstobytes32"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:051-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_addcollateral": [
+       "code"
+      ],
+      "_addtokens": [
+       "code"
+      ],
+      "addcollateral": [
+       "code"
+      ],
+      "bigbang": [
+       "body",
+       "link"
+      ],
+      "toshare": [
+       "code"
+      ],
+      "yieldbox": [
+       "body",
+       "code"
+      ]
+     },
+     "max_df": 0.34,
+     "min_df": 0.0467,
+     "n_shared": 6,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_addcollateral",
+      "_addtokens",
+      "addcollateral",
+      "toshare",
+      "bigbang",
+      "yieldbox"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:057-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "fee_precision": [
+       "code"
+      ],
+      "toamount": [
+       "code"
+      ]
+     },
+     "max_df": 0.1533,
+     "min_df": 0.0867,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "fee_precision",
+      "toamount"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:058-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_allowedborrow": [
+       "code"
+      ],
+      "toshare": [
+       "code"
+      ]
+     },
+     "max_df": 0.16,
+     "min_df": 0.1133,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_allowedborrow",
+      "toshare"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:060-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_accrue": [
+       "code"
+      ],
+      "getdebtrate": [
+       "code"
+      ],
+      "totalborrow.elastic": [
+       "code"
+      ]
+     },
+     "max_df": 0.08,
+     "min_df": 0.0133,
+     "n_shared": 3,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_accrue",
+      "getdebtrate",
+      "totalborrow.elastic"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:001-M/056.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "bbleverage.sol": [
+       "link"
+      ],
+      "collateralid": [
+       "code"
+      ],
+      "github.com/sherlock-audit/2024-02-tapioca/blob/main/tapioca-bar/contracts/markets/bigbang/bbleverage.sol": [
+       "link"
+      ],
+      "yieldbox": [
+       "body",
+       "code"
+      ]
+     },
+     "max_df": 0.3,
+     "min_df": 0.1467,
+     "n_shared": 4,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "collateralid",
+      "yieldbox",
+      "bbleverage.sol",
+      "github.com/sherlock-audit/2024-02-tapioca/blob/main/tapioca-bar/contracts/markets/bigbang/bbleverage.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:002-H/034.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_updateborrowandcollateralshare": [
+       "body",
+       "code"
+      ],
+      "totalborrow": [
+       "body",
+       "code"
+      ]
+     },
+     "max_df": 0.1667,
+     "min_df": 0.04,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_updateborrowandcollateralshare",
+      "totalborrow"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:002-H/055.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_getcallerreward": [
+       "code"
+      ],
+      "_liquidateuser": [
+       "code"
+      ],
+      "_updateborrowandcollateralshare": [
+       "code"
+      ],
+      "however": [
+       "body"
+      ],
+      "tobase": [
+       "code"
+      ],
+      "totalborrow": [
+       "body",
+       "code"
+      ]
+     },
+     "max_df": 0.3933,
+     "min_df": 0.0133,
+     "n_shared": 6,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_getcallerreward",
+      "_liquidateuser",
+      "_updateborrowandcollateralshare",
+      "however",
+      "tobase",
+      "totalborrow"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:003-M/066.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_pause": [
+       "code"
+      ],
+      "_unpause": [
+       "code"
+      ]
+     },
+     "max_df": 0.02,
+     "min_df": 0.02,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_pause",
+      "_unpause"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:004-M/052.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "balancer.sol": [
+       "link"
+      ],
+      "github.com/sherlock-audit/2024-02-tapioca/blob/main/tapiocaz/contracts/balancer.sol": [
+       "link"
+      ],
+      "notauthorized": [
+       "code"
+      ],
+      "onlyvaliddestination": [
+       "code"
+      ],
+      "onlyvalidslippage": [
+       "code"
+      ],
+      "rebalancerupdated": [
+       "code"
+      ],
+      "setrebalancer": [
+       "code"
+      ]
+     },
+     "max_df": 0.1067,
+     "min_df": 0.0133,
+     "n_shared": 7,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "rebalancerupdated",
+      "setrebalancer",
+      "notauthorized",
+      "onlyvaliddestination",
+      "onlyvalidslippage",
+      "balancer.sol",
+      "github.com/sherlock-audit/2024-02-tapioca/blob/main/tapiocaz/contracts/balancer.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:005-H/075.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": true,
+      "title": false
+     },
+     "locations": {
+      "_checkwhiteliststatus": [
+       "code"
+      ],
+      "buycollateral": [
+       "body",
+       "code"
+      ],
+      "decodeleverageupmsg": [
+       "code"
+      ],
+      "encodewithselector": [
+       "code"
+      ],
+      "imarket": [
+       "body",
+       "code"
+      ],
+      "imarkethelper": [
+       "body",
+       "code"
+      ],
+      "leverageupactionmsg": [
+       "code"
+      ],
+      "leverageupreceiver": [
+       "code"
+      ],
+      "markethelper": [
+       "body",
+       "code",
+       "recommendation"
+      ],
+      "removecollateral": [
+       "code"
+      ],
+      "toftmarketreceivermodule.sol": [
+       "code",
+       "link"
+      ]
+     },
+     "max_df": 0.1467,
+     "min_df": 0.02,
+     "n_shared": 11,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "decodeleverageupmsg",
+      "encodewithselector",
+      "imarket",
+      "imarkethelper",
+      "leverageupactionmsg",
+      "leverageupreceiver",
+      "markethelper",
+      "removecollateral",
+      "_checkwhiteliststatus",
+      "buycollateral",
+      "toftmarketreceivermodule.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:005-H/093.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_checkwhiteliststatus": [
+       "code"
+      ],
+      "buycollateral": [
+       "code"
+      ],
+      "decodeleverageupmsg": [
+       "code"
+      ],
+      "github.com/sherlock-audit/2024-02-tapioca/blob/main/tapiocaz/contracts/toft/modules/toftmarketreceivermodule.sol": [
+       "link"
+      ],
+      "imarket": [
+       "code"
+      ],
+      "imarkethelper": [
+       "code"
+      ],
+      "leverageupactionmsg": [
+       "code"
+      ],
+      "leverageupreceiver": [
+       "body",
+       "code"
+      ],
+      "markethelper": [
+       "body",
+       "code"
+      ],
+      "toftmarketreceivermodule.sol": [
+       "link"
+      ]
+     },
+     "max_df": 0.1467,
+     "min_df": 0.02,
+     "n_shared": 10,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "decodeleverageupmsg",
+      "imarket",
+      "imarkethelper",
+      "leverageupactionmsg",
+      "leverageupreceiver",
+      "markethelper",
+      "_checkwhiteliststatus",
+      "buycollateral",
+      "github.com/sherlock-audit/2024-02-tapioca/blob/main/tapiocaz/contracts/toft/modules/toftmarketreceivermodule.sol",
+      "toftmarketreceivermodule.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:008-M/044.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "baseleverageexecutor": [
+       "code",
+       "link"
+      ],
+      "bbleverage.sol": [
+       "link"
+      ],
+      "buycollateral": [
+       "code"
+      ],
+      "getasset": [
+       "code"
+      ],
+      "sellcollateral": [
+       "body",
+       "code"
+      ]
+     },
+     "max_df": 0.1667,
+     "min_df": 0.06,
+     "n_shared": 5,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "baseleverageexecutor",
+      "getasset",
+      "buycollateral",
+      "sellcollateral",
+      "bbleverage.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:009-M/116.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_addcollateral": [
+       "code"
+      ],
+      "_allowedborrow": [
+       "code"
+      ],
+      "buycollateral": [
+       "body",
+       "code"
+      ],
+      "collateralsharenotvalid": [
+       "code"
+      ],
+      "depositasset": [
+       "code"
+      ],
+      "leveragebuy": [
+       "code"
+      ],
+      "notself": [
+       "code"
+      ],
+      "optionnotpaused": [
+       "code"
+      ],
+      "pausetype": [
+       "code"
+      ],
+      "safeapprove": [
+       "code"
+      ],
+      "toshare": [
+       "code"
+      ]
+     },
+     "max_df": 0.16,
+     "min_df": 0.0267,
+     "n_shared": 11,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_addcollateral",
+      "_allowedborrow",
+      "collateralsharenotvalid",
+      "depositasset",
+      "leveragebuy",
+      "notself",
+      "optionnotpaused",
+      "pausetype",
+      "buycollateral",
+      "safeapprove",
+      "toshare"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:010-H/051.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_distributeontwtap": [
+       "code"
+      ],
+      "_extractliquidationfees": [
+       "code"
+      ],
+      "depositasset": [
+       "code"
+      ],
+      "fee_precision": [
+       "code"
+      ],
+      "github.com/sherlock-audit/2024-02-tapioca/blob/main/tapioca-bar/contracts/markets/singularity/sglliquidation.sol": [
+       "link"
+      ],
+      "rewardtokenindex": [
+       "code"
+      ],
+      "sglliquidation.sol": [
+       "link"
+      ],
+      "toamount": [
+       "code"
+      ],
+      "twtap": [
+       "code"
+      ],
+      "withdrawallmarketfees": [
+       "code"
+      ]
+     },
+     "max_df": 0.1533,
+     "min_df": 0.0133,
+     "n_shared": 10,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_distributeontwtap",
+      "_extractliquidationfees",
+      "rewardtokenindex",
+      "twtap",
+      "withdrawallmarketfees",
+      "depositasset",
+      "fee_precision",
+      "toamount",
+      "github.com/sherlock-audit/2024-02-tapioca/blob/main/tapioca-bar/contracts/markets/singularity/sglliquidation.sol",
+      "sglliquidation.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:011-M/015.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_burn": [
+       "code"
+      ],
+      "_debit": [
+       "body",
+       "code"
+      ],
+      "_debitview": [
+       "code"
+      ],
+      "_sendpacket": [
+       "body",
+       "code"
+      ],
+      "exerciseoptionsreceiver": [
+       "body",
+       "code"
+      ],
+      "safetransfer": [
+       "code"
+      ],
+      "tapoft": [
+       "body",
+       "code"
+      ],
+      "usdooptionreceivermodule": [
+       "link"
+      ]
+     },
+     "max_df": 0.1467,
+     "min_df": 0.02,
+     "n_shared": 8,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_burn",
+      "_debit",
+      "_debitview",
+      "_sendpacket",
+      "tapoft",
+      "exerciseoptionsreceiver",
+      "safetransfer",
+      "usdooptionreceivermodule"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:014-M/121.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_getpool": [
+       "code"
+      ],
+      "_swapremote": [
+       "code"
+      ],
+      "cachedswap": [
+       "code"
+      ],
+      "cachedswapsaved": [
+       "code"
+      ],
+      "istargateethvault": [
+       "code"
+      ],
+      "istargatereceiver": [
+       "code"
+      ],
+      "layerzero": [
+       "body"
+      ],
+      "lzreceive": [
+       "code",
+       "link"
+      ],
+      "lztxobj": [
+       "code"
+      ],
+      "mtoft": [
+       "body",
+       "code"
+      ],
+      "mtoft_notauthorized": [
+       "code"
+      ],
+      "safetransfer": [
+       "code"
+      ],
+      "sgreceive": [
+       "code"
+      ],
+      "swapeth": [
+       "code",
+       "link"
+      ],
+      "swapobj": [
+       "code"
+      ],
+      "swapremote": [
+       "code"
+      ],
+      "type_swap_remote": [
+       "code"
+      ],
+      "type_swap_remote_retry": [
+       "code"
+      ]
+     },
+     "max_df": 0.22,
+     "min_df": 0.0133,
+     "n_shared": 18,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_getpool",
+      "_swapremote",
+      "cachedswap",
+      "cachedswapsaved",
+      "istargateethvault",
+      "istargatereceiver",
+      "layerzero",
+      "lzreceive",
+      "lztxobj",
+      "mtoft_notauthorized",
+      "sgreceive",
+      "swapeth",
+      "swapobj",
+      "swapremote",
+      "type_swap_remote",
+      "type_swap_remote_retry",
+      "mtoft",
+      "safetransfer"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:016-H/082.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_options.tapamount": [
+       "code"
+      ],
+      "_processotcdeal": [
+       "code"
+      ],
+      "balanceof": [
+       "code"
+      ],
+      "exerciseoption": [
+       "code"
+      ],
+      "itapiocaoptionbroker": [
+       "code"
+      ],
+      "safeapprove": [
+       "code"
+      ],
+      "safetransfer": [
+       "code"
+      ],
+      "tapiocaoptionbroker": [
+       "code",
+       "link"
+      ],
+      "tapiocaoptionbroker.sol": [
+       "link"
+      ],
+      "tapoft": [
+       "code"
+      ],
+      "toftoptionsreceivermodule.sol": [
+       "body",
+       "link"
+      ],
+      "toohigh": [
+       "code"
+      ],
+      "toolow": [
+       "code"
+      ]
+     },
+     "max_df": 0.1467,
+     "min_df": 0.0133,
+     "n_shared": 13,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_options.tapamount",
+      "_processotcdeal",
+      "itapiocaoptionbroker",
+      "tapiocaoptionbroker",
+      "tapoft",
+      "toohigh",
+      "toolow",
+      "balanceof",
+      "exerciseoption",
+      "safeapprove",
+      "safetransfer",
+      "tapiocaoptionbroker.sol",
+      "toftoptionsreceivermodule.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:020-M/142.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "bbcommon.sol": [
+       "link"
+      ],
+      "github.com/sherlock-audit/2024-02-tapioca/blob/main/tapioca-bar/contracts/markets/bigbang/bbcommon.sol": [
+       "link"
+      ],
+      "totalborrow.elastic": [
+       "code"
+      ],
+      "totalborrowcap": [
+       "body",
+       "code"
+      ]
+     },
+     "max_df": 0.08,
+     "min_df": 0.0333,
+     "n_shared": 4,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "totalborrow.elastic",
+      "totalborrowcap",
+      "bbcommon.sol",
+      "github.com/sherlock-audit/2024-02-tapioca/blob/main/tapioca-bar/contracts/markets/bigbang/bbcommon.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:024-M/133.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_spendallowance": [
+       "code"
+      ],
+      "_transfer": [
+       "code"
+      ],
+      "github.com/sherlock-audit/2024-02-tapioca/blob/dc2464f420927409a67763de6ec60fe5c028ab0e/tapiocaz/contracts/toft/modules/toftgenericreceivermodule.sol": [
+       "link"
+      ],
+      "toftgenericreceivermodule.sol": [
+       "code",
+       "link"
+      ]
+     },
+     "max_df": 0.1133,
+     "min_df": 0.0267,
+     "n_shared": 4,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_spendallowance",
+      "_transfer",
+      "github.com/sherlock-audit/2024-02-tapioca/blob/dc2464f420927409a67763de6ec60fe5c028ab0e/tapiocaz/contracts/toft/modules/toftgenericreceivermodule.sol",
+      "toftgenericreceivermodule.sol"
+     ],
+     "title_hit": false
+    }
+   ]
+  },
+  {
+   "corpus": "maia-c4",
+   "dup_hits_expected": 87,
+   "dup_hits_got": 87,
+   "false_alarms_expected": 8,
+   "false_alarms_got": 8,
+   "rank1_available": 30,
+   "reproduced": true,
+   "rows": [
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:397-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "branchbridgeagent": [
+       "code",
+       "link"
+      ],
+      "branchbridgeagent.sol": [
+       "link"
+      ],
+      "encodepacked": [
+       "code"
+      ],
+      "iport": [
+       "code"
+      ]
+     },
+     "max_df": 0.4472,
+     "min_df": 0.136,
+     "n_shared": 4,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "encodepacked",
+      "iport",
+      "branchbridgeagent",
+      "branchbridgeagent.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:423-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "branchbridgeagent": [
+       "code",
+       "link"
+      ],
+      "branchbridgeagent.sol": [
+       "link"
+      ],
+      "depositmultipleinput": [
+       "code"
+      ],
+      "notdepositowner": [
+       "code"
+      ]
+     },
+     "max_df": 0.4472,
+     "min_df": 0.0217,
+     "n_shared": 4,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "depositmultipleinput",
+      "notdepositowner",
+      "branchbridgeagent",
+      "branchbridgeagent.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:564-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": false,
+      "recommendation": true,
+      "title": false
+     },
+     "locations": {
+      "callout": [
+       "body",
+       "code",
+       "recommendation"
+      ],
+      "calloutsigned": [
+       "body",
+       "recommendation"
+      ]
+     },
+     "max_df": 0.2634,
+     "min_df": 0.081,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "callout",
+      "calloutsigned"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:610-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "encodepacked": [
+       "code"
+      ],
+      "iport": [
+       "code"
+      ]
+     },
+     "max_df": 0.2533,
+     "min_df": 0.136,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "encodepacked",
+      "iport"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:679-H",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_approveandcallout": [
+       "code"
+      ],
+      "_multicall": [
+       "code"
+      ],
+      "outputparams": [
+       "code"
+      ],
+      "redeemsettlement": [
+       "code"
+      ],
+      "settlementredeemunavailable": [
+       "code"
+      ]
+     },
+     "max_df": 0.0405,
+     "min_df": 0.0043,
+     "n_shared": 5,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_approveandcallout",
+      "_multicall",
+      "outputparams",
+      "redeemsettlement",
+      "settlementredeemunavailable"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:710-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": true
+     },
+     "locations": {
+      "arbitrumbranchbridgeagent": [
+       "code",
+       "link",
+       "title"
+      ],
+      "arbitrumbranchbridgeagent.sol": [
+       "link"
+      ],
+      "irootbridgeagent": [
+       "code"
+      ],
+      "rootbridgeagent": [
+       "code",
+       "link"
+      ],
+      "rootbridgeagent.sol": [
+       "link"
+      ]
+     },
+     "max_df": 0.4689,
+     "min_df": 0.0391,
+     "n_shared": 5,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "arbitrumbranchbridgeagent",
+      "irootbridgeagent",
+      "rootbridgeagent",
+      "arbitrumbranchbridgeagent.sol",
+      "rootbridgeagent.sol"
+     ],
+     "title_hit": true
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:744-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "arbitrumbranchport": [
+       "code",
+       "link"
+      ],
+      "arbitrumbranchport.sol": [
+       "link"
+      ],
+      "deposittoport": [
+       "code"
+      ],
+      "htokens": [
+       "code"
+      ],
+      "irootport": [
+       "code"
+      ],
+      "safetransferfrom": [
+       "code"
+      ]
+     },
+     "max_df": 0.1708,
+     "min_df": 0.0246,
+     "n_shared": 6,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "arbitrumbranchport",
+      "deposittoport",
+      "htokens",
+      "irootport",
+      "safetransferfrom",
+      "arbitrumbranchport.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:877-H",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": false,
+      "recommendation": true,
+      "title": false
+     },
+     "locations": {
+      "branchbridgeagent": [
+       "body",
+       "code",
+       "recommendation"
+      ],
+      "calloutsignedandbridge": [
+       "code"
+      ],
+      "encodepacked": [
+       "code"
+      ],
+      "iport": [
+       "code"
+      ]
+     },
+     "max_df": 0.4472,
+     "min_df": 0.0767,
+     "n_shared": 4,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "calloutsignedandbridge",
+      "encodepacked",
+      "iport",
+      "branchbridgeagent"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:610-M/822.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": true,
+      "title": true
+     },
+     "locations": {
+      "_dstchainid": [
+       "body",
+       "code",
+       "recommendation"
+      ],
+      "_globaladdress": [
+       "body",
+       "code",
+       "recommendation"
+      ],
+      "_setlocaltoken": [
+       "code",
+       "title"
+      ],
+      "corerootrouter": [
+       "code",
+       "link",
+       "title"
+      ],
+      "iport": [
+       "body",
+       "code",
+       "recommendation"
+      ],
+      "isglobaltoken": [
+       "recommendation"
+      ],
+      "islocaltoken": [
+       "body",
+       "code",
+       "recommendation"
+      ],
+      "setlocaladdress": [
+       "body",
+       "code"
+      ],
+      "tokenalreadyadded": [
+       "body",
+       "code",
+       "recommendation"
+      ]
+     },
+     "max_df": 0.136,
+     "min_df": 0.0058,
+     "n_shared": 9,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_dstchainid",
+      "_globaladdress",
+      "_setlocaltoken",
+      "isglobaltoken",
+      "islocaltoken",
+      "setlocaladdress",
+      "tokenalreadyadded",
+      "corerootrouter",
+      "iport"
+     ],
+     "title_hit": true
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:744-M/341.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": true
+     },
+     "locations": {
+      "_transferandapprovetoken": [
+       "body",
+       "code"
+      ],
+      "arbitrumbranchport": [
+       "body",
+       "code",
+       "link"
+      ],
+      "arbitrumbranchport.sol": [
+       "body",
+       "link"
+      ],
+      "basebranchrouter": [
+       "body",
+       "code",
+       "link",
+       "title"
+      ],
+      "basebranchrouter.sol": [
+       "code",
+       "link"
+      ],
+      "branchbridgeagent": [
+       "body",
+       "code",
+       "link"
+      ],
+      "branchbridgeagent.sol": [
+       "link"
+      ],
+      "bridgetorootfromlocalbranch": [
+       "body",
+       "code"
+      ],
+      "calloutandbridge": [
+       "body",
+       "code",
+       "title"
+      ],
+      "depositinput": [
+       "code"
+      ],
+      "gasparams": [
+       "code"
+      ],
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/arbitrumbranchport.sol": [
+       "link"
+      ],
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/basebranchrouter.sol": [
+       "link"
+      ],
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/branchbridgeagent.sol": [
+       "link"
+      ],
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/rootport.sol": [
+       "link"
+      ],
+      "iport": [
+       "body",
+       "code"
+      ],
+      "irootport": [
+       "body",
+       "code"
+      ],
+      "rootport": [
+       "body",
+       "code",
+       "link"
+      ],
+      "rootport.sol": [
+       "link"
+      ],
+      "safetransferfrom": [
+       "code"
+      ]
+     },
+     "max_df": 0.4472,
+     "min_df": 0.0116,
+     "n_shared": 20,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_transferandapprovetoken",
+      "arbitrumbranchport",
+      "basebranchrouter",
+      "bridgetorootfromlocalbranch",
+      "calloutandbridge",
+      "depositinput",
+      "gasparams",
+      "iport",
+      "irootport",
+      "rootport",
+      "safetransferfrom",
+      "branchbridgeagent",
+      "arbitrumbranchport.sol",
+      "basebranchrouter.sol",
+      "branchbridgeagent.sol",
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/arbitrumbranchport.sol",
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/basebranchrouter.sol",
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/branchbridgeagent.sol",
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/rootport.sol",
+      "rootport.sol"
+     ],
+     "title_hit": true
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-224/546.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": true
+     },
+     "locations": {
+      "_bridgein": [
+       "code",
+       "title"
+      ],
+      "_mint": [
+       "code"
+      ],
+      "branchport": [
+       "body",
+       "code",
+       "link"
+      ],
+      "branchport.sol": [
+       "code",
+       "link"
+      ],
+      "erc20htokenbranch": [
+       "body",
+       "code",
+       "link"
+      ],
+      "erc20htokenbranch.sol": [
+       "code",
+       "link"
+      ]
+     },
+     "max_df": 0.1954,
+     "min_df": 0.0101,
+     "n_shared": 6,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_bridgein",
+      "_mint",
+      "erc20htokenbranch",
+      "branchport",
+      "branchport.sol",
+      "erc20htokenbranch.sol"
+     ],
+     "title_hit": true
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-408/323.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": true,
+      "title": true
+     },
+     "locations": {
+      "onerc1155batchreceived": [
+       "code"
+      ],
+      "onerc1155received": [
+       "code"
+      ],
+      "virtualaccount": [
+       "code",
+       "link",
+       "recommendation",
+       "title"
+      ],
+      "withdrawerc20": [
+       "code"
+      ],
+      "withdrawerc721": [
+       "code"
+      ]
+     },
+     "max_df": 0.2012,
+     "min_df": 0.0101,
+     "n_shared": 5,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "onerc1155batchreceived",
+      "onerc1155received",
+      "withdrawerc20",
+      "withdrawerc721",
+      "virtualaccount"
+     ],
+     "title_hit": true
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-685/146.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_decode": [
+       "code"
+      ],
+      "_multicall": [
+       "code"
+      ],
+      "calloutandbridge": [
+       "code"
+      ],
+      "depositinput": [
+       "code"
+      ],
+      "depositparams": [
+       "code"
+      ],
+      "encodepacked": [
+       "code"
+      ],
+      "executedepositsingle": [
+       "code"
+      ],
+      "gasparams": [
+       "code"
+      ],
+      "multicallrootrouter": [
+       "body",
+       "link"
+      ],
+      "multicallrootrouter.sol": [
+       "body",
+       "link"
+      ],
+      "outputparams": [
+       "code"
+      ],
+      "params": [
+       "code"
+      ],
+      "rootbridgeagent": [
+       "link"
+      ],
+      "rootbridgeagent.sol": [
+       "link"
+      ],
+      "rootbridgeagentexecutor": [
+       "link"
+      ],
+      "rootbridgeagentexecutor.sol": [
+       "link"
+      ]
+     },
+     "max_df": 0.4689,
+     "min_df": 0.0101,
+     "n_shared": 16,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_decode",
+      "_multicall",
+      "calloutandbridge",
+      "depositinput",
+      "depositparams",
+      "executedepositsingle",
+      "multicallrootrouter",
+      "outputparams",
+      "params",
+      "rootbridgeagentexecutor",
+      "encodepacked",
+      "gasparams",
+      "rootbridgeagent",
+      "multicallrootrouter.sol",
+      "rootbridgeagent.sol",
+      "rootbridgeagentexecutor.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-685/680.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": true
+     },
+     "locations": {
+      "_bridgein": [
+       "code"
+      ],
+      "depositinput": [
+       "code"
+      ],
+      "depositparams": [
+       "code"
+      ],
+      "encodepacked": [
+       "code"
+      ],
+      "encodewithselector": [
+       "code"
+      ],
+      "executewithdeposit": [
+       "code"
+      ],
+      "gasparams": [
+       "code"
+      ],
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/rootbridgeagentexecutor.sol": [
+       "link"
+      ],
+      "irouter": [
+       "code"
+      ],
+      "multicallrootrouter": [
+       "code"
+      ],
+      "outputparams": [
+       "code"
+      ],
+      "params_tkn_set_size": [
+       "code"
+      ],
+      "rootbridgeagent": [
+       "code",
+       "link",
+       "title"
+      ],
+      "rootbridgeagentexecutor": [
+       "link"
+      ],
+      "rootbridgeagentexecutor.sol": [
+       "link"
+      ]
+     },
+     "max_df": 0.4689,
+     "min_df": 0.0333,
+     "n_shared": 15,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_bridgein",
+      "depositinput",
+      "depositparams",
+      "encodewithselector",
+      "executewithdeposit",
+      "irouter",
+      "multicallrootrouter",
+      "outputparams",
+      "params_tkn_set_size",
+      "rootbridgeagentexecutor",
+      "encodepacked",
+      "gasparams",
+      "rootbridgeagent",
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/rootbridgeagentexecutor.sol",
+      "rootbridgeagentexecutor.sol"
+     ],
+     "title_hit": true
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-685/765.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": true,
+      "title": true
+     },
+     "locations": {
+      "_approveandcallout": [
+       "code"
+      ],
+      "_createdeposit": [
+       "code"
+      ],
+      "_execute": [
+       "code"
+      ],
+      "_performcall": [
+       "code"
+      ],
+      "branchbridgeagent": [
+       "body",
+       "link"
+      ],
+      "branchbridgeagent.sol": [
+       "link"
+      ],
+      "callout": [
+       "body",
+       "code",
+       "recommendation",
+       "title"
+      ],
+      "calloutandbridge": [
+       "body",
+       "code",
+       "recommendation",
+       "title"
+      ],
+      "depositinput": [
+       "code"
+      ],
+      "encodepacked": [
+       "code"
+      ],
+      "encodewithselector": [
+       "code"
+      ],
+      "gasparams": [
+       "code"
+      ],
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/branchbridgeagent.sol": [
+       "link"
+      ],
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/multicallrootrouter.sol": [
+       "link"
+      ],
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/rootbridgeagent.sol": [
+       "link"
+      ],
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/rootbridgeagentexecutor.sol": [
+       "link"
+      ],
+      "irouter": [
+       "code"
+      ],
+      "localrouteraddress": [
+       "code"
+      ],
+      "multicallrootrouter": [
+       "link"
+      ],
+      "multicallrootrouter.sol": [
+       "link"
+      ],
+      "outputparams": [
+       "code"
+      ],
+      "rootbridgeagent": [
+       "body",
+       "code",
+       "link"
+      ],
+      "rootbridgeagent.sol": [
+       "link"
+      ],
+      "rootbridgeagentexecutor": [
+       "code",
+       "link"
+      ],
+      "rootbridgeagentexecutor.sol": [
+       "link"
+      ],
+      "rootport": [
+       "link",
+       "title"
+      ]
+     },
+     "max_df": 0.4689,
+     "min_df": 0.0217,
+     "n_shared": 26,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_approveandcallout",
+      "_createdeposit",
+      "_execute",
+      "_performcall",
+      "callout",
+      "calloutandbridge",
+      "depositinput",
+      "encodepacked",
+      "encodewithselector",
+      "gasparams",
+      "irouter",
+      "localrouteraddress",
+      "multicallrootrouter",
+      "outputparams",
+      "rootbridgeagentexecutor",
+      "rootport",
+      "branchbridgeagent",
+      "rootbridgeagent",
+      "branchbridgeagent.sol",
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/branchbridgeagent.sol",
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/multicallrootrouter.sol",
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/rootbridgeagent.sol",
+      "github.com/code-423n4/2023-09-maia/blob/f5ba4de628836b2a29f9b5fff59499690008c463/src/rootbridgeagentexecutor.sol",
+      "multicallrootrouter.sol",
+      "rootbridgeagent.sol",
+      "rootbridgeagentexecutor.sol"
+     ],
+     "title_hit": true
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-691/475.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_checktimelimit": [
+       "code"
+      ],
+      "block.timestamp": [
+       "code"
+      ],
+      "branchport": [
+       "link"
+      ],
+      "branchport.sol": [
+       "link"
+      ]
+     },
+     "max_df": 0.1954,
+     "min_df": 0.0203,
+     "n_shared": 4,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_checktimelimit",
+      "block.timestamp",
+      "branchport",
+      "branchport.sol"
+     ],
+     "title_hit": false
+    }
+   ]
+  },
+  {
+   "corpus": "panoptic-c4",
+   "dup_hits_expected": 38,
+   "dup_hits_got": 38,
+   "false_alarms_expected": 6,
+   "false_alarms_got": 6,
+   "rank1_available": 22,
+   "reproduced": true,
+   "rows": [
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:363-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": true
+     },
+     "locations": {
+      "_createleginamm": [
+       "code"
+      ],
+      "leftslot": [
+       "code"
+      ],
+      "rightslot": [
+       "code"
+      ],
+      "s_accountliquidity": [
+       "code"
+      ],
+      "semifungiblepositionmanager": [
+       "code",
+       "link",
+       "title"
+      ],
+      "semifungiblepositionmanager.sol": [
+       "link"
+      ],
+      "tokenid": [
+       "code"
+      ]
+     },
+     "max_df": 0.2438,
+     "min_df": 0.0268,
+     "n_shared": 7,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_createleginamm",
+      "leftslot",
+      "rightslot",
+      "s_accountliquidity",
+      "semifungiblepositionmanager",
+      "tokenid",
+      "semifungiblepositionmanager.sol"
+     ],
+     "title_hit": true
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:374-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "encodepacked": [
+       "code"
+      ],
+      "leftslot": [
+       "code"
+      ],
+      "rightslot": [
+       "code"
+      ],
+      "tokenid": [
+       "code"
+      ],
+      "tokentype": [
+       "code"
+      ]
+     },
+     "max_df": 0.2438,
+     "min_df": 0.0358,
+     "n_shared": 5,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "encodepacked",
+      "leftslot",
+      "rightslot",
+      "tokenid",
+      "tokentype"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:459-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "leftright": [
+       "code"
+      ],
+      "semifungiblepositionmanager": [
+       "link"
+      ],
+      "semifungiblepositionmanager.sol": [
+       "link"
+      ],
+      "tokenid": [
+       "body",
+       "code",
+       "link"
+      ],
+      "tokenid.sol": [
+       "link"
+      ],
+      "tokentype": [
+       "code"
+      ]
+     },
+     "max_df": 0.2438,
+     "min_df": 0.0067,
+     "n_shared": 6,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "leftright",
+      "semifungiblepositionmanager",
+      "tokenid",
+      "tokentype",
+      "semifungiblepositionmanager.sol",
+      "tokenid.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:462-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "encodepacked": [
+       "code"
+      ],
+      "leftright": [
+       "body",
+       "code"
+      ],
+      "leftslot": [
+       "code"
+      ],
+      "rightslot": [
+       "code"
+      ],
+      "ticklower": [
+       "code"
+      ],
+      "tickupper": [
+       "code"
+      ],
+      "tokenid": [
+       "code"
+      ],
+      "tokentype": [
+       "code"
+      ]
+     },
+     "max_df": 0.2438,
+     "min_df": 0.0358,
+     "n_shared": 8,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "encodepacked",
+      "leftright",
+      "leftslot",
+      "rightslot",
+      "ticklower",
+      "tickupper",
+      "tokenid",
+      "tokentype"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:497-H",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "leftslot": [
+       "code"
+      ],
+      "rightslot": [
+       "code"
+      ]
+     },
+     "max_df": 0.1566,
+     "min_df": 0.1387,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "leftslot",
+      "rightslot"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:498-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": true
+     },
+     "locations": {
+      "leftslot": [
+       "code"
+      ],
+      "rightslot": [
+       "code"
+      ],
+      "tokenid": [
+       "body",
+       "code",
+       "title"
+      ]
+     },
+     "max_df": 0.2438,
+     "min_df": 0.1387,
+     "n_shared": 3,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "leftslot",
+      "rightslot",
+      "tokenid"
+     ],
+     "title_hit": true
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-195/437.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": true,
+      "title": false
+     },
+     "locations": {
+      "github.com/uniswap/v3-periphery/blob/main/contracts/libraries/oraclelibrary.sol": [
+       "link"
+      ],
+      "oraclelibrary": [
+       "link"
+      ],
+      "oraclelibrary.sol": [
+       "link"
+      ],
+      "panopticmath": [
+       "link"
+      ],
+      "panopticmath.sol": [
+       "link"
+      ],
+      "tickcumulatives[i": [
+       "body",
+       "code",
+       "recommendation"
+      ],
+      "tickcumulatives[i]": [
+       "body",
+       "code",
+       "recommendation"
+      ]
+     },
+     "max_df": 0.1879,
+     "min_df": 0.0134,
+     "n_shared": 7,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "oraclelibrary",
+      "tickcumulatives[i",
+      "tickcumulatives[i]",
+      "panopticmath",
+      "github.com/uniswap/v3-periphery/blob/main/contracts/libraries/oraclelibrary.sol",
+      "oraclelibrary.sol",
+      "panopticmath.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-435/415.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "amount0delta": [
+       "code"
+      ],
+      "amount1delta": [
+       "code"
+      ],
+      "callbackdata": [
+       "code"
+      ],
+      "callbacklib": [
+       "code"
+      ],
+      "safetransferfrom": [
+       "code"
+      ],
+      "safetransferlib": [
+       "code"
+      ],
+      "uniswapv3swapcallback": [
+       "code",
+       "link"
+      ],
+      "validatecallback": [
+       "code"
+      ]
+     },
+     "max_df": 0.1432,
+     "min_df": 0.0157,
+     "n_shared": 8,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "amount0delta",
+      "amount1delta",
+      "callbackdata",
+      "callbacklib",
+      "safetransferlib",
+      "uniswapv3swapcallback",
+      "validatecallback",
+      "safetransferfrom"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-501/043.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": true,
+      "title": false
+     },
+     "locations": {
+      "collateraltracker": [
+       "body",
+       "link"
+      ],
+      "commission_fee": [
+       "code"
+      ],
+      "converttoshares": [
+       "code"
+      ],
+      "maxdeposit": [
+       "body",
+       "code",
+       "recommendation"
+      ],
+      "maxmint": [
+       "body",
+       "code",
+       "recommendation"
+      ]
+     },
+     "max_df": 0.3937,
+     "min_df": 0.0157,
+     "n_shared": 5,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "commission_fee",
+      "converttoshares",
+      "maxdeposit",
+      "maxmint",
+      "collateraltracker"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-501/061.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": true
+     },
+     "locations": {
+      "collateraltracker": [
+       "link"
+      ],
+      "commission_fee": [
+       "code"
+      ],
+      "converttoshares": [
+       "code"
+      ],
+      "deposittoolarge": [
+       "code"
+      ],
+      "maxdeposit": [
+       "code"
+      ],
+      "maxmint": [
+       "body",
+       "code",
+       "title"
+      ]
+     },
+     "max_df": 0.3937,
+     "min_df": 0.0157,
+     "n_shared": 6,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "commission_fee",
+      "converttoshares",
+      "deposittoolarge",
+      "maxdeposit",
+      "maxmint",
+      "collateraltracker"
+     ],
+     "title_hit": true
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-501/300.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "collateraltracker": [
+       "link"
+      ],
+      "commission_fee": [
+       "code"
+      ],
+      "converttoshares": [
+       "code"
+      ],
+      "deposittoolarge": [
+       "code"
+      ],
+      "maxmint": [
+       "code"
+      ],
+      "previewmint": [
+       "code"
+      ]
+     },
+     "max_df": 0.3937,
+     "min_df": 0.0291,
+     "n_shared": 6,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "commission_fee",
+      "converttoshares",
+      "deposittoolarge",
+      "maxmint",
+      "previewmint",
+      "collateraltracker"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-523/251.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": true
+     },
+     "locations": {
+      "donornft": [
+       "code"
+      ],
+      "github.com/code-423n4/2024-04-panoptic/blob/833312ebd600665b577fbd9c03ffa0daf250ed24/contracts/panopticfactory.sol": [
+       "link"
+      ],
+      "panopticfactory": [
+       "code",
+       "link",
+       "title"
+      ],
+      "panopticfactory.sol": [
+       "code",
+       "link"
+      ]
+     },
+     "max_df": 0.132,
+     "min_df": 0.0089,
+     "n_shared": 4,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "donornft",
+      "panopticfactory",
+      "github.com/code-423n4/2024-04-panoptic/blob/833312ebd600665b577fbd9c03ffa0daf250ed24/contracts/panopticfactory.sol",
+      "panopticfactory.sol"
+     ],
+     "title_hit": true
+    }
+   ]
+  },
+  {
+   "corpus": "party-c4",
+   "dup_hits_expected": 40,
+   "dup_hits_got": 40,
+   "false_alarms_expected": 3,
+   "false_alarms_got": 3,
+   "rank1_available": 11,
+   "reproduced": true,
+   "rows": [
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:119-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "maxtotalcontributions": [
+       "code"
+      ],
+      "mintotalcontributions": [
+       "code"
+      ]
+     },
+     "max_df": 0.1367,
+     "min_df": 0.1139,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "maxtotalcontributions",
+      "mintotalcontributions"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:127-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": true
+     },
+     "locations": {
+      "maxtotalcontributions": [
+       "code"
+      ],
+      "mincontribution": [
+       "code",
+       "title"
+      ],
+      "mintotalcontributions": [
+       "code"
+      ]
+     },
+     "max_df": 0.1367,
+     "min_df": 0.1139,
+     "n_shared": 3,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "maxtotalcontributions",
+      "mincontribution",
+      "mintotalcontributions"
+     ],
+     "title_hit": true
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:418-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "igatekeeper": [
+       "code"
+      ],
+      "initialethcrowdfund": [
+       "code"
+      ],
+      "isallowed": [
+       "code"
+      ],
+      "notallowedbygatekeepererror": [
+       "code"
+      ]
+     },
+     "max_df": 0.2597,
+     "min_df": 0.0137,
+     "n_shared": 4,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "igatekeeper",
+      "isallowed",
+      "notallowedbygatekeepererror",
+      "initialethcrowdfund"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:233-H/396.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_asserthost": [
+       "code"
+      ],
+      "abdicatehost": [
+       "code"
+      ],
+      "hoststatustransferred": [
+       "code"
+      ],
+      "invalidnewhosterror": [
+       "code"
+      ],
+      "numhostsaccepted": [
+       "code"
+      ],
+      "partygovernance": [
+       "link"
+      ],
+      "partygovernance.sol": [
+       "link"
+      ],
+      "proposalstatus": [
+       "code"
+      ]
+     },
+     "max_df": 0.6446,
+     "min_df": 0.041,
+     "n_shared": 8,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_asserthost",
+      "abdicatehost",
+      "hoststatustransferred",
+      "invalidnewhosterror",
+      "numhostsaccepted",
+      "proposalstatus",
+      "partygovernance",
+      "partygovernance.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:340-M/392.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": true
+     },
+     "locations": {
+      "batchmetadataupdate": [
+       "code",
+       "link"
+      ],
+      "metadataupdate": [
+       "code",
+       "link"
+      ],
+      "partygovernance": [
+       "body",
+       "code",
+       "link",
+       "title"
+      ]
+     },
+     "max_df": 0.6446,
+     "min_df": 0.0273,
+     "n_shared": 3,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "batchmetadataupdate",
+      "metadataupdate",
+      "partygovernance"
+     ],
+     "title_hit": true
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-551/139.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": true
+     },
+     "locations": {
+      "getvotingpowerat": [
+       "code"
+      ],
+      "isvalidsignature": [
+       "code",
+       "title"
+      ],
+      "offchainsignaturevalidator": [
+       "code",
+       "link",
+       "title"
+      ],
+      "signervotingpowerbps": [
+       "code"
+      ],
+      "thresholdbps": [
+       "code"
+      ]
+     },
+     "max_df": 0.1913,
+     "min_df": 0.0364,
+     "n_shared": 5,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "getvotingpowerat",
+      "signervotingpowerbps",
+      "thresholdbps",
+      "isvalidsignature",
+      "offchainsignaturevalidator"
+     ],
+     "title_hit": true
+    }
+   ]
+  },
+  {
+   "corpus": "wildcat-c4",
+   "dup_hits_expected": 23,
+   "dup_hits_got": 23,
+   "false_alarms_expected": 4,
+   "false_alarms_got": 4,
+   "rank1_available": 11,
+   "reproduced": true,
+   "rows": [
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:049-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "libstoredinitcode": [
+       "code"
+      ],
+      "libstoredinitcode.sol": [
+       "code"
+      ],
+      "wildcatarchcontroller": [
+       "code"
+      ],
+      "wildcatarchcontroller.sol": [
+       "code"
+      ],
+      "wildcatmarket": [
+       "code"
+      ]
+     },
+     "max_df": 0.5794,
+     "min_df": 0.028,
+     "n_shared": 5,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "libstoredinitcode",
+      "wildcatarchcontroller",
+      "wildcatmarket",
+      "libstoredinitcode.sol",
+      "wildcatarchcontroller.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:052-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "deploymarket": [
+       "code"
+      ],
+      "libstoredinitcode": [
+       "code"
+      ],
+      "wildcatmarket": [
+       "body",
+       "code",
+       "link"
+      ]
+     },
+     "max_df": 0.5794,
+     "min_df": 0.0561,
+     "n_shared": 3,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "deploymarket",
+      "libstoredinitcode",
+      "wildcatmarket"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:062-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_writestate": [
+       "code"
+      ],
+      "balanceof": [
+       "code"
+      ],
+      "however": [
+       "body"
+      ],
+      "marketstate": [
+       "code"
+      ],
+      "totalassets": [
+       "code"
+      ],
+      "wildcatmarket": [
+       "code",
+       "link"
+      ],
+      "wildcatmarket.sol": [
+       "link"
+      ]
+     },
+     "max_df": 0.5794,
+     "min_df": 0.0748,
+     "n_shared": 7,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_writestate",
+      "balanceof",
+      "marketstate",
+      "totalassets",
+      "however",
+      "wildcatmarket",
+      "wildcatmarket.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:064-H",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "mathutils": [
+       "code"
+      ],
+      "queuewithdrawal": [
+       "code"
+      ],
+      "wildcatmarketwithdrawals": [
+       "link"
+      ],
+      "wildcatmarketwithdrawals.sol": [
+       "link"
+      ]
+     },
+     "max_df": 0.1869,
+     "min_df": 0.0935,
+     "n_shared": 4,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "mathutils",
+      "queuewithdrawal",
+      "wildcatmarketwithdrawals",
+      "wildcatmarketwithdrawals.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:011-M/026.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": true
+     },
+     "locations": {
+      "_handlehooksdata": [
+       "code"
+      ],
+      "_tryvalidateaccess": [
+       "code"
+      ],
+      "_tryvalidateaccessinner": [
+       "code"
+      ],
+      "_tryvalidatecredential": [
+       "code"
+      ],
+      "accesscontrolhooks": [
+       "code",
+       "link",
+       "title"
+      ],
+      "accesscontrolhooks.sol": [
+       "code",
+       "link"
+      ],
+      "github.com/code-423n4/2024-08-wildcat/blob/main/src/access/accesscontrolhooks.sol": [
+       "link"
+      ],
+      "lenderstatus": [
+       "code"
+      ],
+      "marketstate": [
+       "code"
+      ],
+      "onqueuewithdrawal": [
+       "code",
+       "title"
+      ]
+     },
+     "max_df": 0.5421,
+     "min_df": 0.0187,
+     "n_shared": 10,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_handlehooksdata",
+      "_tryvalidateaccess",
+      "_tryvalidateaccessinner",
+      "_tryvalidatecredential",
+      "lenderstatus",
+      "onqueuewithdrawal",
+      "accesscontrolhooks",
+      "marketstate",
+      "accesscontrolhooks.sol",
+      "github.com/code-423n4/2024-08-wildcat/blob/main/src/access/accesscontrolhooks.sol"
+     ],
+     "title_hit": true
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:057-M/010.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_grantrole": [
+       "code"
+      ],
+      "grantrole": [
+       "code"
+      ]
+     },
+     "max_df": 0.0654,
+     "min_df": 0.028,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_grantrole",
+      "grantrole"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-024/102.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_tryvalidateaccessinner": [
+       "code"
+      ],
+      "_writelenderstatus": [
+       "code"
+      ],
+      "hookedmarket": [
+       "code"
+      ],
+      "isblockedfromdeposits": [
+       "code"
+      ],
+      "lenderstatus": [
+       "code"
+      ],
+      "marketstate": [
+       "code"
+      ],
+      "notapprovedlender": [
+       "code"
+      ],
+      "nothookedmarket": [
+       "code"
+      ],
+      "ontransfer": [
+       "code"
+      ]
+     },
+     "max_df": 0.5421,
+     "min_df": 0.0374,
+     "n_shared": 9,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_tryvalidateaccessinner",
+      "_writelenderstatus",
+      "hookedmarket",
+      "isblockedfromdeposits",
+      "lenderstatus",
+      "notapprovedlender",
+      "nothookedmarket",
+      "ontransfer",
+      "marketstate"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-067/007.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_deploymarket": [
+       "code"
+      ],
+      "deploymarket": [
+       "body",
+       "code"
+      ],
+      "deploymarketinputs": [
+       "code"
+      ],
+      "disablehookstemplate": [
+       "code"
+      ],
+      "hooksaddress": [
+       "code"
+      ],
+      "hooksinstancenotfound": [
+       "code"
+      ],
+      "hookstemplate": [
+       "code"
+      ],
+      "isregisteredborrower": [
+       "code"
+      ],
+      "iwildcatarchcontroller": [
+       "code"
+      ],
+      "notapprovedborrower": [
+       "code"
+      ]
+     },
+     "max_df": 0.1682,
+     "min_df": 0.028,
+     "n_shared": 10,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_deploymarket",
+      "deploymarket",
+      "disablehookstemplate",
+      "hooksaddress",
+      "hooksinstancenotfound",
+      "hookstemplate",
+      "isregisteredborrower",
+      "iwildcatarchcontroller",
+      "notapprovedborrower",
+      "deploymarketinputs"
+     ],
+     "title_hit": false
+    }
+   ]
+  },
+  {
+   "corpus": "pooltogether",
+   "dup_hits_expected": 32,
+   "dup_hits_got": 32,
+   "false_alarms_expected": 9,
+   "false_alarms_got": 9,
+   "rank1_available": 23,
+   "reproduced": true,
+   "rows": [
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:005-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_claim": [
+       "code"
+      ],
+      "claimer.sol": [
+       "code",
+       "link"
+      ],
+      "claimprize": [
+       "code"
+      ],
+      "claimprizes": [
+       "code"
+      ],
+      "prizepool": [
+       "code",
+       "link"
+      ]
+     },
+     "max_df": 0.4969,
+     "min_df": 0.092,
+     "n_shared": 5,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_claim",
+      "claimprize",
+      "claimprizes",
+      "prizepool",
+      "claimer.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:011-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_withdraw": [
+       "code"
+      ],
+      "previewwithdraw": [
+       "body",
+       "code"
+      ],
+      "prizevault": [
+       "code",
+       "link"
+      ],
+      "prizevault.sol": [
+       "link"
+      ]
+     },
+     "max_df": 0.3436,
+     "min_df": 0.0429,
+     "n_shared": 4,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_withdraw",
+      "previewwithdraw",
+      "prizevault",
+      "prizevault.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:012-H",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": true,
+      "title": false
+     },
+     "locations": {
+      "claimprize": [
+       "code"
+      ],
+      "prizepool": [
+       "body",
+       "code",
+       "link",
+       "recommendation"
+      ]
+     },
+     "max_df": 0.4969,
+     "min_df": 0.1779,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "claimprize",
+      "prizepool"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:016-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "beforeclaimprize": [
+       "code"
+      ],
+      "claimable.sol": [
+       "link"
+      ],
+      "claimprize": [
+       "code"
+      ],
+      "hook_gas": [
+       "code"
+      ]
+     },
+     "max_df": 0.1779,
+     "min_df": 0.0552,
+     "n_shared": 4,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "beforeclaimprize",
+      "claimprize",
+      "hook_gas",
+      "claimable.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:018-H",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": true,
+      "title": false
+     },
+     "locations": {
+      "claimprize": [
+       "code",
+       "recommendation"
+      ],
+      "prizepool": [
+       "code",
+       "link"
+      ]
+     },
+     "max_df": 0.4969,
+     "min_df": 0.1779,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "claimprize",
+      "prizepool"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:025-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "balanceof": [
+       "code"
+      ],
+      "muldiv": [
+       "code"
+      ],
+      "prizevault": [
+       "body",
+       "link"
+      ],
+      "totaldebt": [
+       "code"
+      ]
+     },
+     "max_df": 0.3436,
+     "min_df": 0.0429,
+     "n_shared": 4,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "balanceof",
+      "muldiv",
+      "totaldebt",
+      "prizevault"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:026-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "balanceof": [
+       "code"
+      ],
+      "muldiv": [
+       "code"
+      ],
+      "prizevault": [
+       "body",
+       "code",
+       "link"
+      ],
+      "totaldebt": [
+       "code"
+      ]
+     },
+     "max_df": 0.3436,
+     "min_df": 0.0429,
+     "n_shared": 4,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "balanceof",
+      "muldiv",
+      "totaldebt",
+      "prizevault"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:034-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "claimprize": [
+       "code"
+      ],
+      "prizepool": [
+       "body",
+       "code",
+       "link"
+      ]
+     },
+     "max_df": 0.4969,
+     "min_df": 0.1779,
+     "n_shared": 2,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "claimprize",
+      "prizepool"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "acc:037-M",
+     "kind": "false_alarm",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "muldiv": [
+       "code"
+      ],
+      "prizevault": [
+       "code",
+       "link"
+      ],
+      "totaldebt": [
+       "code"
+      ]
+     },
+     "max_df": 0.3436,
+     "min_df": 0.0429,
+     "n_shared": 3,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "muldiv",
+      "totaldebt",
+      "prizevault"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:002-M/117.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_computeelapsedtime": [
+       "code"
+      ],
+      "canstartdraw": [
+       "code"
+      ],
+      "drawclosesat": [
+       "code"
+      ],
+      "drawmanager": [
+       "code",
+       "link"
+      ],
+      "drawmanager.sol": [
+       "code",
+       "link"
+      ]
+     },
+     "max_df": 0.2331,
+     "min_df": 0.0429,
+     "n_shared": 5,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_computeelapsedtime",
+      "canstartdraw",
+      "drawclosesat",
+      "drawmanager",
+      "drawmanager.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:010-M/013.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_getvaultshares": [
+       "code"
+      ],
+      "computerangestartdrawidinclusive": [
+       "code"
+      ],
+      "computeshutdownportion": [
+       "code"
+      ],
+      "getshutdowndrawid": [
+       "code"
+      ],
+      "grandprizeperioddraws": [
+       "code"
+      ],
+      "prizepool": [
+       "body",
+       "link"
+      ],
+      "prizepool.sol": [
+       "body",
+       "link"
+      ],
+      "shutdownbalanceof": [
+       "code"
+      ],
+      "shutdownportion": [
+       "code"
+      ]
+     },
+     "max_df": 0.4969,
+     "min_df": 0.0307,
+     "n_shared": 9,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_getvaultshares",
+      "computerangestartdrawidinclusive",
+      "computeshutdownportion",
+      "getshutdowndrawid",
+      "grandprizeperioddraws",
+      "shutdownbalanceof",
+      "shutdownportion",
+      "prizepool",
+      "prizepool.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:011-M/014.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": true,
+      "title": false
+     },
+     "locations": {
+      "_latentassets": [
+       "body",
+       "code",
+       "recommendation"
+      ],
+      "_withdraw": [
+       "code"
+      ],
+      "_yieldvaultshares": [
+       "code"
+      ],
+      "previewwithdraw": [
+       "code"
+      ],
+      "prizevault": [
+       "body",
+       "code",
+       "link"
+      ],
+      "yieldvault.previewwithdraw": [
+       "code"
+      ]
+     },
+     "max_df": 0.3436,
+     "min_df": 0.0307,
+     "n_shared": 6,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_latentassets",
+      "_withdraw",
+      "_yieldvaultshares",
+      "previewwithdraw",
+      "yieldvault.previewwithdraw",
+      "prizevault"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:012-H/071.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "asserteq": [
+       "code"
+      ],
+      "awarddraw": [
+       "code"
+      ],
+      "claimprize": [
+       "code"
+      ],
+      "encodewithselector": [
+       "code"
+      ],
+      "expectrevert": [
+       "code"
+      ],
+      "insufficientliquidity": [
+       "code"
+      ],
+      "iswinner": [
+       "code"
+      ],
+      "makeaddr": [
+       "code"
+      ],
+      "mocktwabforuser": [
+       "code"
+      ],
+      "mocktwabtotalsupply": [
+       "code"
+      ],
+      "prizepool": [
+       "code",
+       "link"
+      ],
+      "prizepool.t.sol": [
+       "code"
+      ],
+      "src/abstract/tieredliquiditydistributor.sol": [
+       "code"
+      ],
+      "tieredliquiditydistributor": [
+       "code"
+      ],
+      "tieredliquiditydistributor.sol": [
+       "code"
+      ]
+     },
+     "max_df": 0.4969,
+     "min_df": 0.0123,
+     "n_shared": 15,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "asserteq",
+      "awarddraw",
+      "claimprize",
+      "encodewithselector",
+      "expectrevert",
+      "insufficientliquidity",
+      "iswinner",
+      "makeaddr",
+      "mocktwabforuser",
+      "mocktwabtotalsupply",
+      "tieredliquiditydistributor",
+      "prizepool",
+      "prizepool.t.sol",
+      "src/abstract/tieredliquiditydistributor.sol",
+      "tieredliquiditydistributor.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:013-M/012.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "accountedbalance": [
+       "code"
+      ],
+      "balanceof": [
+       "code"
+      ],
+      "contributeprizetokens": [
+       "code"
+      ],
+      "contributiongtdeltabalance": [
+       "code"
+      ],
+      "getopendrawid": [
+       "code"
+      ],
+      "prizepool": [
+       "body",
+       "code",
+       "link"
+      ]
+     },
+     "max_df": 0.4969,
+     "min_df": 0.0245,
+     "n_shared": 6,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "accountedbalance",
+      "balanceof",
+      "contributiongtdeltabalance",
+      "getopendrawid",
+      "contributeprizetokens",
+      "prizepool"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-002/003.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": false,
+      "code": true,
+      "link": false,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "drawmanageralreadyset": [
+       "code"
+      ],
+      "onlycreator": [
+       "code"
+      ],
+      "setdrawmanager": [
+       "code"
+      ]
+     },
+     "max_df": 0.0552,
+     "min_df": 0.0184,
+     "n_shared": 3,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "drawmanageralreadyset",
+      "onlycreator",
+      "setdrawmanager"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-003/031.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": true,
+      "title": false
+     },
+     "locations": {
+      "2024-05-pooltogether/pt-v5-vault/test/integration/baseintegration.t.sol": [
+       "body"
+      ],
+      "</details>": [
+       "body"
+      ],
+      "_accrueyield": [
+       "code"
+      ],
+      "_simulateloss": [
+       "code"
+      ],
+      "accrueyield": [
+       "code"
+      ],
+      "aftersetup": [
+       "code"
+      ],
+      "assertapproxeqabs": [
+       "code"
+      ],
+      "asserteq": [
+       "code"
+      ],
+      "assertge": [
+       "code"
+      ],
+      "assertgt": [
+       "code"
+      ],
+      "assertlt": [
+       "code"
+      ],
+      "availableyieldbalance": [
+       "code"
+      ],
+      "balanceof": [
+       "code"
+      ],
+      "baseintegration": [
+       "body",
+       "code"
+      ],
+      "baseintegration.t.sol": [
+       "body",
+       "code"
+      ],
+      "beforesetup": [
+       "code"
+      ],
+      "checkignoreloss": [
+       "code"
+      ],
+      "checkignoreyield": [
+       "code"
+      ],
+      "claimerset": [
+       "code"
+      ],
+      "claimyieldfeeshares": [
+       "code"
+      ],
+      "console": [
+       "body",
+       "code"
+      ],
+      "console.sol": [
+       "code"
+      ],
+      "console2.sol": [
+       "code"
+      ],
+      "contracts/mock/erc20permitmock.sol": [
+       "code"
+      ],
+      "contracts/mock/prizepoolmock.sol": [
+       "code"
+      ],
+      "contracts/mock/yieldvault.sol": [
+       "code"
+      ],
+      "contracts/utility/permit.sol": [
+       "code"
+      ],
+      "contracts/wrapper/prizevaultwrapper.sol": [
+       "code"
+      ],
+      "dealassets": [
+       "code"
+      ],
+      "deposit": [
+       "body",
+       "code",
+       "recommendation"
+      ],
+      "erc20permitmock": [
+       "code"
+      ],
+      "erc20permitmock.sol": [
+       "code"
+      ],
+      "erc4626.sol": [
+       "code"
+      ],
+      "expectrevert": [
+       "code"
+      ],
+      "forge-std/console.sol": [
+       "code"
+      ],
+      "forge-std/console2.sol": [
+       "code"
+      ],
+      "forge-std/test.sol": [
+       "code"
+      ],
+      "liquidatablebalanceof": [
+       "code"
+      ],
+      "liquidationpairset": [
+       "code"
+      ],
+      "makeaddrandkey": [
+       "code"
+      ],
+      "maxdeal": [
+       "code"
+      ],
+      "mockcontribute": [
+       "code"
+      ],
+      "openzeppelin/token/erc20/extensions/erc4626.sol": [
+       "code"
+      ],
+      "permit.sol": [
+       "code"
+      ],
+      "pooltogether": [
+       "body",
+       "code",
+       "link"
+      ],
+      "prizepool": [
+       "code"
+      ],
+      "prizepool.sol": [
+       "code"
+      ],
+      "prizepoolmock": [
+       "code"
+      ],
+      "prizepoolmock.sol": [
+       "code"
+      ],
+      "prizevault": [
+       "body",
+       "code",
+       "link"
+      ],
+      "prizevaultwrapper": [
+       "code"
+      ],
+      "prizevaultwrapper.sol": [
+       "code"
+      ],
+      "pt-v5-prize-pool/prizepool.sol": [
+       "code"
+      ],
+      "pt-v5-twab-controller/twabcontroller.sol": [
+       "code"
+      ],
+      "setliquidationpair": [
+       "code"
+      ],
+      "setup": [
+       "code"
+      ],
+      "setupfork": [
+       "code"
+      ],
+      "setupunderlyingasset": [
+       "code"
+      ],
+      "setupyieldvault": [
+       "code"
+      ],
+      "simulateloss": [
+       "code"
+      ],
+      "sponsor": [
+       "code"
+      ],
+      "startprank": [
+       "code"
+      ],
+      "stopprank": [
+       "code"
+      ],
+      "test.sol": [
+       "code"
+      ],
+      "testassetliquidation": [
+       "code"
+      ],
+      "testassetprecisionmeetsminimum": [
+       "code"
+      ],
+      "testassetroundingerrormanipulationcost": [
+       "code"
+      ],
+      "testdeposit": [
+       "code"
+      ],
+      "testmultideposit": [
+       "code"
+      ],
+      "testmultidepositwithyieldaccrual": [
+       "code"
+      ],
+      "testnoliquidationwhenlossy": [
+       "code"
+      ],
+      "testwithdraw": [
+       "code"
+      ],
+      "testwithdrawallusers": [
+       "code"
+      ],
+      "testwithdrawalluserswhilelossy": [
+       "code"
+      ],
+      "testwithdrawwithyieldaccrual": [
+       "code"
+      ],
+      "totaldebt": [
+       "code"
+      ],
+      "totalpreciseassets": [
+       "code"
+      ],
+      "totalsupply": [
+       "body",
+       "code"
+      ],
+      "transfer": [
+       "body",
+       "code"
+      ],
+      "transfertokensout": [
+       "code"
+      ],
+      "transferyieldout": [
+       "code"
+      ],
+      "twabcontroller": [
+       "code"
+      ],
+      "twabcontroller.sol": [
+       "code"
+      ],
+      "yieldfeepercentageset": [
+       "code"
+      ],
+      "yieldfeerecipientset": [
+       "code"
+      ],
+      "yieldvault": [
+       "code"
+      ],
+      "yieldvault.sol": [
+       "code"
+      ]
+     },
+     "max_df": 0.9816,
+     "min_df": 0.0368,
+     "n_shared": 87,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_accrueyield",
+      "_simulateloss",
+      "accrueyield",
+      "aftersetup",
+      "assertapproxeqabs",
+      "asserteq",
+      "assertge",
+      "assertgt",
+      "assertlt",
+      "availableyieldbalance",
+      "balanceof",
+      "baseintegration",
+      "beforesetup",
+      "checkignoreloss",
+      "checkignoreyield",
+      "claimerset",
+      "claimyieldfeeshares",
+      "console",
+      "dealassets",
+      "deposit",
+      "erc20permitmock",
+      "expectrevert",
+      "liquidatablebalanceof",
+      "liquidationpairset",
+      "makeaddrandkey",
+      "maxdeal",
+      "mockcontribute",
+      "pooltogether",
+      "prizepoolmock",
+      "prizevaultwrapper",
+      "setliquidationpair",
+      "setup",
+      "setupfork",
+      "setupunderlyingasset",
+      "setupyieldvault",
+      "simulateloss",
+      "sponsor",
+      "startprank",
+      "stopprank",
+      "testassetliquidation",
+      "testassetprecisionmeetsminimum",
+      "testassetroundingerrormanipulationcost",
+      "testdeposit",
+      "testmultideposit",
+      "testmultidepositwithyieldaccrual",
+      "testnoliquidationwhenlossy",
+      "testwithdraw",
+      "testwithdrawallusers",
+      "testwithdrawalluserswhilelossy",
+      "testwithdrawwithyieldaccrual",
+      "totaldebt",
+      "totalpreciseassets",
+      "totalsupply",
+      "transfer",
+      "transfertokensout",
+      "transferyieldout",
+      "twabcontroller",
+      "yieldfeepercentageset",
+      "yieldfeerecipientset",
+      "yieldvault",
+      "prizepool",
+      "prizevault",
+      "2024-05-pooltogether/pt-v5-vault/test/integration/baseintegration.t.sol",
+      "</details>",
+      "baseintegration.t.sol",
+      "console.sol",
+      "console2.sol",
+      "contracts/mock/erc20permitmock.sol",
+      "contracts/mock/prizepoolmock.sol",
+      "contracts/mock/yieldvault.sol",
+      "contracts/utility/permit.sol",
+      "contracts/wrapper/prizevaultwrapper.sol",
+      "erc20permitmock.sol",
+      "erc4626.sol",
+      "forge-std/console.sol",
+      "forge-std/console2.sol",
+      "forge-std/test.sol",
+      "openzeppelin/token/erc20/extensions/erc4626.sol",
+      "permit.sol",
+      "prizepool.sol",
+      "prizepoolmock.sol",
+      "prizevaultwrapper.sol",
+      "pt-v5-prize-pool/prizepool.sol",
+      "pt-v5-twab-controller/twabcontroller.sol",
+      "test.sol",
+      "twabcontroller.sol",
+      "yieldvault.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-007/051.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "2024-05-pooltogether/pt-v5-vault/test/contracts/mock/yieldvault.sol": [
+       "body"
+      ],
+      "2024-05-pooltogether/pt-v5-vault/test/integration/baseintegration.t.sol": [
+       "body"
+      ],
+      "_accrueyield": [
+       "code"
+      ],
+      "_converttoassets": [
+       "code"
+      ],
+      "_converttoshares": [
+       "code"
+      ],
+      "_simulateloss": [
+       "code"
+      ],
+      "accrueyield": [
+       "code"
+      ],
+      "aftersetup": [
+       "code"
+      ],
+      "assertapproxeqabs": [
+       "code"
+      ],
+      "asserteq": [
+       "code"
+      ],
+      "assertge": [
+       "code"
+      ],
+      "assertgt": [
+       "code"
+      ],
+      "assertlt": [
+       "code"
+      ],
+      "availableyieldbalance": [
+       "code"
+      ],
+      "balanceof": [
+       "code"
+      ],
+      "baseintegration": [
+       "body",
+       "code"
+      ],
+      "baseintegration.t.sol": [
+       "body",
+       "code"
+      ],
+      "beforesetup": [
+       "code"
+      ],
+      "checkignoreloss": [
+       "code"
+      ],
+      "checkignoreyield": [
+       "code"
+      ],
+      "claimerset": [
+       "code"
+      ],
+      "claimyieldfeeshares": [
+       "code"
+      ],
+      "console.sol": [
+       "code"
+      ],
+      "console2.sol": [
+       "code"
+      ],
+      "contracts/mock/erc20permitmock.sol": [
+       "code"
+      ],
+      "contracts/mock/prizepoolmock.sol": [
+       "code"
+      ],
+      "contracts/mock/yieldvault.sol": [
+       "body",
+       "code"
+      ],
+      "contracts/utility/permit.sol": [
+       "code"
+      ],
+      "contracts/wrapper/prizevaultwrapper.sol": [
+       "code"
+      ],
+      "dealassets": [
+       "code"
+      ],
+      "deposit": [
+       "body",
+       "code"
+      ],
+      "erc20permitmock": [
+       "code"
+      ],
+      "erc20permitmock.sol": [
+       "code"
+      ],
+      "erc4626.sol": [
+       "code",
+       "link"
+      ],
+      "erc4626mock": [
+       "code"
+      ],
+      "erc4626mock.sol": [
+       "code"
+      ],
+      "expectrevert": [
+       "code"
+      ],
+      "forge-std/console.sol": [
+       "code"
+      ],
+      "forge-std/console2.sol": [
+       "code"
+      ],
+      "forge-std/test.sol": [
+       "code"
+      ],
+      "github.com/openzeppelin/openzeppelin-contracts/blob/eedca5d873a559140d79cc7ec674d0e28b2b6ebd/contracts/token/erc20/extensions/erc4626.sol": [
+       "link"
+      ],
+      "liquidatablebalanceof": [
+       "code"
+      ],
+      "liquidationpairset": [
+       "code"
+      ],
+      "makeaddrandkey": [
+       "code"
+      ],
+      "math.sol": [
+       "code"
+      ],
+      "maxdeal": [
+       "code"
+      ],
+      "mockcontribute": [
+       "code"
+      ],
+      "muldiv": [
+       "code"
+      ],
+      "openzeppelin": [
+       "code",
+       "link"
+      ],
+      "openzeppelin/mocks/erc4626mock.sol": [
+       "code"
+      ],
+      "openzeppelin/token/erc20/extensions/erc4626.sol": [
+       "code"
+      ],
+      "openzeppelin/utils/math/math.sol": [
+       "code"
+      ],
+      "permit.sol": [
+       "code"
+      ],
+      "pooltogether": [
+       "body",
+       "code",
+       "link"
+      ],
+      "previewredeem": [
+       "body",
+       "code"
+      ],
+      "prizepool": [
+       "code"
+      ],
+      "prizepool.sol": [
+       "code"
+      ],
+      "prizepoolmock": [
+       "code"
+      ],
+      "prizepoolmock.sol": [
+       "code"
+      ],
+      "prizetokens": [
+       "code"
+      ],
+      "prizevault": [
+       "body",
+       "code",
+       "link"
+      ],
+      "prizevaultwrapper": [
+       "code"
+      ],
+      "prizevaultwrapper.sol": [
+       "code"
+      ],
+      "pt-v5-prize-pool/prizepool.sol": [
+       "code"
+      ],
+      "pt-v5-twab-controller/twabcontroller.sol": [
+       "code"
+      ],
+      "setliquidationpair": [
+       "code"
+      ],
+      "setup": [
+       "code"
+      ],
+      "setupfork": [
+       "code"
+      ],
+      "setupunderlyingasset": [
+       "code"
+      ],
+      "setupyieldvault": [
+       "code"
+      ],
+      "simulateloss": [
+       "code"
+      ],
+      "sponsor": [
+       "code"
+      ],
+      "startprank": [
+       "code"
+      ],
+      "stopprank": [
+       "code"
+      ],
+      "test.sol": [
+       "code"
+      ],
+      "testassetliquidation": [
+       "code"
+      ],
+      "testassetprecisionmeetsminimum": [
+       "code"
+      ],
+      "testassetroundingerrormanipulationcost": [
+       "code"
+      ],
+      "testdeposit": [
+       "code"
+      ],
+      "testmultideposit": [
+       "code"
+      ],
+      "testmultidepositwithyieldaccrual": [
+       "code"
+      ],
+      "testnoliquidationwhenlossy": [
+       "code"
+      ],
+      "testwithdraw": [
+       "code"
+      ],
+      "testwithdrawallusers": [
+       "code"
+      ],
+      "testwithdrawalluserswhilelossy": [
+       "code"
+      ],
+      "testwithdrawwithyieldaccrual": [
+       "code"
+      ],
+      "totalassets": [
+       "code"
+      ],
+      "totaldebt": [
+       "code"
+      ],
+      "totalpreciseassets": [
+       "code"
+      ],
+      "totalsupply": [
+       "code"
+      ],
+      "transfer": [
+       "code"
+      ],
+      "transfertokensout": [
+       "code"
+      ],
+      "transferyieldout": [
+       "code"
+      ],
+      "twabcontroller": [
+       "code"
+      ],
+      "twabcontroller.sol": [
+       "code"
+      ],
+      "yieldfeepercentageset": [
+       "code"
+      ],
+      "yieldfeerecipientset": [
+       "code"
+      ],
+      "yieldvault": [
+       "body",
+       "code"
+      ],
+      "yieldvault.sol": [
+       "body",
+       "code"
+      ]
+     },
+     "max_df": 0.9816,
+     "min_df": 0.0184,
+     "n_shared": 99,
+     "not_found_in_query": 0,
+     "path_like": true,
+     "shared": [
+      "_accrueyield",
+      "_converttoassets",
+      "_converttoshares",
+      "_simulateloss",
+      "accrueyield",
+      "aftersetup",
+      "assertapproxeqabs",
+      "asserteq",
+      "assertge",
+      "assertgt",
+      "assertlt",
+      "availableyieldbalance",
+      "balanceof",
+      "baseintegration",
+      "beforesetup",
+      "checkignoreloss",
+      "checkignoreyield",
+      "claimerset",
+      "claimyieldfeeshares",
+      "dealassets",
+      "deposit",
+      "erc20permitmock",
+      "erc4626mock",
+      "expectrevert",
+      "liquidatablebalanceof",
+      "liquidationpairset",
+      "makeaddrandkey",
+      "maxdeal",
+      "mockcontribute",
+      "muldiv",
+      "openzeppelin",
+      "pooltogether",
+      "previewredeem",
+      "prizepoolmock",
+      "prizetokens",
+      "prizevaultwrapper",
+      "setliquidationpair",
+      "setup",
+      "setupfork",
+      "setupunderlyingasset",
+      "setupyieldvault",
+      "simulateloss",
+      "sponsor",
+      "startprank",
+      "stopprank",
+      "testassetliquidation",
+      "testassetprecisionmeetsminimum",
+      "testassetroundingerrormanipulationcost",
+      "testdeposit",
+      "testmultideposit",
+      "testmultidepositwithyieldaccrual",
+      "testnoliquidationwhenlossy",
+      "testwithdraw",
+      "testwithdrawallusers",
+      "testwithdrawalluserswhilelossy",
+      "testwithdrawwithyieldaccrual",
+      "totalassets",
+      "totaldebt",
+      "totalpreciseassets",
+      "totalsupply",
+      "transfer",
+      "transfertokensout",
+      "transferyieldout",
+      "twabcontroller",
+      "yieldfeepercentageset",
+      "yieldfeerecipientset",
+      "yieldvault",
+      "prizepool",
+      "prizevault",
+      "2024-05-pooltogether/pt-v5-vault/test/contracts/mock/yieldvault.sol",
+      "2024-05-pooltogether/pt-v5-vault/test/integration/baseintegration.t.sol",
+      "baseintegration.t.sol",
+      "console.sol",
+      "console2.sol",
+      "contracts/mock/erc20permitmock.sol",
+      "contracts/mock/prizepoolmock.sol",
+      "contracts/mock/yieldvault.sol",
+      "contracts/utility/permit.sol",
+      "contracts/wrapper/prizevaultwrapper.sol",
+      "erc20permitmock.sol",
+      "erc4626.sol",
+      "erc4626mock.sol",
+      "forge-std/console.sol",
+      "forge-std/console2.sol",
+      "forge-std/test.sol",
+      "github.com/openzeppelin/openzeppelin-contracts/blob/eedca5d873a559140d79cc7ec674d0e28b2b6ebd/contracts/token/erc20/extensions/erc4626.sol",
+      "math.sol",
+      "openzeppelin/mocks/erc4626mock.sol",
+      "openzeppelin/token/erc20/extensions/erc4626.sol",
+      "openzeppelin/utils/math/math.sol",
+      "permit.sol",
+      "prizepool.sol",
+      "prizepoolmock.sol",
+      "prizevaultwrapper.sol",
+      "pt-v5-prize-pool/prizepool.sol",
+      "pt-v5-twab-controller/twabcontroller.sol",
+      "test.sol",
+      "twabcontroller.sol",
+      "yieldvault.sol"
+     ],
+     "title_hit": false
+    },
+    {
+     "boilerplate_only": false,
+     "generic": false,
+     "id": "dup:invalid/invalid-007/156.md",
+     "kind": "true_dup_rank1",
+     "loc_any": {
+      "body": true,
+      "code": true,
+      "link": true,
+      "recommendation": false,
+      "title": false
+     },
+     "locations": {
+      "_accrueyield": [
+       "code"
+      ],
+      "balanceof": [
+       "code"
+      ],
+      "liquidatablebalanceof": [
+       "code"
+      ],
+      "prizetokens": [
+       "code"
+      ],
+      "prizevault": [
+       "body",
+       "code",
+       "link"
+      ],
+      "startprank": [
+       "code"
+      ],
+      "stopprank": [
+       "code"
+      ],
+      "transfertokensout": [
+       "code"
+      ],
+      "yieldvault": [
+       "body",
+       "code"
+      ]
+     },
+     "max_df": 0.3436,
+     "min_df": 0.0429,
+     "n_shared": 9,
+     "not_found_in_query": 0,
+     "path_like": false,
+     "shared": [
+      "_accrueyield",
+      "balanceof",
+      "liquidatablebalanceof",
+      "prizetokens",
+      "startprank",
+      "stopprank",
+      "transfertokensout",
+      "yieldvault",
+      "prizevault"
+     ],
+     "title_hit": false
+    }
+   ]
+  }
+ ],
+ "labels": "none (mechanical features, no reader)",
+ "registered_in": "eval/P3_AMENDMENT_1.md",
+ "schema": "priorart.p3.fa-features/v1"
+}

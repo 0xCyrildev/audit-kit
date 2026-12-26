@@ -1,0 +1,38 @@
+# Mutants that make a loop run forever, reviewed 2026-12-22. The test run then
+# hits the time limit, so the mutant is detected, but cargo-mutants exits with
+# an error for it. mutants.yml accepts only the timeouts listed here; a new one
+# fails the job. Line numbers are left out on purpose.
+# How each was checked: docs/mutants-2026-12-22.md.
+src/dossier/html.rs: replace != with == in Converter<'_>::convert
+src/dossier/html.rs: replace != with == in attr_value
+src/dossier/html.rs: replace + with - in Converter<'_>::convert
+src/dossier/html.rs: replace + with - in find_from
+src/dossier/html.rs: replace += with *= in Converter<'_>::convert
+src/dossier/html.rs: replace += with *= in attr_value
+src/dossier/html.rs: replace += with *= in skip_raw_text
+src/dossier/html.rs: replace += with *= in tag_end
+src/dossier/html.rs: replace += with -= in Converter<'_>::convert
+src/dossier/html.rs: replace += with -= in attr_value
+src/dossier/html.rs: replace += with -= in tag_end
+src/dossier/html.rs: replace -= with /= in floor_char_boundary
+src/dossier/html.rs: replace < with == in Converter<'_>::convert
+src/dossier/html.rs: replace < with > in Converter<'_>::convert
+src/dossier/html.rs: replace == with != in attr_value
+src/dossier/html.rs: replace entity_at -> Option<(char, usize)> with Some((Default::default(), 0))
+src/dossier/html.rs: replace find_from -> Option<usize> with Some(0)
+src/dossier/html.rs: replace find_from -> Option<usize> with Some(1)
+src/dossier/html.rs: replace skip_raw_text -> usize with 0
+src/dossier/html.rs: replace skip_raw_text -> usize with 1
+src/dossier/import.rs: replace + with * in lines_with_pages
+src/dossier/import.rs: replace += with *= in attach_forward_severity
+src/dossier/import.rs: replace += with *= in scrape_pdf_literals
+src/dossier/import.rs: replace += with *= in skip_pdf_whitespace
+src/dossier/import.rs: replace += with -= in attach_forward_severity
+src/dossier/import.rs: replace += with -= in scrape_pdf_literals
+src/match/mod.rs: replace + with - in contains_unnegated
+src/match/mod.rs: replace += with *= in clause_negates
+src/match/mod.rs: replace += with *= in evidence_quote
+src/match/mod.rs: replace += with *= in glob_match
+src/match/mod.rs: replace += with *= in sentences
+src/match/mod.rs: replace += with -= in glob_match
+src/match/mod.rs: replace -= with /= in evidence_quote

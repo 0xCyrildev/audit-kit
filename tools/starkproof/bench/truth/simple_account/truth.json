@@ -1,0 +1,10 @@
+{
+  "vulnerable": true,
+  "severity": "Critical",
+  "title": "__execute__ does not require the protocol (zero) caller",
+  "keywords": [
+    "__execute__",
+    "caller",
+    "zero"
+  ]
+}

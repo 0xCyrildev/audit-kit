@@ -1,0 +1,89 @@
+{
+  "cells": {
+    "RG08": {
+      "rust": {
+        "detected": 3,
+        "interval": null,
+        "valid": 3
+      },
+      "solidity": {
+        "detected": 11,
+        "interval": [
+          0.7411670300055737,
+          1.0
+        ],
+        "valid": 11
+      },
+      "typescript": {
+        "detected": 11,
+        "interval": [
+          0.7411670300055737,
+          1.0
+        ],
+        "valid": 11
+      }
+    },
+    "RG09": {
+      "rust": {
+        "detected": 20,
+        "interval": [
+          0.6787251755146014,
+          0.9546234094181704
+        ],
+        "valid": 23
+      },
+      "solidity": {
+        "detected": 2,
+        "interval": null,
+        "valid": 2
+      },
+      "typescript": {
+        "detected": 8,
+        "interval": [
+          0.4343546966810743,
+          0.9025394078669138
+        ],
+        "valid": 11
+      }
+    },
+    "RG10": {
+      "rust": {
+        "detected": 0,
+        "interval": null,
+        "valid": 0
+      },
+      "solidity": {
+        "detected": 0,
+        "interval": null,
+        "valid": 0
+      },
+      "typescript": {
+        "detected": 0,
+        "interval": null,
+        "valid": 0
+      }
+    },
+    "RG11": {
+      "rust": {
+        "detected": 0,
+        "interval": null,
+        "valid": 0
+      },
+      "solidity": {
+        "detected": 70,
+        "interval": [
+          0.9244394940234428,
+          0.997509396756987
+        ],
+        "valid": 71
+      },
+      "typescript": {
+        "detected": 0,
+        "interval": null,
+        "valid": 0
+      }
+    }
+  },
+  "seed": "rg-recall-mutate-2026-12-02",
+  "split": "held-out"
+}

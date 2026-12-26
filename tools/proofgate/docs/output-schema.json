@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/KhomDev/realism-gate/blob/main/docs/output-schema.json",
+  "title": "realism-gate check --format json, schema 1",
+  "description": "Within schema 1 fields are only added, never removed or redefined. A consumer should ignore fields it does not know. tests/schema.rs checks real output against this file.",
+  "type": "object",
+  "required": ["tool", "version", "schema", "summary", "declaration", "config", "changed_since", "findings", "parse_errors"],
+  "additionalProperties": false,
+  "properties": {
+    "tool": { "type": "string", "enum": ["realism-gate"] },
+    "version": { "type": "string", "description": "The realism-gate version that wrote the report." },
+    "schema": { "type": "integer", "enum": [1] },
+    "summary": {
+      "type": "object",
+      "required": ["files", "suites", "tests", "errors", "warnings", "notes", "suppressed", "suppressions_ignored"],
+      "additionalProperties": false,
+      "properties": {
+        "files": { "type": "integer", "description": "Solidity files read." },
+        "suites": { "type": "integer", "description": "Test contracts checked." },
+        "tests": { "type": "integer", "description": "Test functions checked." },
+        "errors": { "type": "integer", "description": "Active findings at error." },
+        "warnings": { "type": "integer", "description": "Active findings at warn." },
+        "notes": { "type": "integer", "description": "Active findings at note." },
+        "suppressed": { "type": "integer", "description": "Findings silenced by an allow comment with a reason." },
+        "suppressions_ignored": { "type": "integer", "description": "Allow comments ignored because they give no reason; their findings stay active. Added in 0.2.0." },
+        "skipped": { "type": "integer", "description": "Tests the rules did not read (setup for later tests, or no harness). Informational: never decides the exit status. Added in 1.5.9." }
+      }
+    },
+    "declaration": { "type": ["string", "null"], "description": "Path of the realism.yaml applied." },
+    "skipped_tests": {
+      "type": "array",
+      "description": "A note per test the rules did not read, with the reason. Added in 1.5.9. Omitted when empty.",
+      "items": {
+        "type": "object",
+        "required": ["file", "suite", "test", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "file": { "type": "string" },
+          "suite": { "type": "string" },
+          "test": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "ignored_policy": {
+      "type": "array",
+      "description": "Policy files found inside the repo under review and not applied. Added in 0.6.0. Omitted when empty.",
+      "items": { "type": "string" }
+    },
+    "config": { "type": ["string", "null"], "description": "Path of the realism-gate.toml applied. Added in 0.2.0." },
+    "changed_since": {
+      "description": "Set with --changed-since: findings are limited to files changed since this revision. Added in 0.2.0.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["ref", "files"],
+          "additionalProperties": false,
+          "properties": {
+            "ref": { "type": "string" },
+            "files": { "type": "integer", "description": "Files that differ from ref, of any kind." }
+          }
+        }
+      ]
+    },
+    "claims": {
+      "type": "object",
+      "description": "The claim table, present only with --report or --claims. Added in 1.0.0. docs/claims.md is the predicate table.",
+      "required": ["schema", "binding", "source", "outcome", "shown", "not_shown", "contradicted", "not_checkable", "rows"],
+      "additionalProperties": false,
+      "properties": {
+        "schema": { "type": "string", "enum": ["realism-gate.claims/v1"] },
+        "binding": { "type": "string", "enum": ["structured", "inferred"], "description": "structured: claims.yaml or a front-matter block. inferred: extracted from the report's prose; never a pass." },
+        "source": { "type": "string", "description": "Where the claims came from: a path, 'front matter of <path>', or '<path> (inferred)'." },
+        "outcome": { "type": "string", "enum": ["shown", "incomplete", "contradicted"] },
+        "shown": { "type": "integer" },
+        "not_shown": { "type": "integer" },
+        "contradicted": { "type": "integer" },
+        "not_checkable": { "type": "integer" },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["field", "claim", "evidence", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "field": { "type": "string", "enum": ["attacker", "impact", "asset", "amount", "preconditions", "cited", "fix"] },
+              "claim": { "type": "string", "description": "What the finding claims for this field." },
+              "evidence": { "type": "string", "description": "What in the PoC was looked at, in the PoC's own words." },
+              "status": { "type": "string", "enum": ["shown", "not_shown", "contradicted", "not_checkable"] }
+            }
+          }
+        }
+      }
+    },
+    "claim_binding": {
+      "type": "string",
+      "enum": ["structured", "inferred"],
+      "description": "Mirrors claims.binding at the top level. Added in 1.0.0."
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule", "slug", "severity", "file", "line", "column", "suite", "tests", "message", "evidence", "help"],
+        "additionalProperties": false,
+        "properties": {
+          "rule": { "type": "string", "description": "RG01 .. RG20." },
+          "slug": { "type": "string" },
+          "severity": { "type": "string", "enum": ["error", "warn", "note"] },
+          "file": { "type": "string", "description": "Relative to the working directory, forward slashes." },
+          "line": { "type": "integer" },
+          "column": { "type": "integer" },
+          "suite": { "type": "string", "description": "The test contract; empty for a finding on the declaration." },
+          "tests": { "type": "array", "items": { "type": "string" } },
+          "message": { "type": "string" },
+          "evidence": { "type": "string", "description": "The source the finding points at, on one line." },
+          "help": { "type": "string" },
+          "suppressed": {
+            "type": "object",
+            "description": "Present when an allow comment with a reason silenced the finding.",
+            "required": ["line", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "line": { "type": "integer" },
+              "reason": { "type": "string" }
+            }
+          },
+          "ignored_suppression": { "type": "integer", "description": "Line of an allow comment that was not applied." },
+          "ignored_reason": { "type": "string", "description": "Why that comment was not applied: no reason, or it is inside the repo under review. Added in 0.6.0." },
+          "measured": {
+            "type": "object",
+            "description": "The rule's fresh (out-of-sample) record for the finding's language, and the severity the floor allows it. Added in P2R (RG-A5).",
+            "required": ["language", "status", "floor", "raised", "shipped"],
+            "additionalProperties": false,
+            "properties": {
+              "language": { "type": "string", "enum": ["solidity", "rust", "typescript", "javascript", "move"] },
+              "status": { "type": "string", "enum": ["fresh", "unmeasured"] },
+              "tp": { "type": "integer" },
+              "n": { "type": "integer", "description": "Decided labels, TP + FP." },
+              "wilson95": { "type": "array", "description": "Wilson 95% interval [lower, upper], two numbers; absent when n < 5." },
+              "count_only": { "type": "boolean", "description": "n < 5: a count, never a rate." },
+              "floor": { "type": "string", "enum": ["error", "warn", "note"], "description": "The highest severity the floor allows this rule in this language." },
+              "raised": { "type": "string", "enum": ["error", "warn", "note"], "description": "The level the rule raised, before the floor and any --severity override." },
+              "shipped": { "type": "string", "enum": ["error", "warn", "note"], "description": "The level the finding ships at (its severity)." }
+            }
+          }
+        }
+      }
+    },
+    "parse_errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "message"],
+        "additionalProperties": false,
+        "properties": {
+          "file": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}

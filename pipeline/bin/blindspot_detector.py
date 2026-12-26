@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""blindspot_detector - hunt AI & developer blindspots in a target tree.
+
+Reads the knowledge base (knowledge/blindspot-patterns.md) and greps the target
+for the code shapes that static analyzers and the original developers miss.
+Emits falsifiable hypotheses (NO_SIGNAL by default) that the lead agent must
+convert into PoCs under /tmp/opencode before anything is reported.
+
+Usage:
+    python3 bin/blindspot_detector.py <target-dir> [--out <dir>]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+SKIP_DIRS = {
+    ".git", "node_modules", "target", "out", "cache", "lib", "vendor", "dist",
+    "build", ".venv", "venv", "__pycache__", ".next", "artifacts", "broadcast",
+    "coverage", ".idea", ".vscode", ".solidity-auditor",
+}
+EXTENSIONS = {".sol", ".rs", ".move", ".py", ".js", ".ts", ".go"}
+
+# Each blindspot: id, title, what to grep for, the boundary question to answer.
+BLINDSPOTS = [
+    {
+        "id": "BS-01",
+        "title": "Silent saturation / truncation at the boundary",
+        "grep": [r"uint128\(", r"uint96\(", r"uint168\(", r"uint160\(",
+                 r"\bmin\(", r"\bmax\(", r"uint256\(.*\)\s*[-+*/]"],
+        "question": "Can a realistic input reach the downcast/saturation "
+                    "boundary? Does the dropped remainder break the invariant "
+                    "in the *other* direction (owed under-credited while "
+                    "paidOut still counts)?",
+    },
+    {
+        "id": "BS-02",
+        "title": "Cross-contract state ordering",
+        "grep": [r"PayoutLib\.", r"\.inject\(", r"\.allocate\(",
+                 r"\.applySettlement\(", r"\.reserved\s*="],
+        "question": "Is there a window where one contract's state reflects an "
+                    "action the other hasn't applied yet? Can a caller force "
+                    "the ordering (frontrun between the two calls)?",
+    },
+    {
+        "id": "BS-03",
+        "title": "Lazy-update machinery with a stale cursor",
+        "grep": [r"tG\b", r"tI\b", r"_syncGlobal", r"_syncOption",
+                 r"_gAt\(", r"_tAt\("],
+        "question": "Can t == tG while the accumulator is empty, then a "
+                    "buy-in syncs G with a stale tG? Does _gAt divide by zero "
+                    "when totalPrincipal == 0?",
+    },
+    {
+        "id": "BS-04",
+        "title": "One-shot gates that become permanent",
+        "grep": [r"AlreadyApplied", r"applied\s*=\s*true", r"reserved\s*=\s*0",
+                 r"AlreadyFinalized", r"fin\s*=\s*true"],
+        "question": "Does any path need the flag to be true *after* it's "
+                    "cleared? Can applySettlement / finalizeOption be called "
+                    "twice, or fail midway and brick the market?",
+    },
+    {
+        "id": "BS-05",
+        "title": "Permissionless functions with refillable budgets",
+        "grep": [r"function inject\(", r"function commit\(", r"function commitMany\(",
+                 r"maxClassify", r"classifyBallots", r"function classify\("],
+        "question": "Can a permissionless function be called repeatedly to "
+                    "exhaust a budget, starve a queue, or force a revert that "
+                    "blocks a dependent path?",
+    },
+    {
+        "id": "BS-06",
+        "title": "Bitmap / bit-packed claim status collisions",
+        "grep": [r"claimed\s*\[\s*\w+\s*\]\s*\[\s*\w+\s*\]\s*\|\=\s*\d+",
+                 r"refClaimed\s*\[\s*\w+\s*\]\s*\[\s*\w+\s*\]\s*\|\=\s*\(1\s*<<\s*it\.a",
+                 r"it\.a\s*>?=\s*254", r"1\s*<<\s*it\.a"],
+        "question": "Are bit positions disjoint across claim kinds? Can "
+                    "it.a >= 256 shift out of range? Can position-claim bit 0 "
+                    "collide with pid-0 refund bits?",
+    },
+    {
+        "id": "BS-07",
+        "title": "Width casts that fit 'in practice' but not at the boundary",
+        "grep": [r"CAP\s*=", r"2\^124", r"unreachable in practice",
+                 r"uint256\(o\.W\)\s*\*\s*_tNow", r"elapsed\s*\*\s*1e36",
+                 r"uint160\(", r"uint168\("],
+        "question": "Compute the exact maximum of each packed field at CAP. "
+                    "Does o.W * tv overflow uint128 before the cast? Does the "
+                    "largest elapsed * 1e36 fit uint160?",
+    },
+    {
+        "id": "BS-08",
+        "title": "Empty-collection edge dividing by zero",
+        "grep": [r"if\s*\(b\s*==\s*0\)", r"if\s*\(d\s*==\s*0\)",
+                 r"M\s*-\s*h\b", r"totalPrincipal\s*==\s*0",
+                 r"M - x\.h", r"x\.M - x\.W"],
+        "question": "Can h == M while b != 0 (divide by M-h == 0)? Can "
+                    "totalPrincipal == 0 at sync (d == 0)? Is the empty case "
+                    "actually unreachable, or just untested?",
+    },
+    {
+        "id": "BS-09",
+        "title": "Oracle-down does not revert but settlement assumes reservation",
+        "grep": [r"_usd\(", r"ethUsdValue", r"reserved\s*=\s*0",
+                 r"mintSum\s*>\s*r", r"mint\s*=\s*reserved\s*-\s*wBucket",
+                 r"wBucket\s*>\s*reserved"],
+        "question": "If every buy-in had got == 0 (oracle down), is mint == 0 "
+                    "and does settlement still succeed? Does wBucket > "
+                    "reserved panic?",
+    },
+    {
+        "id": "BS-10",
+        "title": "One-key-per-period 'structurally unreachable' window",
+        "grep": [r"nBallots\s*==\s*0", r"first\s*=\s*b\.state\s*==\s*0",
+                 r"minPendingR", r"_scanStart", r"KeyWindowTooNarrow",
+                 r"keyTail"],
+        "question": "Can the same (voter, mid) re-enter state 0? Can nBallots "
+                    "exceed the bucket array? Does minPendingR interact with "
+                    "_scanStart to skip a matured key permanently?",
+    },
+    {
+        "id": "BS-11",
+        "title": "Fuzz budget too small for the boundary",
+        "grep": [r"runs\s*=\s*24", r"depth\s*=\s*60", r"fail_on_revert\s*=\s*false",
+                 r"\[profile\.[^\]]*invariant]"],
+        "question": "Does the invariant need a longer chain than runs=24/"
+        "depth=60 reaches? Re-run with depth >= 200 — does "
+        "Σ owed + paidOut <= injected break?",
+    },
+    {
+        "id": "BS-12",
+        "title": "View vs write-path math disagreement",
+        "grep": [r"quoteBuyIn", r"settleInputs", r"claimInputs", r"previewClaim",
+                 r"snap\s*=\s*_snapAt", r"wWeight\s*="],
+        "question": "Differential-test view vs write on the same state — do "
+                    "they ever disagree? Is previewClaim identical to claim?",
+    },
+    {
+        "id": "BS-13",
+        "title": "Known-issues exclusion roadmap not cross-checked",
+        "grep": [r"known-issues", r"§5\.", r"rounding", r"CAPACITY",
+                 r"report-before-108h"],
+        "question": "Take each known-issue: does combining it with an in-scope "
+                    "path create a boundary violation the doc didn't consider "
+                    "(rounding dust + CAPACITY panic + fee split)?",
+    },
+    {
+        "id": "BS-14",
+        "title": "Unreachable-by-construction claims never proven on bytecode",
+        "grep": [r"not checked", r"safe direction", r"structurally unreachable",
+                 r"U0\b", r"periodAgg", r"ORIGIN\s*\(\s*\)"],
+        "question": "Verify cross-contract key consistency on-chain (U0 on "
+                    "Voting/Ledger/Fund must match). Re-derive every 'safe "
+                    "direction' claim against storage layout, not comments.",
+    },
+]
+
+
+def _scan_file(path: Path):
+    """Return list of (line_no, line_text, pattern) hits."""
+    hits = []
+    try:
+        text = path.read_text(errors="replace")
+    except OSError:
+        return hits
+    for i, line in enumerate(text.splitlines(), 1):
+        for pat in _COMPILED:
+            if _COMPILED[pat].search(line):
+                hits.append((i, line.strip(), pat))
+    return hits
+
+
+# compile all grep patterns once
+_COMPILED = {p: re.compile(p) for bs in BLINDSPOTS for p in bs["grep"]}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="blindspot_detector", description=__doc__)
+    ap.add_argument("target")
+    ap.add_argument("--out", default=None)
+    args = ap.parse_args(argv)
+
+    root = Path(args.target).expanduser().resolve()
+    if not root.is_dir():
+        print(f"not a directory: {root}", file=sys.stderr)
+        return 2
+
+    out = Path(args.out).expanduser().resolve() if args.out else None
+    if out:
+        out.mkdir(parents=True, exist_ok=True)
+
+    results = {"target": str(root), "blindspots": []}
+    total_hits = 0
+    for bs in BLINDSPOTS:
+        file_hits = {}
+        for path in root.rglob("*"):
+            if path.is_dir():
+                continue
+            if set(path.relative_to(root).parts) & SKIP_DIRS:
+                continue
+            if path.suffix not in EXTENSIONS:
+                continue
+            hits = _scan_file(path)
+            if hits:
+                file_hits[str(path)] = hits[:8]  # cap per file
+                total_hits += len(hits)
+        entry = {
+            "id": bs["id"],
+            "title": bs["title"],
+            "question": bs["question"],
+            "hits": file_hits,
+            "state": "INTERESTING" if file_hits else "NO_SIGNAL",
+            "note": "grepped code shape only; must be falsified with a PoC "
+                    "under /tmp/opencode before anything is reported.",
+        }
+        results["blindspots"].append(entry)
+
+    results["summary"] = {
+        "blindspots_checked": len(BLINDSPOTS),
+        "blindspots_with_code_shape": sum(
+            1 for b in results["blindspots"] if b["state"] == "INTERESTING"),
+        "total_grep_hits": total_hits,
+    }
+
+    print(json.dumps(results, indent=2))
+    if out:
+        (out / "blindspots.json").write_text(json.dumps(results, indent=2) + "\n")
+        print(f"written {out / 'blindspots.json'}")
+    print(f"\n{results['summary']['blindspots_with_code_shape']}/"
+          f"{results['summary']['blindspots_checked']} blindspots have a code "
+          f"shape in the target ({total_hits} grep hits).")
+    print("None of these are findings: each needs a PoC under /tmp/opencode.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

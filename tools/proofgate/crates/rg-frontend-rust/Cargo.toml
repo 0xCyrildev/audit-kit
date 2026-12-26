@@ -1,0 +1,16 @@
+[package]
+name = "rg-frontend-rust"
+version = "1.8.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Rust frontend for realism-gate: lowers solana-program-test, LiteSVM and Mollusk tests with syn. Internal crate of realism-gate: no API stability guarantee outside that package."
+license-file.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords = ["realism-gate", "security", "poc"]
+
+[dependencies]
+rg-ir.workspace = true
+proc-macro2.workspace = true
+syn.workspace = true

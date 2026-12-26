@@ -1,0 +1,20 @@
+{
+  "pocsmith": {
+    "hits": 8,
+    "vuln": 8,
+    "fp": 0,
+    "clean": 4,
+    "extra": 0,
+    "low": 1,
+    "usd": 5.22
+  },
+  "baseline": {
+    "hits": 8,
+    "vuln": 8,
+    "fp": 7,
+    "clean": 4,
+    "extra": 5,
+    "low": 37,
+    "usd": 1.63
+  }
+}

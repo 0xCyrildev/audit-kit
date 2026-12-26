@@ -1,0 +1,122 @@
+{
+  "corpus": "DeFiHackLabs",
+  "commit": "2c99b565ae24ea2006adf181da20c4419b3edc30",
+  "files": 891,
+  "suites": 869,
+  "tests": 886,
+  "files_with_parse_errors": 1,
+  "tests_with_any_finding": 638,
+  "tests_with_a_finding_other_than_RG08": 37,
+  "rules": {
+    "RG01": {
+      "findings": {
+        "note": 1
+      },
+      "raised": {
+        "error": 1
+      },
+      "tests": 1
+    },
+    "RG02": {
+      "findings": {
+        "note": 15
+      },
+      "raised": {
+        "warn": 15
+      },
+      "tests": 13
+    },
+    "RG03": {
+      "findings": {
+        "note": 5
+      },
+      "raised": {
+        "note": 4,
+        "warn": 1
+      },
+      "tests": 5
+    },
+    "RG04": {
+      "findings": {
+        "note": 11
+      },
+      "raised": {
+        "error": 10,
+        "warn": 1
+      },
+      "tests": 6
+    },
+    "RG05": {
+      "findings": {
+        "note": 4
+      },
+      "raised": {
+        "warn": 4
+      },
+      "tests": 4
+    },
+    "RG08": {
+      "findings": {
+        "note": 611
+      },
+      "raised": {
+        "error": 611
+      },
+      "tests": 611
+    },
+    "RG10": {
+      "findings": {
+        "note": 2
+      },
+      "raised": {
+        "warn": 2
+      },
+      "tests": 2
+    },
+    "RG11": {
+      "findings": {
+        "note": 1
+      },
+      "raised": {
+        "warn": 1
+      },
+      "tests": 1
+    },
+    "RG15": {
+      "findings": {
+        "note": 1
+      },
+      "raised": {
+        "warn": 1
+      },
+      "tests": 1
+    },
+    "RG16": {
+      "findings": {
+        "note": 1
+      },
+      "raised": {
+        "warn": 1
+      },
+      "tests": 1
+    },
+    "RG17": {
+      "findings": {
+        "note": 9
+      },
+      "raised": {
+        "warn": 9
+      },
+      "tests": 7
+    },
+    "RG18": {
+      "findings": {
+        "note": 2
+      },
+      "raised": {
+        "warn": 2
+      },
+      "tests": 2
+    }
+  }
+}

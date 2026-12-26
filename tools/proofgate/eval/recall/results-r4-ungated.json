@@ -1,0 +1,813 @@
+{
+  "cells": {
+    "RG08": {
+      "rust": {
+        "detected": 7,
+        "gated_detected": 0,
+        "gated_valid": 2,
+        "interval": null,
+        "tests_not_read": {},
+        "valid": 9
+      },
+      "solidity": {
+        "detected": 27,
+        "gated_detected": 0,
+        "gated_valid": 0,
+        "interval": [
+          0.8754449685379289,
+          1.0
+        ],
+        "tests_not_read": {},
+        "valid": 27
+      },
+      "typescript": {
+        "detected": 52,
+        "gated_detected": 9,
+        "gated_valid": 34,
+        "interval": [
+          0.5645808380682676,
+          0.7694062073615483
+        ],
+        "tests_not_read": {},
+        "valid": 77
+      }
+    },
+    "RG09": {
+      "rust": {
+        "detected": 34,
+        "gated_detected": 0,
+        "gated_valid": 5,
+        "interval": [
+          0.7329425648904853,
+          0.9439718249848092
+        ],
+        "tests_not_read": {},
+        "valid": 39
+      },
+      "solidity": {
+        "detected": 2,
+        "gated_detected": 0,
+        "gated_valid": 0,
+        "interval": null,
+        "tests_not_read": {},
+        "valid": 2
+      },
+      "typescript": {
+        "detected": 45,
+        "gated_detected": 4,
+        "gated_valid": 31,
+        "interval": [
+          0.5095289893544211,
+          0.7278082173068178
+        ],
+        "tests_not_read": {},
+        "valid": 72
+      }
+    },
+    "RG10": {
+      "rust": {
+        "detected": 0,
+        "gated_detected": 0,
+        "gated_valid": 0,
+        "interval": null,
+        "tests_not_read": {},
+        "valid": 0
+      },
+      "solidity": {
+        "detected": 0,
+        "gated_detected": 0,
+        "gated_valid": 0,
+        "interval": null,
+        "tests_not_read": {},
+        "valid": 0
+      },
+      "typescript": {
+        "detected": 0,
+        "gated_detected": 0,
+        "gated_valid": 2,
+        "interval": null,
+        "tests_not_read": {},
+        "valid": 2
+      }
+    },
+    "RG11": {
+      "rust": {
+        "detected": 0,
+        "gated_detected": 0,
+        "gated_valid": 0,
+        "interval": null,
+        "tests_not_read": {},
+        "valid": 0
+      },
+      "solidity": {
+        "detected": 147,
+        "gated_detected": 0,
+        "gated_valid": 0,
+        "interval": [
+          0.9745331362492389,
+          1.0
+        ],
+        "tests_not_read": {},
+        "valid": 147
+      },
+      "typescript": {
+        "detected": 0,
+        "gated_detected": 0,
+        "gated_valid": 0,
+        "interval": null,
+        "tests_not_read": {},
+        "valid": 0
+      }
+    }
+  },
+  "misses": [
+    {
+      "gate_reason": "the test drives no Solana harness, so the tool does not read it",
+      "gated": true,
+      "language": "rust",
+      "line": 131,
+      "mutant_sha256": "6267aaf4709e2fdfeb616bbfa2bb0b08a1aa11f34af1919284243d24b00db7d8",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-solizardking--clawd-percolator/programs/percolator-prog/tests/v16_baseline_smoke.rs",
+      "split": "tuning",
+      "test": "smoke_engine_a10_max_margin_bps_is_at_designed_value"
+    },
+    {
+      "gate_reason": "the test drives no Solana harness, so the tool does not read it",
+      "gated": true,
+      "language": "rust",
+      "line": 245,
+      "mutant_sha256": "13c5e6640dbbe81b04219959020010bda296321b3f04c1bc9e3c15f71241eee2",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-solizardking--clawd-percolator/programs/percolator-prog/tests/v16_fee_split.rs",
+      "split": "tuning",
+      "test": "fee_split_error_ordinals_are_pinned"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 447,
+      "mutant_sha256": "80e22d918df6948878195d193bdbad1fa25eea312e7dfdba310f5d9a51c0a0be",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/CRITICAL_TESTS_IMPLEMENTED.ts",
+      "split": "held-out",
+      "test": "Should reject pool creation with stale oracle price"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 124,
+      "mutant_sha256": "1555ea680298811b13b1935f978c36686b67c32e291b1dc8816b1ddfb8119ea2",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/admin-operations.ts",
+      "split": "held-out",
+      "test": "should reject price below minimum"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 244,
+      "mutant_sha256": "f6af549e578ddb9cc3cb03ec5e02234f1329a939ce316438c33400c95ddd08a7",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/advanced-coverage.ts",
+      "split": "held-out",
+      "test": "Should graduate at exact threshold"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 339,
+      "mutant_sha256": "e8134112f68c46f5f851003f299248d88e1d87ee610bd1840562ecaf4d4f1d14",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/comprehensive.ts",
+      "split": "held-out",
+      "test": "Should create pools with different curve types"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 369,
+      "mutant_sha256": "1f407f350855a7ebcbf822d5618b1b861c4663a0f1890725841d423ffb847828",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/critical-coverage.ts",
+      "split": "held-out",
+      "test": "Should reject negative oracle price"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 284,
+      "mutant_sha256": "0b0f9d6e5b700262712994db0a80be4b7682bc12ef906b84d32dd20114ef426c",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/edge-cases-final.ts",
+      "split": "held-out",
+      "test": "Should reject mint with mint authority not revoked"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 236,
+      "mutant_sha256": "f107a09047fb3e42f8c4adee18bec4addd17d8597e361981b60880db597a376b",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/graduation-overflow-tests.ts",
+      "split": "held-out",
+      "test": "1. Should graduate at exact threshold (accumulated CRX == threshold)"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 154,
+      "mutant_sha256": "d5e6e89e7ada352d216db9454eb77b04d06034a958331def315764f34abf2adf",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/quote-whitelist-audit.ts",
+      "split": "tuning",
+      "test": "Should reject approved_quote_count > 5 in initialize"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 325,
+      "mutant_sha256": "0e77bb8088e1f790d8791e63537af83a88e318e833fc6bf4fdb3789b72dd999f",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-jmcastellanojimenez--rektoff-capstone-project/tests/meta-lend.ts",
+      "split": "tuning",
+      "test": "Create oracles for both assets"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 326,
+      "mutant_sha256": "f92404393621524535d573444479e6fe0fc3ced53941213bbb3c9526cb9b9acd",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-justuzair--audits/contests/others/rektoff-metalend/tests/meta-lend.ts",
+      "split": "held-out",
+      "test": "Create oracles for both assets"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 180,
+      "mutant_sha256": "36d6263e32cf77d4b9323f05c19ee06bf071298796b4ed77be0426ccb5804876",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-kartikvyas1604--safemask/examples/solana-demo.ts",
+      "split": "held-out",
+      "test": "Initialize protocol"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 359,
+      "mutant_sha256": "89f07986e4d2c8e99ebd9e94c8f0bf2093a1e16a83b7fe195e8d70b14da9455f",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-mm88nl-web--casi-app/tests/casi-escrow.ts",
+      "split": "held-out",
+      "test": "sends full amount to streamer on approve for a 1 USDC flash"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 37,
+      "mutant_sha256": "19d5756ba7f557ac90a482fde5d03c79b88f8d21f33eca2b9465b4761f1fdf61",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-nathfavour--bytesunchecked/tests/vuln_account_closing.ts",
+      "split": "held-out",
+      "test": "Closes account (Insecure - Data remains)"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 34,
+      "mutant_sha256": "e18045c53284b75b54527648744c59a07e4b2af45a2cc033a853be943541b6a2",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-nathfavour--bytesunchecked/tests/vuln_arithmetic_overflow.ts",
+      "split": "tuning",
+      "test": "Exploits arithmetic overflow (Insecure)"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 32,
+      "mutant_sha256": "90a62a5e27df4bbe49e087cf54a672c252f8678b84b5a2fb40103f30c01b61eb",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-nathfavour--bytesunchecked/tests/vuln_hook_reentrancy.ts",
+      "split": "tuning",
+      "test": "Performs withdrawal (Insecure)"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 29,
+      "mutant_sha256": "2adbd7c139f43d89d461b8bc954f9b294409083e77f1e590a520e0369da4acbb",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-nathfavour--bytesunchecked/tests/vuln_pda_seed_leak.ts",
+      "split": "held-out",
+      "test": "Initializes insecure PDA with raw sensitive seeds"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 163,
+      "mutant_sha256": "4c0c247aaaca4191446cdf35f79695114bc44010acf4f3e9258109baa11410cd",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-nishantcoder108--rust-in-practice/experiment/rektoff/capstone_bootcamp_3_/tests/meta-lend.ts",
+      "split": "held-out",
+      "test": "Initialize protocol"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 46,
+      "mutant_sha256": "8ba5070462129e6c0c1d360bec596fe4f767dd3dc6b49064c3ab47122241038d",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-onlybolu--solana-security-examples/tests/authority-checks.ts",
+      "split": "held-out",
+      "test": "Initializes the treasury with the correct authority"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 70,
+      "mutant_sha256": "18369a820d288321e5481be51acc5a65f9853415ad962f7b06c9f696790892b7",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-sadiqsaidu--solana-security-patterns/programs/01_missing_account_validation/tests/exploit.ts",
+      "split": "tuning",
+      "test": "initializes vault"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 59,
+      "mutant_sha256": "4e57338ea85fedee44e2878ba977065480d86b8db42edbe5557af61e3b4c1d98",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-sadiqsaidu--solana-security-patterns/programs/02_missing_authority_check/tests/exploit.ts",
+      "split": "tuning",
+      "test": "initializes config with admin"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 306,
+      "mutant_sha256": "e86810db731ebeddc6d89f8c3c02462fe07164226fe4209bdeb71d5e3c2c652d",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-seann2003--lending-audit/tests/meta-lend.ts",
+      "split": "tuning",
+      "test": "Create oracles for both assets"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 96,
+      "mutant_sha256": "c0ece46833b320b3679408b7cad10427d606401f1ed07f573e57b5f634dea5bb",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-tradewithsg--solana-security-examples/tests/missing-account-validation.ts",
+      "split": "tuning",
+      "test": "\u274c allows unauthorized profile update in vulnerable program"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 326,
+      "mutant_sha256": "fb62ccd9c39038317e054668b71500f48f441a2c4757ba5b9845a93264216fc8",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/cs-zsh28--rektoff/capstone/tests/meta-lend.ts",
+      "split": "held-out",
+      "test": "Create oracles for both assets"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 438,
+      "mutant_sha256": "6c7ae6cfd072a12834665fbfc811317fd096b863cd5c69362d38d9dc6c31b2f8",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/orderly-code/solana-vault/packages/solana/contracts/tests/01_messaging.test.ts",
+      "split": "tuning",
+      "test": "lzReceive"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 133,
+      "mutant_sha256": "e6a9049bf8e4c8722f6dd01096b714f120eb3d4ef3d9bb2d97539d794efe0fd2",
+      "rule": "RG08",
+      "source": ".corpus/solana-poc-v6/orderly-code/solana-vault/packages/solana/contracts/tests/02_configuration.test.ts",
+      "split": "tuning",
+      "test": "initializes vault"
+    },
+    {
+      "gate_reason": "the test drives no Solana harness, so the tool does not read it",
+      "gated": true,
+      "language": "rust",
+      "line": 2161,
+      "mutant_sha256": "d0fe04347d4c2c9484bb8768a3b33da18c8014fd74d7e9ea7ea1bd1179bf981a",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-parthrathix0--verified-anchor/rust/verified-anchor/tests/behavior.rs",
+      "split": "tuning",
+      "test": "escape_hatch_compiles_and_is_listed_as_unproven"
+    },
+    {
+      "gate_reason": "the test drives no Solana harness, so the tool does not read it",
+      "gated": true,
+      "language": "rust",
+      "line": 131,
+      "mutant_sha256": "dd33cf60c77db74d219ddb2e60389953bc904f9b5973b5b1af4c9c70a03674d9",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-solizardking--clawd-percolator/programs/percolator-prog/tests/v16_baseline_smoke.rs",
+      "split": "tuning",
+      "test": "smoke_engine_a10_max_margin_bps_is_at_designed_value"
+    },
+    {
+      "gate_reason": "the test drives no Solana harness, so the tool does not read it",
+      "gated": true,
+      "language": "rust",
+      "line": 245,
+      "mutant_sha256": "f1eefdfc8c4e5c8cc7983f96a6c3e1b6cb76c690e1b7ba2dba1bda7fd2431f22",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-solizardking--clawd-percolator/programs/percolator-prog/tests/v16_fee_split.rs",
+      "split": "tuning",
+      "test": "fee_split_error_ordinals_are_pinned"
+    },
+    {
+      "gate_reason": "the test drives no Solana harness, so the tool does not read it",
+      "gated": true,
+      "language": "rust",
+      "line": 301,
+      "mutant_sha256": "b06467ccf4de35ae408e7732debe2f32a74c3c79552946808e558a3a9d2bb6df",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-solizardking--clawd-percolator/programs/percolator-prog/tests/v16_fork_b3_nft_cpi.rs",
+      "split": "held-out",
+      "test": "nft_tags_are_correct"
+    },
+    {
+      "gate_reason": "the test drives no Solana harness, so the tool does not read it",
+      "gated": true,
+      "language": "rust",
+      "line": 83,
+      "mutant_sha256": "3f7751ba8a32f33ff2717ac5e3dda35c90494e88e808dba631f6af24c42489f1",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-solizardking--clawd-percolator/programs/percolator-prog/tests/v16_fork_lp_vault_state_tests.rs",
+      "split": "held-out",
+      "test": "lp_vault_tags_are_contiguous_74_to_80"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 964,
+      "mutant_sha256": "2f0e4c8e0604ed915c273af1053e15e1c5a8560603000b20240b56544dad1081",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/CRITICAL_TESTS_IMPLEMENTED.ts",
+      "split": "held-out",
+      "test": "Should reduce tracked amount on partial sell"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 244,
+      "mutant_sha256": "6497a7e980c504c8d65620da3b99e33abae92c916a52a7b61e521dea158bb224",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/advanced-coverage.ts",
+      "split": "held-out",
+      "test": "Should graduate at exact threshold"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 339,
+      "mutant_sha256": "0dcb824375cd5394d3c85328886dcc43110dcd60349f6f68429faca8103f2691",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/comprehensive.ts",
+      "split": "held-out",
+      "test": "Should create pools with different curve types"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 896,
+      "mutant_sha256": "beb667c6f8869116ad58a52c893165ab56186b997b92fe0677934d658a200575",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/critical-coverage.ts",
+      "split": "held-out",
+      "test": "Should reduce tracked amount on partial sell"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 236,
+      "mutant_sha256": "adeea5b7ff234ed4d6857e0f1f35edd0c6f59c5e8e2f89cdedcf6ce46ebd2e40",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/graduation-overflow-tests.ts",
+      "split": "held-out",
+      "test": "1. Should graduate at exact threshold (accumulated CRX == threshold)"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 167,
+      "mutant_sha256": "afcce5a8b3c660b95bd10f4dbcb25e5a59228609c0e5ae1b56ee4b3fabaf957c",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/platform-integration-tests.ts",
+      "split": "tuning",
+      "test": "Should create pool with sponsored fees"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 278,
+      "mutant_sha256": "a3e9761a8640a2e5e5f4fd8005a227e38ab8b47e84fb2637372585cb43199ee4",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/pool-creation-exploits.ts",
+      "split": "tuning",
+      "test": "EXPLOIT-3: Should accept valid token supply range"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 423,
+      "mutant_sha256": "484fd8ae13881839d6634f0f0d280f635ec4c623ac740f88e99e62d3af9d1a87",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/quote-whitelist-audit.ts",
+      "split": "tuning",
+      "test": "Should allow authority to update whitelist"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 344,
+      "mutant_sha256": "25b82ebdc2d1d33a621a11b339dc128dd761ba454d2c3ad1eee7316a1f2697ce",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-georgeklein--scale-amm/tests/security-tests.ts",
+      "split": "tuning",
+      "test": "ERROR-5: Already graduated error (trying to graduate twice)"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 286,
+      "mutant_sha256": "45aa76f9c4914dd1a888be83a7809a0d6973abb75f8ca07022c4e458199502ab",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-jmcastellanojimenez--rektoff-capstone-project/tests/meta-lend.ts",
+      "split": "tuning",
+      "test": "Initialize protocol"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 287,
+      "mutant_sha256": "6ea0cd70d299f44a3cdcde62cce8b846927c5b2ef93378e9b6ba7ab35960d6dd",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-justuzair--audits/contests/others/rektoff-metalend/tests/meta-lend.ts",
+      "split": "held-out",
+      "test": "Initialize protocol"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 180,
+      "mutant_sha256": "e3d115751233ef67657cefb33e25db430de89b0ba2d6991dcc354683ff28f415",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-kartikvyas1604--safemask/examples/solana-demo.ts",
+      "split": "held-out",
+      "test": "Initialize protocol"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 359,
+      "mutant_sha256": "27d17b699f84c0152a8c5e40f71989ecc135429855086d43397a80ebd3bb5704",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-mm88nl-web--casi-app/tests/casi-escrow.ts",
+      "split": "held-out",
+      "test": "sends full amount to streamer on approve for a 1 USDC flash"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 331,
+      "mutant_sha256": "09beaa0c267097e8970284ec4fd7be32d3c440dbe347706263b8acf257fb0e43",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-mm88nl-web--casi-app/tests/config-admin-and-delegated-flash.ts",
+      "split": "held-out",
+      "test": "pause blocks new initialize_escrow but not settling an already-Pending escrow"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 37,
+      "mutant_sha256": "93c5a39fc01c5d0615b44f398c5e78dbeeedaac9a580fb7413d815211b5330e2",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-nathfavour--bytesunchecked/tests/vuln_account_closing.ts",
+      "split": "held-out",
+      "test": "Closes account (Insecure - Data remains)"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 34,
+      "mutant_sha256": "be7f13243c5fd67830c47b2169af2ac2f7c336b0efc6d940dd674a5c01aa3b56",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-nathfavour--bytesunchecked/tests/vuln_arithmetic_overflow.ts",
+      "split": "tuning",
+      "test": "Exploits arithmetic overflow (Insecure)"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 32,
+      "mutant_sha256": "5da1591e86b04d0f13c2493473ee3087159ad028c99dd7463ea6892b1ee4ca5d",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-nathfavour--bytesunchecked/tests/vuln_hook_reentrancy.ts",
+      "split": "tuning",
+      "test": "Performs withdrawal (Insecure)"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 29,
+      "mutant_sha256": "432c02c987f5743c2c70dacd41b9000589aca376062d9336ba93ea4ae288576e",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-nathfavour--bytesunchecked/tests/vuln_pda_seed_leak.ts",
+      "split": "held-out",
+      "test": "Initializes insecure PDA with raw sensitive seeds"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 31,
+      "mutant_sha256": "33e61b0ea5fc1632ac3d7fd8e3a2ac644aefa0e2cf93d98b185c01780a49ce9e",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-nathfavour--bytesunchecked/tests/vuln_zero_copy_alignment.ts",
+      "split": "held-out",
+      "test": "Initializes and updates zero-copy account"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 163,
+      "mutant_sha256": "1261521b32bf83703d51b70c5ad9a0e15895b2f969e2cf667e26175baf85db14",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-nishantcoder108--rust-in-practice/experiment/rektoff/capstone_bootcamp_3_/tests/meta-lend.ts",
+      "split": "held-out",
+      "test": "Initialize protocol"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 70,
+      "mutant_sha256": "bb919586ac995de08662bcc90cd58a664b4db2a0cbafef4b531cbc13ab22b2e7",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-sadiqsaidu--solana-security-patterns/programs/01_missing_account_validation/tests/exploit.ts",
+      "split": "tuning",
+      "test": "initializes vault"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 59,
+      "mutant_sha256": "5ab0ac6f8140621cca0568ffd65b6ecd6f9ef01cea998c09d80af321437ed422",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-sadiqsaidu--solana-security-patterns/programs/02_missing_authority_check/tests/exploit.ts",
+      "split": "tuning",
+      "test": "initializes config with admin"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 269,
+      "mutant_sha256": "975fbc8f31650747da047984023090c61715ad0108f13a7549a608eb7d46c1ba",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-seann2003--lending-audit/tests/meta-lend.ts",
+      "split": "tuning",
+      "test": "Initialize protocol"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 96,
+      "mutant_sha256": "bc04b406c21579e2939dd4fefe80267821e2feb6b29053adc015420247efca29",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-tradewithsg--solana-security-examples/tests/missing-account-validation.ts",
+      "split": "tuning",
+      "test": "\u274c allows unauthorized profile update in vulnerable program"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 287,
+      "mutant_sha256": "60d13bdb1491769cb14c13f63e74423e894f1c3804bb722e87d868b9248a4f1f",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/cs-zsh28--rektoff/capstone/tests/meta-lend.ts",
+      "split": "held-out",
+      "test": "Initialize protocol"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 438,
+      "mutant_sha256": "983bbf9005d505ed9c07bd844b063970d287b85828bdb70903f5f0db979f8894",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/orderly-code/solana-vault/packages/solana/contracts/tests/01_messaging.test.ts",
+      "split": "tuning",
+      "test": "lzReceive"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 133,
+      "mutant_sha256": "b7e1600ca4fd50588b5beb98d8543ebc1145746ad6f14e66285283f0eaa4792c",
+      "rule": "RG09",
+      "source": ".corpus/solana-poc-v6/orderly-code/solana-vault/packages/solana/contracts/tests/02_configuration.test.ts",
+      "split": "tuning",
+      "test": "initializes vault"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 498,
+      "mutant_sha256": "b0ecce96514c527fa2a082cba96e2ed356821d29631011fd7f0c699e8749941c",
+      "rule": "RG10",
+      "source": ".corpus/solana-poc-v6/cs-mm88nl-web--casi-app/tests/casi-escrow.ts",
+      "split": "held-out",
+      "test": "rejects settle_beam twice (vault closed after first settle)"
+    },
+    {
+      "gate_reason": "the tool reads this test as setup for the tests after it, not as a PoC",
+      "gated": true,
+      "language": "typescript",
+      "line": 358,
+      "mutant_sha256": "01bd5b68b23a8c9b60422b7e49197c8d3313ec53d367d0fee1a669f9934cf46d",
+      "rule": "RG10",
+      "source": ".corpus/solana-poc-v6/cs-mm88nl-web--casi-app/tests/security-findings.ts",
+      "split": "held-out",
+      "test": "initialize_escrow accepts an arbitrary amount unrelated to any external price \u2014 the program has no price concept, and (per code review) nothing server-side checks it either"
+    }
+  ],
+  "no_gate": true,
+  "seed": "rg-recall-mutate-2026-12-02",
+  "sources": {
+    "rust": {
+      "eligible_sources": 464,
+      "scanned": 150
+    },
+    "solidity": {
+      "eligible_sources": 948,
+      "scanned": 150
+    },
+    "typescript": {
+      "eligible_sources": 244,
+      "scanned": 150
+    }
+  },
+  "split": "all"
+}

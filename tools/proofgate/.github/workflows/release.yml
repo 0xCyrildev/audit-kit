@@ -1,0 +1,357 @@
+name: release
+
+# A version tag (vX.Y.Z, e.g. v0.4.0) builds every target, attests the archives,
+# writes SHA256SUMS and publishes a GitHub release. A tag with a hyphen
+# (v0.4.0-rc.1) publishes a pre-release. The floating major tag `v0` is not a
+# version: it only moves the GitHub Action, so it does not match the filter.
+#
+# Run by hand (workflow_dispatch) it is a dry run: the same builds and
+# archives, then an install test on Linux, macOS and Windows, through the
+# plain archives and through cargo-binstall's metadata against a local mirror
+# of the release layout. A dry run creates no tag, no release, no attestation.
+# It is mandatory before a version tag: see RELEASING.md.
+#
+# Nothing here publishes to crates.io. The crate name is claimed permanently
+# and the action is irreversible, so `cargo publish` is a separate, manual step.
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+", "v[0-9]+.[0-9]+.[0-9]+-*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # Pinned, not `stable`: a tag must be rebuildable later by
+  # scripts/reproduce-release.sh with the same compiler. Keep
+  # .github/workflows/reproduce-release.yml equal to this value.
+  RELEASE_RUST: "1.95.0"
+
+jobs:
+  # A release whose tag does not match the crate version, or whose tests fail,
+  # is worse than no release.
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0   # the crate-version check below diffs against the previous tag
+
+      - name: Version (and, on a tag, that it matches Cargo.toml)
+        id: version
+        shell: bash
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -eu
+          version=$(grep -E '^version' Cargo.toml | head -n1 | sed -E 's/.*"(.*)".*/\1/')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$REF_TYPE" = tag ] && [ "v$version" != "$REF_NAME" ]; then
+            echo "::error::tag $REF_NAME does not match Cargo.toml version $version"
+            exit 1
+          fi
+          echo "version $version (ref $REF_TYPE $REF_NAME)"
+
+      # Every workspace crate whose source changed since the previous release
+      # must carry a new version (see RELEASING.md, step 6).
+      - name: Crate versions are bumped
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -eu
+          base=$(git tag --list 'v[0-9]*' --sort=-v:refname | grep -vx "v$VERSION" | head -n1)
+          scripts/check-crate-versions.sh "$base"
+
+      - name: Install toolchain
+        run: rustup toolchain install "$RELEASE_RUST" --profile minimal --component clippy,rustfmt
+
+      - name: Format check
+        run: cargo "+$RELEASE_RUST" fmt --all -- --check
+
+      - name: Clippy
+        run: cargo "+$RELEASE_RUST" clippy --all-targets --all-features -- -D warnings
+
+      - name: Test
+        run: cargo "+$RELEASE_RUST" test --locked
+
+  build:
+    name: build (${{ matrix.target }})
+    needs: verify
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Static musl binaries run on any Linux distribution. The label is
+          # pinned rather than `ubuntu-latest`: the linker version is part of
+          # the build, and the reproducibility check rebuilds on 24.04.
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-musl
+            archive: tar.gz
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-musl
+            archive: tar.gz
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            archive: tar.gz
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            archive: tar.gz
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            archive: zip
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install toolchain
+        # bash on every runner: the Windows default shell is PowerShell, where
+        # $RELEASE_RUST is an empty PowerShell variable, not the env var.
+        shell: bash
+        run: rustup toolchain install "$RELEASE_RUST" --profile minimal --target ${{ matrix.target }}
+
+      - name: Install musl tools
+        if: contains(matrix.target, 'musl')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
+
+      - name: Build
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -eu
+          # The Linux binaries are the ones scripts/reproduce-release.sh
+          # compares, so normalize the absolute paths they would otherwise
+          # embed. scripts/reproducible-rustflags.sh is the single source of
+          # this mapping; the reproduce workflow calls it too.
+          if [[ "$TARGET" == *-linux-musl ]]; then
+            export RUSTFLAGS="$(bash scripts/reproducible-rustflags.sh "$PWD")"
+          fi
+          cargo "+$RELEASE_RUST" build --release --locked --target "$TARGET"
+
+      - name: Package
+        shell: bash
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+          TARGET: ${{ matrix.target }}
+          ARCHIVE: ${{ matrix.archive }}
+        run: |
+          set -eu
+          # cargo-binstall finds archives through [package.metadata.binstall]
+          # in Cargo.toml; this name and layout must match it.
+          name="realism-gate-$VERSION-$TARGET"
+          mkdir -p "dist/$name"
+          ext=""
+          if [ "$ARCHIVE" = "zip" ]; then ext=".exe"; fi
+          # Every binary Cargo.toml declares. cargo-binstall installs all of
+          # them, and it fails a download when one is missing from the archive
+          # ("bin realism-gate-mcp is not found"), so the list is read from
+          # Cargo.toml rather than written out again here.
+          bins=$(bash scripts/declared-bins.sh)
+          test "$(printf '%s\n' "$bins" | grep -c .)" = "$(grep -c '^\[\[bin\]\]' Cargo.toml)"
+          for bin in $bins; do
+            cp "target/$TARGET/release/$bin$ext" "dist/$name/"
+          done
+          cp README.md LICENSE CHANGELOG.md "dist/$name/"
+          cd dist
+          if [ "$ARCHIVE" = "zip" ]; then
+            7z a "$name.zip" "$name" >/dev/null
+          else
+            tar czf "$name.tar.gz" "$name"
+          fi
+          rm -rf "$name"
+          ls -l
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+
+  checksums:
+    name: checksums
+    # verify is listed so needs.verify.outputs.version is defined here; a job
+    # can only read the outputs of jobs it names in needs.
+    needs: [verify, build]
+    # Pinned: GNU tar and gzip versions are part of the archive bytes, and the
+    # reproducibility workflow rebuilds on the same image.
+    runs-on: ubuntu-24.04
+    # The attestation must cover the archives that are actually published, so
+    # it is created here, after the deterministic repacking, not per build job.
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Download every archive
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Repack deterministically
+        shell: bash
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          set -eu
+          # The build jobs' archives carry each runner's mtimes and tar
+          # defaults. Repack every one with one fixed mtime, uid/gid, and
+          # sorted order, using the script the reproduce workflow also uses,
+          # so a rebuild can produce the same bytes.
+          mkdir -p stage dist-normalized
+          targets="x86_64-unknown-linux-musl:tar.gz aarch64-unknown-linux-musl:tar.gz x86_64-apple-darwin:tar.gz aarch64-apple-darwin:tar.gz x86_64-pc-windows-msvc:zip"
+          for entry in $targets; do
+            target="${entry%:*}"
+            archive="${entry##*:}"
+            name="realism-gate-$VERSION-$target"
+            if [ "$archive" = zip ]; then
+              unzip -q "dist/$name.zip" -d stage
+            else
+              tar xzf "dist/$name.tar.gz" -C stage
+            fi
+            test -d "stage/$name"
+            bash scripts/package-release.sh repackage "$VERSION" "$target" "$archive" stage dist-normalized
+          done
+          rm -rf dist
+          mv dist-normalized dist
+          ls -l dist
+
+      - name: SHA256SUMS
+        shell: bash
+        run: |
+          set -eu
+          cd dist
+          test "$(ls ./*.tar.gz ./*.zip | wc -l)" = 5
+          sha256sum ./*.tar.gz ./*.zip > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Attest the published archives
+        if: github.ref_type == 'tag'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          # Only the five archives the action downloads and checks; the
+          # SHA256SUMS file next to them is written in the step above.
+          subject-path: |
+            dist/*.tar.gz
+            dist/*.zip
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/*
+          if-no-files-found: error
+
+  # Installs what was just built, the way users will, on all three systems.
+  install-test:
+    name: install test (${{ matrix.os }})
+    needs: [verify, checksums]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: mirror/KhomDev/realism-gate/releases/download/v${{ needs.verify.outputs.version }}
+
+      - name: Install cargo-binstall
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3, works without unzip on Windows
+        with:
+          tool: cargo-binstall
+
+      - name: Plain archive, checksum, version, one fixture
+        shell: bash
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: bash scripts/install-check.sh archive "$VERSION" "mirror/KhomDev/realism-gate/releases/download/v$VERSION"
+
+      # The same metadata cargo-binstall will read from crates.io, with the
+      # repository URL pointed at a local copy of the release layout.
+      - name: cargo binstall through the crate's metadata
+        shell: bash
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: bash scripts/install-check.sh binstall-mirror "$VERSION" mirror
+
+  release:
+    name: publish the release
+    if: github.ref_type == 'tag'
+    needs: [verify, checksums, install-test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+
+      - name: Release notes from CHANGELOG.md
+        shell: bash
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          set -eu
+          # index() rather than a regex: '[' would open a bracket expression.
+          awk -v h="## [$VERSION]" '
+            index($0, h) == 1 { on = 1; next }
+            on && index($0, "## [") == 1 { exit }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          test -s notes.md
+          cat >> notes.md <<'EOF'
+
+          ### Install
+
+              cargo binstall realism-gate
+
+          or download an archive below and check it:
+
+              sha256sum -c SHA256SUMS --ignore-missing
+              gh attestation verify <archive> --repo KhomDev/realism-gate
+
+          Three binaries are included: `realism-gate` (the checker), `rgate`
+          (the same program under a short name) and `realism-gate-mcp` (the MCP
+          server). `cargo binstall` installs all three. Linux builds are static
+          (musl).
+          EOF
+          # Unquoted on purpose: these values come from the workflow.
+          {
+            echo
+            echo "Built with rustc $RELEASE_RUST and repacked deterministically, so the"
+            echo "archives can be compared with a local rebuild. From a checkout of this"
+            echo "repository:"
+            echo
+            echo "    scripts/reproduce-release.sh $GITHUB_REF_NAME x86_64-unknown-linux-musl"
+          } >> notes.md
+
+      - name: Create the release
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        with:
+          files: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/SHA256SUMS
+          body_path: notes.md
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          fail_on_unmatched_files: true

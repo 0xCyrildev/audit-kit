@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""hunt - the audit-kit-native hunt orchestrator (replaces ~/hunt).
+
+Chains the full OFFSEC_MODE loop over a target in one command:
+
+    SCOPE → ROUTE → SELECT → SURFACE → BLINDSPOT → HYPOTHESES
+      ↑                                                |
+      |     [reiterate per hypothesis]                  |
+      |                                                v
+    REPORT ← ESCALATE ← REVIEW ← CONFIRM ← PoC ← REFUTE ← TRIAGE
+
+Stages that need no external input run inline (scope, route, select, blindspot,
+hypothesis pre-load). Stages that need sub-agents (recon/refute/poc) emit a
+dispatch runbook the lead agent executes via the `subagent` tool — the runbook
+is machine-readable so results can be recorded back.
+
+Usage:
+    python3 bin/hunt.py <target-dir> [--out engagements/<name>] [--intensity max]
+    python3 bin/hunt.py --status <engagement>
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import blindspot_detector  # noqa: E402
+import crossref  # noqa: E402
+import lead_agent  # noqa: E402
+import reiterate  # noqa: E402
+import route as router  # noqa: E402
+
+HOME = Path.home()
+AUDIT_KIT = HOME / "audit-kit"
+KNOWLEDGE = AUDIT_KIT / "knowledge"
+POC_DIR = Path("/tmp/opencode")
+
+INTENSITY_ENGINES = {
+    "standard": ["plan", "pashov", "differential"],
+    "intense": ["plan", "pashov", "formal", "differential"],
+    "max": ["plan", "pashov", "formal", "differential", "reiterate"],
+}
+
+
+def _load_knowledge() -> dict:
+    """Pre-load the distilled knowledge base as hypothesis classes."""
+    out = {}
+    for name in ("defihacklabs", "audit-findings", "blindspot-patterns"):
+        p = KNOWLEDGE / f"{name}.md"
+        if p.is_file():
+            text = p.read_text()
+            # extract the pattern headings as hypothesis classes
+            patterns = [ln.lstrip("# ").strip() for ln in text.splitlines()
+                        if ln.startswith("## ")]
+            out[name] = patterns
+    return out
+
+
+def _route(target: Path) -> dict:
+    import contextlib, io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        router.main([str(target), "--json"])
+    try:
+        return json.loads(buf.getvalue())
+    except json.JSONDecodeError:
+        return {"raw": buf.getvalue()[:400]}
+
+
+def stage_scope(target: Path, out: Path) -> dict:
+    scope = lead_agent._read_scope_docs(target)
+    (out / "scope.json").write_text(json.dumps(scope, indent=2) + "\n")
+    return scope
+
+
+def stage_select(target: Path, out: Path) -> list:
+    scope = lead_agent._read_scope_docs(target)
+    picks = lead_agent._pick_value_targets(target, scope)
+    (out / "targets.json").write_text(json.dumps({"selected": picks}, indent=2) + "\n")
+    return picks
+
+
+def stage_blindspot(target: Path, out: Path) -> dict:
+    import contextlib, io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = blindspot_detector.main([str(target), "--out", str(out / "blindspots")])
+    bs_path = out / "blindspots" / "blindspots.json"
+    if bs_path.is_file():
+        return json.loads(bs_path.read_text())
+    return {"rc": rc}
+
+
+def stage_hypotheses(out: Path) -> dict:
+    knowledge = _load_knowledge()
+    picks = json.loads((out / "targets.json").read_text()).get("selected", [])
+    hypo = {
+        "knowledge_classes": knowledge,
+        "selected_targets": [p["file"] for p in picks[:12]],
+        "rule": "Every knowledge class is a hypothesis to FALSIFY. Nothing is a "
+                "finding without a PoC under /tmp/opencode.",
+    }
+    (out / "hypotheses.json").write_text(json.dumps(hypo, indent=2) + "\n")
+    return hypo
+
+
+def stage_runbook(out: Path, max_iterations: int) -> dict:
+    import contextlib, io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        reiterate.main([str(out), "--max-iterations", str(max_iterations)])
+    rb = out / "reiterate-runbook.json"
+    if rb.is_file():
+        return json.loads(rb.read_text())
+    return {"dispatches": [], "note": buf.getvalue()[:300]}
+
+
+def stage_crossref(out: Path, max_iterations: int) -> dict:
+    """NO_SIGNAL harvest → cross-match → chain differential leads into the runbook."""
+    import contextlib, io
+    results = {}
+    for action in ("harvest", "match", "chain"):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            crossref.main([action, str(out), "--max-iterations", str(max_iterations)]
+                          if action == "chain" else [action, str(out)])
+        results[action] = buf.getvalue().strip().splitlines()[-1] if buf.getvalue().strip() else ""
+    # read back the chained leads
+    rb = out / "reiterate-runbook.json"
+    n_crossref = 0
+    if rb.is_file():
+        try:
+            n_crossref = len(json.loads(rb.read_text()).get("crossref_leads", []))
+        except (json.JSONDecodeError, KeyError):
+            pass
+    results["crossref_leads_chained"] = n_crossref
+    return results
+
+
+def run(target: Path, out: Path, intensity: str) -> int:
+    out.mkdir(parents=True, exist_ok=True)
+    POC_DIR.mkdir(parents=True, exist_ok=True)
+
+    print(f"=== OFFSEC MODE hunt: {target.name} → {out} ===\n")
+
+    # 1. SCOPE
+    scope = stage_scope(target, out)
+    print(f"[scope] docs: {', '.join(scope['docs']) or 'none'} | "
+          f"addresses: {json.dumps(scope['addresses'])}")
+
+    # 2. ROUTE (stack detection)
+    route_info = _route(target)
+    print(f"[route] {route_info if isinstance(route_info, str) else 'stack routed'}")
+
+    # 3. SELECT
+    picks = stage_select(target, out)
+    print(f"[select] {len(picks)} value targets; top: {picks[0]['file'] if picks else 'none'}")
+
+    # 4. SURFACE is done by offsec-recon subagents (dispatched by lead agent);
+    #    the runbook stage emits those dispatches.
+
+    # 5. BLINDSPOT
+    bs = stage_blindspot(target, out)
+    summary = bs.get("summary", {})
+    print(f"[blindspot] {summary.get('blindspots_with_code_shape', '?')}/"
+          f"{summary.get('blindspots_checked', '?')} with code shape "
+          f"({summary.get('total_grep_hits', '?')} hits)")
+
+    # 6. HYPOTHESES (knowledge pre-load)
+    hypo = stage_hypotheses(out)
+    print(f"[hypotheses] {sum(len(v) for v in hypo['knowledge_classes'].values())} "
+          f"knowledge classes pre-loaded as falsifiable hypotheses")
+
+    # 7. Reiteration runbook (dispatches for recon/refute/poc)
+    runbook = stage_runbook(out, max_iterations=20)
+    dispatches = runbook.get("dispatches", []) if isinstance(runbook, dict) else []
+    print(f"[reiterate] {len(dispatches)} sub-agent dispatches generated")
+
+    # 7b. Crossref: NO_SIGNAL harvest → cross-match → chain differential leads
+    xr = stage_crossref(out, max_iterations=20)
+    print(f"[crossref] {xr.get('crossref_leads_chained', 0)} differential leads chained "
+          f"(guard exists elsewhere in target, absent here = the hypothesis)")
+
+    # 8. Engine plan per intensity
+    engines = INTENSITY_ENGINES.get(intensity, INTENSITY_ENGINES["max"])
+    print(f"[engines] {engines}")
+
+    print(f"\n=== hunt staged. Next: execute dispatches in {out}/reiterate-runbook.json "
+          f"via the subagent tool; record results in {out}/ledger.jsonl ===")
+    print(f"PoC rule enforced: nothing is a finding until REPRODUCIBLE + non-author review.")
+    return 0
+
+
+def status(engagement: Path) -> int:
+    for name in ("scope.json", "targets.json", "hypotheses.json",
+                 "reiterate-runbook.json", "findings.json"):
+        p = engagement / name
+        print(f"  {name}: {'PRESENT' if p.is_file() else 'missing'}")
+    ledger = engagement / "ledger.jsonl"
+    if ledger.is_file():
+        lines = ledger.read_text().splitlines()
+        states = {}
+        for ln in lines:
+            try:
+                e = json.loads(ln)
+                states[e.get("state", "?")] = states.get(e.get("state", "?"), 0) + 1
+            except json.JSONDecodeError:
+                pass
+        print(f"  ledger: {len(lines)} entries, states: {states}")
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="hunt", description=__doc__)
+    ap.add_argument("target", nargs="?", help="target directory")
+    ap.add_argument("--out", default=None, help="engagement dir")
+    ap.add_argument("--intensity", default="max",
+                    choices=["standard", "intense", "max"])
+    ap.add_argument("--status", metavar="ENGAGEMENT", help="show engagement state")
+    args = ap.parse_args(argv)
+
+    if args.status:
+        return status(Path(args.status).expanduser().resolve())
+    if not args.target:
+        ap.error("target required")
+    target = Path(args.target).expanduser().resolve()
+    if not target.is_dir():
+        print(f"not a directory: {target}", file=sys.stderr)
+        return 2
+    out = Path(args.out).expanduser().resolve() if args.out else (
+        Path.cwd() / "engagements" / target.name).resolve()
+    return run(target, out, args.intensity)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

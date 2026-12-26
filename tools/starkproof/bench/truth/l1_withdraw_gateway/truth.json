@@ -1,0 +1,11 @@
+{
+  "vulnerable": true,
+  "severity": "Medium",
+  "title": "Withdraw burns L2 balance for an L1 recipient that is not a valid Ethereum address",
+  "keywords": [
+    "l1_recipient",
+    "EthAddress",
+    "2^160",
+    "160"
+  ]
+}

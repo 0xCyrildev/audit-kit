@@ -1,0 +1,26 @@
+[package]
+name = "rg-rules"
+version = "1.8.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "The RG01-RG20 rule catalog and its per-language rules for realism-gate. Internal crate of realism-gate: no API stability guarantee outside that package."
+license-file.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "README.md"
+keywords = ["realism-gate", "security", "poc"]
+
+[dependencies]
+rg-ir.workspace = true
+rg-model.workspace = true
+rg-program.workspace = true
+rg-frontend-rust.workspace = true
+rg-frontend-ts.workspace = true
+rg-frontend-move.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+# build.rs derives the shipped severity table from data/measured.json.
+[build-dependencies]
+serde_json.workspace = true
