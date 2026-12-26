@@ -39,6 +39,14 @@ harpe-scout-list:
 harpe-scout-pick:
 	python3 $(PIPELINE) harpe-scout --pick $(TARGET_ID) --out $(ENGAGEMENT)
 
+# Refresh the harpe-scout target list (login + scrape) and re-evaluate the best targets to hunt.
+HARPE_TOP ?= 25
+harpe-refresh:
+	bash pipeline/bin/harpe_refresh.sh
+
+harpe-evaluate:
+	python3 $(PIPELINE) harpe-evaluate engagements/harpe-scout/targets.json --top $(HARPE_TOP) --report engagements/harpe-scout/top-targets.md --json engagements/harpe-scout/top-targets.json
+
 # Distilled offsec knowledge base.
 knowledge:
 	python3 $(PIPELINE) knowledge

@@ -30,6 +30,7 @@ import pashov_bundles  # noqa: E402
 import route as router  # noqa: E402
 import run_audit  # noqa: E402
 import blindspot_detector  # noqa: E402
+import harpe_evaluate  # noqa: E402
 import harpe_scout  # noqa: E402
 import hunt as hunt_stage  # noqa: E402
 import lead_agent  # noqa: E402
@@ -156,6 +157,22 @@ def cmd_harpe_scout(args) -> int:
     if args.stack:
         argv += ["--stack", args.stack]
     return harpe_scout.main(argv)
+
+
+def cmd_harpe_evaluate(args) -> int:
+    argv = [args.targets]
+    argv += ["--top", str(args.top)]
+    if args.platform:
+        argv += ["--platform", args.platform]
+    if args.min_tvl:
+        argv += ["--min-tvl", str(args.min_tvl)]
+    if args.need_code:
+        argv.append("--need-code")
+    if args.json:
+        argv += ["--json", args.json]
+    if args.report:
+        argv += ["--report", args.report]
+    return harpe_evaluate.main(argv)
 
 
 def cmd_knowledge(args) -> int:
@@ -318,6 +335,16 @@ def main(argv=None) -> int:
     p = sub.add_parser("knowledge", help="show the distilled offsec knowledge base")
     p.add_argument("--cat", metavar="FILE.md", default=None)
     p.set_defaults(func=cmd_knowledge)
+
+    p = sub.add_parser("harpe-evaluate", help="score harpe-scout targets and pick the best to hunt")
+    p.add_argument("targets", help="path to targets.json (harpe-scout scrape)")
+    p.add_argument("--top", type=int, default=25)
+    p.add_argument("--platform", default=None, choices=["immunefi", "self-hosted"])
+    p.add_argument("--min-tvl", type=int, default=0)
+    p.add_argument("--need-code", action="store_true", help="only targets with readable code or live surface")
+    p.add_argument("--json", default=None)
+    p.add_argument("--report", default=None)
+    p.set_defaults(func=cmd_harpe_evaluate)
 
     p = sub.add_parser("hunt", help="full OFFSEC_MODE hunt loop: scope→route→select→blindspot→hypotheses→runbook")
     p.add_argument("target")
