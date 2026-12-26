@@ -6,13 +6,20 @@ Give it a target and it takes the engagement from routing to a packaged result:
 it detects the stack, inventories the surface, prepares the audit bundles, stages
 formal verification and differential testing, and writes a report plus a zip.
 
+**Invoke it anytime with the `audit-kit` skill** — say *"start the toolchain"*,
+*"hunt this target"*, *"evaluate targets"*, or *"harpe-scout"*. The skill
+(`skill/audit-kit/SKILL.md`, symlinked into the OpenCode/Qoder skill dirs) drives
+the whole chain.
+
 ```bash
 make hunt TARGET=/path/to/target     # full OFFSEC_MODE loop (scope→route→select→blindspot→hypotheses→runbook)
 make run  TARGET=/path/to/target     # engine run: target in, report + zip out
 make plan TARGET=/path/to/target     # routing only
-```
 
-Or just tell your agent: *"I want to hunt this target with max intensity"*.
+# Target selection from harpe-scout (the team's ~1225-program aggregator):
+make harpe-refresh                   # login -> scrape -> evaluate -> flag NEW targets
+make harpe-evaluate HARPE_TOP=25     # rank the best targets to hunt
+```
 
 The methodology itself is hardcoded in **`OFFSEC_MODE.md`** — the five laws, the
 fixed hunt loop, the ruthless-reiteration rule, and the PoC gate
