@@ -92,6 +92,16 @@ REPORT ← ESCALATE ← REVIEW ← CONFIRM ← PoC ← REFUTE ← TRIAGE
   FALSIFY, never a claim.
 - Plus two non-checklist sources: divergent self-consistency oracles and
   construct-backward attack trees (from C1–C7 terminals to a `file:line`).
+- **Deep-research corpus** (`knowledge/research/`, start with
+  `SYNTHESIS-offsec-blindspots.md`): Lean 4 formal verification, post-quantum
+  cryptography, quantum threats to blockchains, and ZK/PQC intersection. These
+  yield 12 offsec-actionable blindspot classes (migration-implementation bugs,
+  the `ecrecover` assumption, stateful-scheme misuse, translators-as-TCB, the
+  spec-is-the-vulnerability rule, "formally verified" as a coverage table,
+  constant-time regressions, the authentication frontier, BN254/classical curve
+  breaks, MPC/FHE exploitability, AI-assisted cryptanalysis, crypto-agility).
+  The meta-pattern: **trust boundaries are the attack surface** — hunt the deltas
+  between "what is promised" and "what is deployed."
 
 ### Stage 7 — TRIAGE & REFUTE (offsec-refuter subagent, per hypothesis)
 - ONE genuine attempt per hypothesis: boundary value, empty collection,

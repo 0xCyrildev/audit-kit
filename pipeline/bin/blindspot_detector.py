@@ -157,6 +157,37 @@ BLINDSPOTS = [
                     "Voting/Ledger/Fund must match). Re-derive every 'safe "
                     "direction' claim against storage layout, not comments.",
     },
+    {
+        "id": "BS-15",
+        "title": "ecrecover / classical-signature assumption (PQ-migration bypass)",
+        "grep": [r"ecrecover\s*\(", r"PRECOMPILE.*\b0x01\b", r"0x01\b.*ecrecover",
+                 r"secp256k1", r"onlyOwner.*sig", r"signature.*verify"],
+        "question": "Contracts calling ecrecover (or reimplementing secp256k1) "
+                    "silently assume classical signatures forever. When PQ "
+                    "account abstraction lands (EIP-8141 frame transactions), "
+                    "any contract path authenticating via legacy ECDSA becomes a "
+                    "bypass around a migrated account. EF: retiring a legacy key "
+                    "must close BOTH transaction-level AND contract-level paths. "
+                    "Audit every signature-based access-control path (ownership, "
+                    "roles, permits, session keys) in protocols whose accounts "
+                    "may migrate.",
+    },
+    {
+        "id": "BS-16",
+        "title": "BN254 / pairing-curve dependence (classical curve break)",
+        "grep": [r"BN254", r"bn254", r"bn128", r"pairing", r"Groth16",
+                 r"verifyingKey", r"GROTH16_VERIFIER", r"Tornado", r"PrivacyPool"],
+        "question": "EF warning 6 Dec 2026: BN254 'should be treated as insecure, "
+                    "including against classical, non-quantum attackers.' Any "
+                    "SNARK/zk system, mixer, or privacy protocol on BN254 is an "
+                    "immediate target class. Check: (a) which proof system "
+                    "verifies on-chain and on which curve; (b) whether a "
+                    "hash-based wrapper actually provides ZK or just succinctness "
+                    "(SP1's Groth16-wrap pattern); (c) whether the BN254 scalar "
+                    "field is baked into circuits via Poseidon/Baby Jubjub/"
+                    "Grumpkin — migrating the proof system without the field is "
+                    "half a fix.",
+    },
 ]
 
 
