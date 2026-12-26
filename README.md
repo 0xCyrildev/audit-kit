@@ -96,8 +96,7 @@ mechanical: it leaves a file behind and never claims a finding by itself.
 The PoC gate is enforced by `ledger.py`: `CONFIRMED`/`REPRODUCIBLE` require a
 `--poc` path that exists under `/tmp/opencode`.
 
-## Integrated tools (from pashov/ai-web3-security)
-
+## Integrated tools
 104 tools surveyed (2026-12-26); the best 11 integrated into `tools/`, renamed.
 Full survey + verdicts + learnings: `knowledge/pashov-hub-survey.md`.
 
