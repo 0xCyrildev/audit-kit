@@ -36,9 +36,14 @@ make hunt TARGET=/path/to/target            # full loop, max intensity
 python3 pipeline/bin/audit.py hunt /path/to/target --out engagements/<name> --intensity max
 ```
 
-That chains: **scope → route → select → blindspot → hypotheses → reiterate-runbook → crossref**,
-leaving `scope.json`, `targets.json`, `blindspots/`, `hypotheses.json`, `reiterate-runbook.json`,
-and `leads.json` in the engagement dir.
+That chains: **fingerprint → scope → route → select → blindspot → hypotheses → reiterate-runbook
+→ crossref → proofread → abstraction**, leaving `fingerprint.json`, `scope.json`, `targets.json`,
+`blindspots/`, `hypotheses.json`, `reiterate-runbook.json`, `leads.json`,
+`proofread-hypotheses.json` and `abstraction.json` in the engagement dir.
+
+The harness itself is ground-truth-checked by `make benchmark` (known-vuln fixture pairs; union
+pass rate must stay at 100% — a drop means a detector regressed). See
+`knowledge/research/decepticon-lessons.md` for why.
 
 If the user has not named a target, **select one from harpe-scout** (see below) before hunting.
 
@@ -50,8 +55,8 @@ Read `OFFSEC_MODE.md` for the full procedure. The short form:
 1. **Scope** — read the target's own SECURITY.md / bug-bounty docs. The program's taxonomy wins.
    A hostname is not scope.
 2. **Select** — the top-12 value targets are in `targets.json`. These are hypotheses, not coverage.
-3. **Blindspot** — `blindspots/blindspots.json` lists which of the 16 AI/dev blindspot code
-   shapes are present. Each is a falsifiable hypothesis, never a finding.
+3. **Blindspot** — `blindspots/blindspots.json` lists which of the 16 grep + 6 structural blindspot
+   code shapes are present. Each is a falsifiable hypothesis, never a finding.
 4. **Hypotheses** — pre-load from `knowledge/` (DefiHackLabs, audit-findings, blindspot-patterns,
    and the `knowledge/research/` corpus). Every entry is a hypothesis to FALSIFY.
 5. **Refute / PoC** — for each INTERESTING hypothesis, dispatch `offsec-refuter` (one genuine
@@ -101,8 +106,11 @@ python3 pipeline/bin/audit.py hunt /path/to/chosen/target --out engagements/<nam
 ```bash
 make plan TARGET=...        # route only (stack + engine plan)
 make lead TARGET=...        # scope assessment + value-target selection
-make blindspot TARGET=...   # 16 AI/dev blindspot code-shape scan
+make blindspot TARGET=...   # 16 grep + 6 structural blindspot scan
+make fingerprint TARGET=... # pre-hunt value/data-flow map
+make benchmark              # ground-truth scoreboard (known-vuln fixtures)
 make reiterate ENGAGEMENT=...   # ruthless-reiteration dispatch runbook
+make dashboard              # real-time hunt graph + provenance web (:8777)
 ```
 
 Claim ledger (PoC-gated, non-author review):
