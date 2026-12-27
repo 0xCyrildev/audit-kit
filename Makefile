@@ -44,6 +44,10 @@ abstraction:
 fingerprint:
 	python3 $(PIPELINE) fingerprint $(TARGET) --engagement $(ENGAGEMENT)
 
+# Dashboard: real-time hunt graph + provenance web (serves on :8777).
+dashboard:
+	python3 $(PIPELINE) dashboard --port $(PORT)
+
 # Harpe-scout target selection.
 harpe-scout-list:
 	python3 $(PIPELINE) harpe-scout --list

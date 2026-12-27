@@ -24,6 +24,7 @@ sys.path.insert(0, str(HERE))
 
 import abstraction  # noqa: E402
 import bundle as bundler  # noqa: E402
+import dashboard  # noqa: E402
 import differential  # noqa: E402
 import fingerprint  # noqa: E402
 import formal_stage  # noqa: E402
@@ -168,6 +169,13 @@ def cmd_fingerprint(args) -> int:
     if args.json:
         argv += ["--json", args.json]
     return fingerprint.main(argv)
+
+
+def cmd_dashboard(args) -> int:
+    argv = ["--port", str(args.port), "--host", args.host]
+    if args.engagement:
+        argv += ["--engagement", args.engagement]
+    return dashboard.main(argv)
 
 
 def cmd_blindspot(args) -> int:
@@ -372,6 +380,12 @@ def main(argv=None) -> int:
     p.add_argument("--engagement", default=None)
     p.add_argument("--json", default=None)
     p.set_defaults(func=cmd_fingerprint)
+
+    p = sub.add_parser("dashboard", help="serve the real-time hunt dashboard + provenance web")
+    p.add_argument("--engagement", default=None)
+    p.add_argument("--port", type=int, default=8777)
+    p.add_argument("--host", default="127.0.0.1")
+    p.set_defaults(func=cmd_dashboard)
 
     p = sub.add_parser("harpe-scout", help="select targets from harpe-scout.pxxl.pro")
     p.add_argument("--list", action="store_true", help="list scout targets")
