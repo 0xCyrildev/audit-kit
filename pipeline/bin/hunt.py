@@ -29,6 +29,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import abstraction  # noqa: E402
 import blindspot_detector  # noqa: E402
 import crossref  # noqa: E402
 import fingerprint  # noqa: E402
@@ -175,6 +176,23 @@ def stage_proofread(out: Path, max_new: int) -> dict:
     return {"new_hypotheses": n}
 
 
+def stage_abstraction(target: Path, out: Path) -> dict:
+    """Abstract leads into bug classes; find every instance + co-occurrence heat."""
+    import contextlib, io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        abstraction.main([str(target), "--engagement", str(out)])
+    ab = out / "abstraction.json"
+    if ab.is_file():
+        try:
+            d = json.loads(ab.read_text())
+            return {"instance_counts": d.get("instance_counts", {}),
+                    "cooccurrence_files": len(d.get("cooccurrence_escalation", []))}
+        except (json.JSONDecodeError, KeyError):
+            pass
+    return {}
+
+
 def run(target: Path, out: Path, intensity: str) -> int:
     out.mkdir(parents=True, exist_ok=True)
     POC_DIR.mkdir(parents=True, exist_ok=True)
@@ -232,6 +250,13 @@ def run(target: Path, out: Path, intensity: str) -> int:
     pr = stage_proofread(out, max_new=25)
     print(f"[proofread] {pr.get('new_hypotheses', 0)} deepened hypotheses generated "
           f"(INVERT/REOPEN/ADJACENT/SIBLING/BOUNDARY/CROSSCUT on the analysis so far)")
+
+    # 7d. Abstraction: abstract leads into bug classes; co-occurrence = escalation heat
+    ab = stage_abstraction(target, out)
+    if ab:
+        top = sorted(ab.get("instance_counts", {}).items(), key=lambda kv: -kv[1])[:3]
+        print(f"[abstraction] {ab.get('cooccurrence_files', 0)} files with 2+ co-occurring bug "
+              f"classes; top classes: {', '.join(f'{c}({n})' for c, n in top)}")
 
     # 8. Engine plan per intensity
     engines = INTENSITY_ENGINES.get(intensity, INTENSITY_ENGINES["max"])
