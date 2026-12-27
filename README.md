@@ -12,9 +12,10 @@ formal verification and differential testing, and writes a report plus a zip.
 the whole chain.
 
 ```bash
-make hunt TARGET=/path/to/target     # full OFFSEC_MODE loop (scope→route→select→blindspot→hypotheses→runbook)
+make hunt TARGET=/path/to/target     # full OFFSEC_MODE loop (fingerprint→scope→route→select→blindspot→hypotheses→runbook→opplan)
 make run  TARGET=/path/to/target     # engine run: target in, report + zip out
 make plan TARGET=/path/to/target     # routing only
+make benchmark                       # detectors vs 8 known-vuln fixtures: recall/precision scoreboard
 
 # Target selection from harpe-scout (the team's ~1225-program aggregator):
 make harpe-refresh                   # login -> scrape -> evaluate -> flag NEW targets
@@ -51,8 +52,10 @@ make differential TARGET=... OUT=... REFERENCE="cmd-a" CANDIDATE="cmd-b"
 
 # The hunt loop stages, individually:
 make lead       TARGET=...          # scope assessment + highest-value target selection
-make blindspot  TARGET=...          # AI & developer blindspot code-shape scan (14 patterns)
+make fingerprint TARGET=...         # pre-hunt value-flow map (--selftest checks rule precision)
+make blindspot  TARGET=...          # AI & developer blindspot code-shape scan (22 checks)
 make reiterate ENGAGEMENT=...       # ruthless-reiteration dispatch runbook
+make opplan-status ENGAGEMENT=...   # objective DAG: ready frontier + tested coverage
 make harpe-scout-list               # list targets from harpe-scout.pxxl.pro
 make knowledge                      # distilled offsec knowledge base
 
@@ -85,12 +88,15 @@ NO_SIGNAL until re-checked against the source, exactly like any engine.
 
 | Stage | Output |
 |---|---|
+| fingerprint | `fingerprint.json` — value IN/OUT map, guard+CEI analysis, exploit paths attributed to `file:line` (unguarded-source, cei-violation, share-inflation, oracle-unfreshed, weak-entropy) |
 | scope | `scope.json` — the target's own SECURITY/bounty docs + in-scope addresses |
 | route | stack + engine plan (`plan.json`) |
 | select | `targets.json` — top-12 value targets scored (write paths, boundary math, cross-contract state) |
-| blindspot | `blindspots/blindspots.json` — 14 AI/dev blindspot code-shape hits |
+| blindspot | `blindspots/blindspots.json` — 22 AI/dev blindspot code-shape checks (16 grep + 6 structural, comments stripped) |
 | hypotheses | `hypotheses.json` — knowledge classes pre-loaded as falsifiable hypotheses |
-| reiterate | `reiterate-runbook.json` — dispatches for offsec-recon/refuter/poc |
+| reiterate | `reiterate-runbook.json` — dispatches tagged `origin=surface\|pattern\|valueflow\|differential\|proofread`, each linked to an objective |
+| opplan | `opplan.json` — objective DAG: ready-leaf dispatch, typed outcome + evidence, blocked ≠ coverage |
+| crossref / proofread / abstraction | `leads.json`, `proofread-hypotheses.json`, `abstraction.json` — differential oracles, self-critique, bug-class co-occurrence |
 | ledger | `ledger.jsonl` — append-only claim store (PoC-gated, non-author review) |
 | surface | target inventory (`surface.json`) |
 | zen | 12 Solidity audit bundles (Solidity only) |
@@ -102,6 +108,12 @@ NO_SIGNAL until re-checked against the source, exactly like any engine.
 mechanical: it leaves a file behind and never claims a finding by itself.
 The PoC gate is enforced by `ledger.py`: `CONFIRMED`/`REPRODUCIBLE` require a
 `--poc` path that exists under `/tmp/opencode`.
+
+`make benchmark` is the scoreboard: 8 known-vuln Buggy/Fixed fixture pairs,
+per-detector recall/precision, union coverage (currently 8/8). It runs
+`fingerprint --selftest` first — 17 precision assertions that lock the
+false-positive classes a fixture pair cannot express (deadline checks,
+blockhash integrity checks, comments that would otherwise satisfy a guard).
 
 ## Integrated tools
 104 tools surveyed (2026-12-26); the best 11 integrated into `tools/`, renamed.
@@ -143,9 +155,16 @@ pipeline/
     audit.py             the pipeline entry point (all subcommands)
     hunt.py              OFFSEC_MODE loop orchestrator
     lead_agent.py        scope assessment + value-target selection
-    blindspot_detector.py  14 AI/dev blindspot code-shape patterns
-    reiterate.py         ruthless-reiteration dispatch runbook
+    fingerprint.py       pre-hunt value-flow map + exploit paths (selftest = precision lock)
+    blindspot_detector.py  22 AI/dev blindspot code-shape checks (16 grep + 6 structural)
+    reiterate.py         ruthless-reiteration dispatch runbook (origin-tagged, objective-linked)
+    opplan.py            objective DAG: ready-leaf dispatch, evidence-gated completion
+    crossref.py          NO_SIGNAL harvest -> differential leads
+    proofread.py         self-critique pass over prior conclusions
+    abstraction.py       leads -> bug classes, co-occurrence = escalation heat
+    dashboard.py         live hunt graph (http://127.0.0.1:8777)
     ledger.py            claim store (PoC-gated, non-author review)
+    benchmark.py         known-vuln fixture scoreboard (recall/precision/union)
     harpe_scout.py       target selection from harpe-scout.pxxl.pro
     route.py             stack detection + engine routing
     pashov_bundles.py    12 Solidity audit bundles (Solidity only)
@@ -157,8 +176,9 @@ pipeline/
     defihacklabs.md      955 incidents → 17 root-cause classes
     audit-findings.md    23,625 findings → 12 root-cause classes
     blindspot-patterns.md  14 AI/dev blindspot patterns
+  benchmark/fixtures/  8 known-vuln Buggy/Fixed pairs (ground truth for the scoreboard)
 engagements/         your engagements (gitignored)
-Makefile             hunt / run / lead / blindspot / reiterate / harpe-scout / knowledge / plan / formal / differential / package
+Makefile             hunt / run / fingerprint / benchmark / lead / blindspot / reiterate / opplan / harpe-scout / knowledge / plan / formal / differential / dashboard / package
 toolchain.json       engine locations, pipeline commands, knowledge base, PoC dir
 ```
 

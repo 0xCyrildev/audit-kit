@@ -120,6 +120,8 @@ def cmd_add(args) -> int:
         entry["impact"] = args.impact
     if args.observation:
         entry["observation"] = args.observation
+    if args.objective:
+        entry["objective"] = args.objective
     _append(args.target, entry)
     print(f"added {args.id} [{args.state}] to {args.target}/ledger.jsonl")
     return 0
@@ -242,6 +244,8 @@ def main(argv=None):
     p.add_argument("--impact", default=None)
     p.add_argument("--observation", default=None)
     p.add_argument("--poc", default=None)
+    p.add_argument("--objective", default=None,
+                   help="OPPLAN objective id this claim serves")
     p.set_defaults(func=cmd_add)
 
     p = sub.add_parser("note")

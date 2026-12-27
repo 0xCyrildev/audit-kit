@@ -10,17 +10,29 @@ measured delta, or where a guard is missing on a source.
 This produces, per target:
   1. STACK FINGERPRINT   language, framework, architecture (proxy/upgradeable,
                          token standard, DeFi protocol type, oracle dependence)
-  2. VALUE FLOWS         sinks (value IN: deposit/mint/transferFrom-in/payable/
-                         receive/fund/stake), sources (value OUT: withdraw/burn/
-                         claim/redeem/transfer-out/call{value}), and the
-                         accounting state that tracks them
-  3. GUARD MAP           which sources are access-controlled / checked / bounded
-  4. EXPLOIT PATHS       candidate paths where a source is reachable without a
-                         matching sink or check, or accounting is parameter-fed
+  2. VALUE FLOWS         sinks (value IN), sources (value OUT), accounting state
+  3. GUARD MAP           which sources are access-controlled / checked / bounded,
+                         and which are protected only by call ordering (CEI)
+  4. EXPLOIT PATHS       candidate paths, each ATTRIBUTED to a file:line so the
+                         hunter can open the exact spot:
+                           unguarded-source    value-OUT with no gate at all
+                           cei-violation       external value call before the
+                                               state it should have written first
+                           share-inflation     shares minted from a parameter with
+                                               no dust/dead-shares/zero-shares gate
+                           oracle-unfreshed    round data read with no staleness,
+                                               round-completeness or positivity check
+                           weak-entropy        an outcome decided by block.timestamp
+                                               / prevrandao / blockhash
+                           source-sink-imbalance, accounting-manipulation (file-level)
 
 These become pre-hunt hypotheses: the fingerprint tells the hunter WHERE the
 value is and WHERE it can leak, so the blindspot/crossref/proofread passes have
 a map to work from.
+
+Accuracy contract: a path is emitted only when the discriminating evidence is
+absent — the fixed variant of every benchmark fixture must stay unflagged
+(benchmark/fixtures, `make benchmark`).
 
 Usage:
     python3 bin/fingerprint.py <target-dir> [--engagement <dir>] [--json out.json]
@@ -28,7 +40,9 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
+import os
 import re
 import sys
 from collections import defaultdict
@@ -39,123 +53,292 @@ SKIP_DIRS = {"deprecated", "_vendor", "vendor", "mocks", "mock", "test", "tests"
              "lib", "node_modules", "broadcast"}
 EXTENSIONS = {".sol", ".rs", ".move"}
 
-# --- value sinks: where money/tokens ENTER ---
-SINK_PATTERNS = [
-    (r"function\s+\w*[Dd]eposit\w*\s*\(", "deposit"),
-    (r"function\s+\w*[Mm]int\w*\s*\(", "mint"),
-    (r"function\s+\w*[Ff]und\w*\s*\(", "fund"),
-    (r"function\s+\w*[Ss take]+\w*\s*\(", "stake"),
-    (r"function\s+receive\s*\(\s*\)\s*(external\s*)?(payable)?", "receive()"),
-    (r"function\s+\w*[Pp]ayable\s*\(", "payable-fn"),
-    (r"\)\s*external\s+payable", "external-payable"),
-    (r"transferFrom\s*\(", "transferFrom-in"),
-    (r"function\s+\w*[Ss]take\w*\s*\(", "stake"),
-]
-# --- value sources: where money/tokens LEAVE ---
-SOURCE_PATTERNS = [
-    (r"function\s+\w*[Ww]ithdraw\w*\s*\(", "withdraw"),
-    (r"function\s+\w*[Bb]urn\w*\s*\(", "burn"),
-    (r"function\s+\w*[Cc]laim\w*\s*\(", "claim"),
-    (r"function\s+\w*[Rr]edeem\w*\s*\(", "redeem"),
-    (r"function\s+\w*[Pp]ayout\w*\s*\(", "payout"),
-    (r"function\s+\w*[Ee]xit\w*\s*\(", "exit"),
-    (r"function\s+\w*[Ss]ettle\w*\s*\(", "settle"),
-    (r"\.call\{\s*value", "call{value}"),
-    (r"safeTransfer\s*\(|\.transfer\s*\(", "transfer-out"),
-    (r"_sendValue|sendValue|_sendETH", "send-value"),
-]
+# Value sinks (IN) and sources (OUT) are classified from the parsed function
+# definition — name rules + mods in SINK_NAME_RULES / SOURCE_NAME_RULES below —
+# with three call-site shapes (CALLSITE_* ) still read from the text. The old
+# SINK_PATTERNS / SOURCE_PATTERNS tables were ~28 full-text regex passes per
+# file and duplicated each other (two `stake` rules); one definition parse
+# replaces them all.
+
 # --- accounting: state that tracks value ---
 ACCOUNTING_PATTERNS = [
-    (r"mapping\(address\s*=>\s*uint\w*\)\s*(private\s+)?(public\s+)?\w*[Bb]alance", "balance-mapping"),
-    (r"mapping\(address\s*=>\s*uint\w*\)\s*\w*[Ss]hares", "shares-mapping"),
-    (r"\btotalSupply\b|\btotalShares\b|\btotalPooledEther\b|\btotalAssets\b", "total-supply"),
-    (r"\blockedEther\w*|\bstagedBalance\b|\bpendingEther\b", "locked/staged-ether"),
-    (r"\buint\w*\s+(public\s+)?\w*[Bb]alance\b", "balance-var"),
+    (re.compile(r"mapping\(address\s*=>\s*uint\w*\)\s*(private\s+)?(public\s+)?\w*[Bb]alance"),
+     "balance-mapping"),
+    (re.compile(r"mapping\(address\s*=>\s*uint\w*\)\s*\w*[Ss]hares"), "shares-mapping"),
+    (re.compile(r"\btotalSupply\b|\btotalShares\b|\btotalPooledEther\b|\btotalAssets\b"),
+     "total-supply"),
+    (re.compile(r"\blockedEther\w*|\bstagedBalance\b|\bpendingEther\b"), "locked/staged-ether"),
+    (re.compile(r"\buint\w*\s+(public\s+)?\w*[Bb]alance\b"), "balance-var"),
 ]
 # --- guards ---
 GUARD_PATTERNS = [
-    (r"onlyOwner|onlyRole|onlyAdmin|onlyOperator|_checkRole|auth\b", "access-control"),
-    (r"nonReentrant|ReentrancyGuard|_lock\b|whenNotLocked", "reentrancy-guard"),
-    (r"require\(|revert\s|if\s*\(", "checks"),
-    (r"whenResumed|whenNotPaused|_checkResumed|whenDepositsNotPaused", "pause-gate"),
-    (r"_isReportFresh|freshReport|REPORT_FRESHNESS|latestReportTimestamp", "freshness-gate"),
+    (re.compile(r"onlyOwner|onlyRole|onlyAdmin|onlyOperator|_checkRole|auth\b"),
+     "access-control"),
+    (re.compile(r"nonReentrant|ReentrancyGuard|_lock\b|whenNotLocked"), "reentrancy-guard"),
+    (re.compile(r"require\(|revert\s|if\s*\("), "checks"),
+    (re.compile(r"whenResumed|whenNotPaused|_checkResumed|whenDepositsNotPaused"), "pause-gate"),
+    (re.compile(r"_isReportFresh|freshReport|REPORT_FRESHNESS|latestReportTimestamp"),
+     "freshness-gate"),
 ]
 
 STACK_MARKERS = [
-    (r"pragma solidity\s+(\S+)", "solidity"),
-    (r"import.*@openzeppelin|oz\.|openzeppelin", "openzeppelin"),
-    (r"import.*forge-std|import.*forge/std|Test\s+is", "foundry"),
-    (r"import.*@pancakeswap|@uniswap|@aave|@liquity|@morpho", "defi-protocol-deps"),
-    (r"Ownable|AccessControl", "access-control-lib"),
-    (r"UUPSUpgradeable|Initializable|Upgradeable|proxy", "upgradeable/proxy"),
-    (r"ERC20|IERC20", "erc20"),
-    (r"ERC721|IERC721", "erc721"),
-    (r"delegatecall", "delegatecall"),
-    (r"assembly\s*\{", "inline-assembly"),
-    (r"SafeERC20|safeTransfer", "safe-erc20"),
-    (r"CREATE2|create2|clone|Clones", "minimal-proxy/clone"),
+    (re.compile(r"pragma solidity\s+(\S+)"), "solidity"),
+    (re.compile(r"import.*@openzeppelin|oz\.|openzeppelin"), "openzeppelin"),
+    (re.compile(r"import.*forge-std|import.*forge/std|Test\s+is"), "foundry"),
+    (re.compile(r"import.*@pancakeswap|@uniswap|@aave|@liquity|@morpho"), "defi-protocol-deps"),
+    (re.compile(r"Ownable|AccessControl"), "access-control-lib"),
+    (re.compile(r"UUPSUpgradeable|Initializable|Upgradeable|proxy"), "upgradeable/proxy"),
+    (re.compile(r"ERC20|IERC20"), "erc20"),
+    (re.compile(r"ERC721|IERC721"), "erc721"),
+    (re.compile(r"delegatecall"), "delegatecall"),
+    (re.compile(r"assembly\s*\{"), "inline-assembly"),
+    (re.compile(r"SafeERC20|safeTransfer"), "safe-erc20"),
+    (re.compile(r"CREATE2|create2|clone|Clones"), "minimal-proxy/clone"),
 ]
+
+# value-moving names for per-function analysis. OUT names feed unguarded_sources
+# (value can LEAVE ungated); IN names are analysed only for share-inflation shape
+# — a permissionless deposit is normal, so an unguarded deposit is not a lead.
+VALUE_OUT_RE = re.compile(
+    r"withdraw|burn|claim|redeem|payout|exit|settle|send|transfer|execute|repay|"
+    r"borrow|unstake|unwrap|swap|sweep|skim|harvest|distribute|relay|liquidate|"
+    r"seize|slash|refund|reward|kick", re.I)
+VALUE_IN_RE = re.compile(r"deposit|mint|stake|addliquidity|join|fund|supply|lend", re.I)
+
+
+def _value_moving(name: str) -> bool:
+    """Body worth extracting: the function can move value in either direction."""
+    return bool(VALUE_OUT_RE.search(name) or VALUE_IN_RE.search(name))
+
+# external value-call shapes (the "interaction" half of CEI)
+EXT_VALUE_CALL_RE = re.compile(r"\.call\{\s*value|\.transfer\s*\(|\.send\s*\(|"
+                               r"safeTransferETH|sendValue")
+# first state write in a body (the "effects" half) — mapping element write,
+# compound assign, or zeroing
+STATE_WRITE_RE = re.compile(r"\]\s*(\+=|-=|=)|\b\w+\s*=\s*0\b")
+
+# oracle reads and the tokens that prove the read was validated
+ORACLE_READ_RE = re.compile(r"latestRoundData|latestAnswer|getRoundData|"
+                            r"latestRound\b|consult\s*\(", re.I)
+ORACLE_CHECK_RE = re.compile(r"updatedAt|answeredInRound|staleness|STALE|maxAge|"
+                             r"freshness|FRESH|roundId|price\s*>\s*0|"
+                             r"block\.timestamp\s*-", re.I)
+
+# randomness sources that must never decide an outcome
+WEAK_ENTROPY_RE = re.compile(r"block\.prevrandao|blockhash\s*\(|\bdifficulty\b")
+# block.timestamp in a branch/decision that is NOT an inequality (deadline) test
+# (timestamp decisions are judged per-statement in _weak_entropy — a single
+# file-level regex cannot tell a deadline check from a grind, and got both
+# wrong on real code)
+
+# share-inflation shape: shares credited from a parameter via a division
+SHARES_WRITE_RE = re.compile(r"\b\w*[Ss]hares?\s*\[[^\]]+\]\s*(\+=|-=|=)|"
+                             r"\b\w*[Ss]hares?\s*\+=|minted\s*\+=")
+DIVISION_RE = re.compile(r"/\s*(address\(this\)\.balance|totalShares|totalAssets|"
+                         r"totalSupply|\w*[Bb]alance|\w*[Tt]otal)")
+SHARES_GATE_RE = re.compile(r"DEAD|dead|dust|DUST|MIN_|minShares|minted\s*>\s*0|"
+                            r"shares\s*>\s*0|require\s*\(\s*\w+\s*>\s*0", re.I)
+
+
+# Conservative substring prefilters. A regex that cannot match must not be
+# allowed to walk the whole file: the three "lead" scans alone cost ~0.4ms/KB
+# and are absent from most files. Every needle set is a SUPERSET trigger —
+# if the regex could match, its literal must be present — so a prefilter hit
+# only ever costs a scan it was going to pay for anyway.
+STACK_NEEDLES = (
+    "pragma", "openzeppelin", "oz.", "forge-std", "forge/std", "Test",
+    "Ownable", "AccessControl", "Upgradeable", "Initializable", "proxy",
+    "ERC20", "ERC721", "delegatecall", "assembly", "SafeERC20", "safeTransfer",
+    "CREATE2", "create2", "clone", "@uniswap", "@aave", "@pancakeswap",
+    "@liquity", "@morpho",
+)
+ACCT_NEEDLES = (
+    "mapping", "totalSupply", "totalShares", "totalPooledEther", "totalAssets",
+    "lockedEther", "stagedBalance", "pendingEther", "balance", "Balance",
+)
+GUARD_NEEDLES = (
+    "only", "auth", "nonReentrant", "ReentrancyGuard", "_lock", "when",
+    "require", "revert", "if(", "if ", "_isReportFresh", "freshReport",
+    "REPORT_FRESHNESS", "latestReportTimestamp",
+)
+CALL_NEEDLES = ("transferFrom", ".call{", "safeTransfer", ".transfer",
+                "_sendValue", "sendValue", "_sendETH")
+ORACLE_NEEDLES = ("latestRoundData", "latestAnswer", "getRoundData",
+                  "latestRound", "consult")
+ENTROPY_NEEDLES = ("block.prevrandao", "blockhash", "difficulty")
+TS_NEEDLES = ("block.timestamp",)
+
+
+def _any_in(text: str, needles) -> bool:
+    return any(n in text for n in needles)
 
 
 def _iter_source(root: Path):
-    for path in root.rglob("*"):
-        if path.is_dir():
-            continue
-        if any(part in SKIP_DIRS or part.startswith("test") for part in path.relative_to(root).parts):
-            continue
-        if path.suffix not in EXTENSIONS:
-            continue
-        yield path
+    """Yield (path, rel) for source files, pruning skip dirs AT WALK TIME.
+
+    The old form rglob'd the whole tree — descending into lib/, node_modules/,
+    test/ — and filtered afterwards, then called relative_to() a second time
+    in the caller. One walk, one relative path, subtrees never entered.
+    """
+    exts = tuple(EXTENSIONS)
+    root_s = str(root)
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames
+                       if d not in SKIP_DIRS and not d.startswith("test")]
+        for fn in filenames:
+            if fn.startswith("test") or not fn.endswith(exts):
+                continue
+            full = dirpath + "/" + fn
+            yield Path(full), full[len(root_s) + 1:]
 
 
-def fingerprint_stack(root: Path) -> dict:
-    markers = defaultdict(list)
-    solidity_versions = set()
-    nfiles = 0
-    for path in _iter_source(root):
-        nfiles += 1
-        try:
-            text = path.read_text(errors="replace")
-        except OSError:
+def _line_index(text: str) -> list:
+    """Offsets of every newline — O(log n) line lookups instead of O(n) count."""
+    return [m.start() for m in re.finditer("\n", text)]
+
+
+def _strip_comments(text: str) -> str:
+    """Blank out comments IN PLACE (length- and newline-preserving).
+
+    A comment must never satisfy a check: the oracle fixture's Buggy.sol
+    literally says `// no updatedAt / answeredInRound check`, and that text
+    made the freshness regex match — the comment suppressed the hit. We were
+    fooled by a code comment once before (see decepticon-lessons.md), so all
+    analysis runs on stripped text. Offsets and line numbers are unchanged
+    because every comment character becomes a space (newlines kept), and
+    string literals are matched first so `//` inside a URL does not eat the
+    line. One compiled pass — the per-character version cost more than the
+    two full-tree reads it replaced. Files with no comment markers skip it.
+    """
+    if "//" not in text and "/*" not in text:
+        return text
+
+    def repl(m: re.Match) -> str:
+        s = m.group(0)
+        if s[0] == "/":                       # a comment: blank it, keep newlines
+            return _NONLINE_RE.sub(" ", s)
+        return s                             # string literal: byte-for-byte
+    return _STRIP_RE.sub(repl, text)
+
+
+_STRIP_RE = re.compile(r'//[^\n]*|/\*[\s\S]*?(?:\*/|$)|"(?:\\.|[^"\\])*"')
+_NONLINE_RE = re.compile(r"[^\n]")
+_PAREN_RE = re.compile(r"[()]")
+_BRACE_RE = re.compile(r"[{}]")
+_HEADER_RE = re.compile(r"[^{;]*\{")
+
+# sink/source classification by FUNCTION NAME + mods — one parse of the
+# definition instead of ~28 full-text regex passes per file. Two combined
+# alternations (one finditer per function) replace 32 per-function searches;
+# a name can match several categories (`withdrawAndClaim`), which finditer
+# preserves. Call-site shapes (transferFrom, call{value, .transfer) still
+# need the text.
+SINK_NAME_RE = re.compile(
+    r"(deposit|mint|fund|stake|join|addliquidity|payable)", re.I)
+SINK_NAME_MAP = {
+    "deposit": "deposit", "mint": "mint", "fund": "fund", "stake": "stake",
+    "join": "join", "addliquidity": "add-liquidity", "payable": "payable-fn",
+}
+SOURCE_NAME_RE = re.compile(
+    r"(withdraw|burn|claim|redeem|payout|exit|settle|sweep|skim|harvest|"
+    r"distribute|relay|liquidat|seize|slash|refund)", re.I)
+SOURCE_NAME_MAP = {
+    "withdraw": "withdraw", "burn": "burn", "claim": "claim",
+    "redeem": "redeem", "payout": "payout", "exit": "exit",
+    "settle": "settle", "sweep": "sweep", "skim": "skim",
+    "harvest": "harvest", "distribute": "distribute", "relay": "relay",
+    "liquidat": "liquidate", "seize": "seize", "slash": "slash",
+    "refund": "refund",
+}
+# call-site value shapes (text-level)
+CALLSITE_SINK_RES = [(re.compile(r"transferFrom\s*\("), "transferFrom-in")]
+CALLSITE_SOURCE_RES = [
+    (re.compile(r"\.call\{\s*value"), "call{value}"),
+    (re.compile(r"safeTransfer\s*\(|\.transfer\s*\("), "transfer-out"),
+    (re.compile(r"_sendValue|sendValue|_sendETH"), "send-value"),
+]
+
+
+def _ln(newlines: list, pos: int) -> int:
+    return bisect.bisect_right(newlines, pos) + 1
+
+
+def _iter_functions(text: str, want_body=None):
+    """Yield (name, args, mods, body, start_offset) for every function DEFINITION.
+
+    Header scanning is delimiter-only (compiled finditer over `()`/`{}`, so the
+    C engine does the walking and the Python loop only sees delimiters), and the
+    common case — no nested parens in the argument list — jumps straight to the
+    first `)`. `body` is None when the caller did not ask for it (the name/mods
+    are enough to classify sinks and sources) or when the function is an
+    interface declaration with no body.
+    """
+    for m in re.finditer(r"\bfunction\s+(\w+)\s*\(", text):
+        name = m.group(1)
+        i = m.end()          # just after '('
+        # fast path: no '(' between here and the first ')' => args are flat
+        close = text.find(")", i)
+        nested = text.find("(", i)
+        if close != -1 and (nested == -1 or close < nested):
+            args = text[i:close]
+            j = close + 1
+        else:                # function-typed params / nested expressions
+            depth, j = 1, i
+            for pm in _PAREN_RE.finditer(text, i):
+                if pm.group() == "(":
+                    depth += 1
+                else:
+                    depth -= 1
+                    if depth == 0:
+                        j = pm.end()
+                        break
+            else:
+                continue
+            args = text[i:j - 1]
+        # header: everything up to the body's '{', or a ';' => declaration only
+        hm = _HEADER_RE.match(text, j)
+        if not hm:
             continue
-        for pat, name in STACK_MARKERS:
-            for m in re.finditer(pat, text):
-                if name == "solidity":
-                    v = re.search(r"(\d+\.\d+\.\d+)", m.group(1))
-                    solidity_versions.add(v.group(1) if v else m.group(1))
-                elif len(markers[name]) < 3:
-                    markers[name].append(str(path.relative_to(root)))
-    return {
-        "source_files": nfiles,
-        "solidity_versions": sorted(solidity_versions),
-        "markers": dict(markers),
-        "upgradeable": bool(markers.get("upgradeable/proxy")),
-        "uses_delegatecall": bool(markers.get("delegatecall")),
-        "token_standards": [s for s in ("erc20", "erc721") if markers.get(s)],
-    }
+        mods = text[j:hm.start() + hm.group(0).rfind("{")]
+        body_start = hm.end() - 1
+        body = None
+        if want_body is None or want_body(name):
+            depth = 0
+            for bm in _BRACE_RE.finditer(text, body_start):
+                if bm.group() == "{":
+                    depth += 1
+                else:
+                    depth -= 1
+                    if depth == 0:
+                        body = text[body_start:bm.end()]
+                        break
+        yield name, args, mods, body, m.start()
 
 
 def _has_guard(mods: str, body: str) -> bool:
     """Guard evidence for a value-moving function.
 
     Signature modifiers are the strongest evidence; body-level checks count too
-    when they bind the CALLER correctly (msg.sender, not tx.origin), pin an
-    authority (owner/impl/admin/role), or enforce a caller-supplied floor
+    when they bind the CALLER correctly (msg.sender / _msgSender, not tx.origin),
+    pin an authority (owner/impl/admin/role), or enforce a caller-supplied floor
     (minOut / dust / dead-shares). A require on tx.origin is deliberately NOT
     guard evidence — that is the phishing hole itself.
     """
     if re.search(r"onlyOwner|onlyRole|onlyAdmin|onlyOperator|onlyExecutor|"
+                 r"onlyGovernance|onlyKeeper|onlyStrategist|onlyGuardian|"
                  r"nonReentrant|whenResumed|whenNotPaused|_checkResumed|"
-                 r"whenDepositsNotPaused|_auth|only\w+", mods):
+                 r"whenDepositsNotPaused|_auth|_checkRole|_authorize|_requireRole|"
+                 r"only\w+", mods):
         return True
     if not re.search(r"\brequire\s*\(|\brevert\b|\bif\s*\(", body):
         return False
-    if re.search(r"(require|if)\s*\([^)]*msg\.sender", body, re.I):
+    if re.search(r"(require|if|requireNot)\s*\([^)]*(msg\.sender|_msgSender\s*\()",
+                 body, re.I):
         return True
     if "tx.origin" in body:
         return False   # tx.origin auth is the bug, not the guard
     if re.search(r"(require|if)\s*\([^)]*\b(owner|impl|admin|role|governor|"
-                 r"guardian|master|controller)\b", body, re.I):
+                 r"guardian|master|controller|strategy|vault)\b", body, re.I):
         return True
     if re.search(r"(require|if)\s*\([^)]*(\bmin\b|minOut|minAmount|MIN_|"
                  r"DEAD|dead|dust)", body):
@@ -163,107 +346,328 @@ def _has_guard(mods: str, body: str) -> bool:
     return False
 
 
-def map_value_flows(root: Path) -> dict:
-    """Find sinks, sources, accounting, and guards across the target."""
-    sinks = defaultdict(list)    # pattern-name -> [file:line]
+def _cei_state(body: str) -> str:
+    """Interaction-vs-effects ordering for a body that sends value.
+
+    Returns "violated" (external value call precedes the first state write),
+    "satisfied" (effects written first), or "n/a" (no value call / no write).
+    Ordering is a control: a CEI-satisfied function is not an unguarded source,
+    and a violated one is its own exploit path.
+    """
+    call = EXT_VALUE_CALL_RE.search(body)
+    if not call:
+        return "n/a"
+    write = STATE_WRITE_RE.search(body)
+    if not write:
+        return "n/a"
+    return "violated" if call.start() < write.start() else "satisfied"
+
+
+def _share_inflation(body: str) -> bool:
+    """Shares credited from a caller parameter through a division, ungated."""
+    if not (SHARES_WRITE_RE.search(body) and DIVISION_RE.search(body)):
+        return False
+    return not SHARES_GATE_RE.search(body)
+
+
+def _oracle_unfreshed(body: str) -> bool:
+    return bool(ORACLE_READ_RE.search(body)) and not ORACLE_CHECK_RE.search(body)
+
+
+def _statement_bounds(body: str, pos: int) -> tuple:
+    """[start, end) of the statement containing pos (delimited by ; { })."""
+    s = -1
+    for c in ";{}":
+        p = body.rfind(c, 0, pos)
+        if p > s:
+            s = p
+    e = len(body)
+    for c in ";{}":
+        p = body.find(c, pos)
+        if p != -1 and p < e:
+            e = p
+    return s + 1, e
+
+
+_ENTROPY_ARITH_RE = re.compile(r"[%*/]")
+_TS_BRANCH_RE = re.compile(r"\bif\s*\(|\?")
+_TS_OCCURRENCE_RE = re.compile(r"block\.timestamp")
+_DEADLINE_OPS_RE = re.compile(r"[<>]")
+
+
+def _weak_entropy(body: str) -> bool:
+    """Does this body decide an outcome from unmanipulable-poor entropy?
+
+    Precision-first: two false-positive classes were found on real code and
+    are excluded deliberately.
+
+      blockhash/prevrandao/difficulty only count when they are REDUCED by
+      arithmetic (the grind shape). A bare comparison is an integrity check —
+      Lido's DepositSecurityModule does `blockhash(blockNumber) != blockHash`
+      to REJECT a bad block, which is the opposite of using it as a seed.
+
+      block.timestamp only counts inside a branch (if / ternary) whose
+      statement has no < or > — a deadline or range check (`if (block.timestamp
+      >= EXPIRE_SINCE) revert`) is legitimate time handling, not an outcome.
+      A timestamp merely stored or passed as an argument decides nothing.
+
+    The benchmark's Buggy fixture (`if (block.timestamp % 7 == 0) winner = ...`)
+    still trips both halves; its Fixed commit-reveal does not.
+    """
+    for m in WEAK_ENTROPY_RE.finditer(body):
+        s, e = _statement_bounds(body, m.start())
+        if _ENTROPY_ARITH_RE.search(body[s:e]):
+            return True
+    for m in _TS_OCCURRENCE_RE.finditer(body):
+        s, e = _statement_bounds(body, m.start())
+        stmt = body[s:e]
+        if _DEADLINE_OPS_RE.search(stmt):
+            continue                      # deadline / range check
+        if not _TS_BRANCH_RE.search(stmt):
+            continue                      # stored or cast: decides nothing
+        before = body[s:m.start()].rstrip()
+        if not re.search(r"\bif\s*\($", before):
+            # `if (block.timestamp ...` is the decision itself — the '(' is the
+            # branch's own paren. Any OTHER '(' means the timestamp is an
+            # argument to a call or cast (`f(block.timestamp)`, `uint64(...)`)
+            # and decides nothing.
+            pm = re.search(r"(\S)$", before)
+            if pm and pm.group(1) == "(":
+                continue
+        return True
+    return False
+
+
+def scan_target(root: Path) -> tuple[dict, dict]:
+    """One pass over the tree: stack fingerprint + value flows together.
+
+    The old shape read every file twice (once for stack markers, once for
+    flows) and computed line numbers with text.count() per match — O(n) per
+    match, O(n*m) per file. Both are gone: one read, one newline index,
+    bisect for every lookup.
+    """
+    markers = defaultdict(list)
+    solidity_versions = set()
+    nfiles = 0
+
+    sinks = defaultdict(list)
     sources = defaultdict(list)
     accounting = defaultdict(list)
     guards = defaultdict(list)
-    # per-function guard analysis: for each source function, what guards wrap it?
-    source_functions = []
+    source_functions = []      # value-OUT candidates with guard/CEI evidence
+    in_functions = []          # value-IN candidates (share-inflation shape)
+    path_candidates = []       # file-attributed exploit-path evidence
 
-    for path in _iter_source(root):
+    for path, rel in _iter_source(root):
         try:
             text = path.read_text(errors="replace")
         except OSError:
             continue
-        rel = str(path.relative_to(root))
-        lines = text.splitlines()
+        nfiles += 1
+        # analysis runs on comment-stripped text: a comment is data, never
+        # evidence (it can neither create a hit nor satisfy a guard check)
+        text = _strip_comments(text)
+        newlines = _line_index(text)
 
-        for pat, name in SINK_PATTERNS:
-            for m in re.finditer(pat, text):
-                ln = text.count("\n", 0, m.start()) + 1
-                if len(sinks[name]) < 8:
-                    sinks[name].append(f"{rel}:{ln}")
-        for pat, name in SOURCE_PATTERNS:
-            for m in re.finditer(pat, text):
-                ln = text.count("\n", 0, m.start()) + 1
-                if len(sources[name]) < 8:
-                    sources[name].append(f"{rel}:{ln}")
-        # parse function DEFINITIONS for guard analysis (value sources) — accurate,
-        # unlike walking back from a call site which grabs the wrong function
-        for fm in re.finditer(r"function\s+(\w+)\s*\(([^)]*)\)\s*([^{;]*)\{", text):
-            fname, fargs, fmods = fm.group(1), fm.group(2), fm.group(3)
-            # only value-moving function names
-            if not re.search(r"(withdraw|burn|claim|redeem|payout|exit|settle|send|"
-                             r"transfer|execute|repay|borrow|unstake|unwrap|swap)",
-                             fname, re.I):
+        # --- stack markers ---
+        if _any_in(text, STACK_NEEDLES):
+            for pat, name in STACK_MARKERS:
+                if name == "solidity":
+                    for m in pat.finditer(text):
+                        v = re.search(r"(\d+\.\d+\.\d+)", m.group(1))
+                        solidity_versions.add(v.group(1) if v else m.group(1))
+                elif len(markers[name]) < 3:
+                    if pat.search(text):
+                        markers[name].append(rel)
+
+        # --- call-site value shapes + text-level accounting/guards ---
+        if _any_in(text, CALL_NEEDLES):
+            for pat, name in CALLSITE_SINK_RES:
+                for m in pat.finditer(text):
+                    if len(sinks[name]) < 8:
+                        sinks[name].append(f"{rel}:{_ln(newlines, m.start())}")
+            for pat, name in CALLSITE_SOURCE_RES:
+                for m in pat.finditer(text):
+                    if len(sources[name]) < 8:
+                        sources[name].append(f"{rel}:{_ln(newlines, m.start())}")
+        if _any_in(text, ACCT_NEEDLES):
+            for pat, name in ACCOUNTING_PATTERNS:
+                for m in pat.finditer(text):
+                    if len(accounting[name]) < 8:
+                        accounting[name].append(f"{rel}:{_ln(newlines, m.start())}")
+        if _any_in(text, GUARD_NEEDLES):
+            for pat, name in GUARD_PATTERNS:
+                for m in pat.finditer(text):
+                    if len(guards[name]) < 8:
+                        guards[name].append(f"{rel}:{_ln(newlines, m.start())}")
+
+        # Extract a body only when it can produce a lead: the file mentions an
+        # oracle/entropy source (any function may read it), or the function
+        # moves value (guard / CEI / share-inflation analysis). Everything else
+        # is classified by name and mods alone — no body walk. The substring
+        # tests ARE the file-level prefilter: if the literal is absent no body
+        # can match, so the three full-file regex scans disappear entirely and
+        # the per-body rules below decide the actual verdict.
+        has_oracle = _any_in(text, ORACLE_NEEDLES)
+        has_entropy = _any_in(text, ENTROPY_NEEDLES)
+        has_ts = _any_in(text, TS_NEEDLES)
+        want = (lambda _n: True) if (has_oracle or has_entropy or has_ts) \
+            else _value_moving
+
+        # --- per-function analysis ---
+        for fname, fargs, fmods, body, start in _iter_functions(text, want):
+            ln = _ln(newlines, start)
+            loc = f"{rel}:{ln}"
+
+            # classify sinks/sources from the parsed definition (name + mods)
+            for m2 in SINK_NAME_RE.finditer(fname):
+                sname = SINK_NAME_MAP[m2.group(1).lower()]
+                if len(sinks[sname]) < 8:
+                    sinks[sname].append(loc)
+            if fname == "receive" and len(sinks["receive()"]) < 8:
+                sinks["receive()"].append(loc)
+            if len(sinks["external-payable"]) < 8 and re.search(r"\bpayable\b", fmods):
+                sinks["external-payable"].append(loc)
+            for m2 in SOURCE_NAME_RE.finditer(fname):
+                sname = SOURCE_NAME_MAP[m2.group(1).lower()]
+                if len(sources[sname]) < 8:
+                    sources[sname].append(loc)
+
+            if body is None:
                 continue
-            # skip view/pure — they don't move value in state
-            if re.search(r"\b(view|pure)\b", fmods):
+            view = bool(re.search(r"\b(view|pure)\b", fmods))
+
+            # Oracle reads count in ANY function, view or not: a view price()
+            # is exactly what later settles value.
+            if _oracle_unfreshed(body):
+                path_candidates.append({
+                    "path_type": "oracle-unfreshed", "severity_hint": "high",
+                    "file": rel, "line": _ln(newlines, start),
+                    "description": (f"`{fname}` reads round data with no staleness / "
+                                    f"round-completeness / positivity check in its body. "
+                                    f"Any value settled from this price can be settled "
+                                    f"from a stale or invalid round."),
+                    "exploit_question": (f"Who consumes `{fname}` and what stops a stale "
+                                         f"or zero round from settling value?"),
+                })
+
+            if view:
+                continue      # a view function cannot move value or write an outcome
+
+            # Weak entropy counts in ANY state-writing function — an outcome
+            # decided by a timestamp is not limited to value-moving names.
+            if _weak_entropy(body):
+                path_candidates.append({
+                    "path_type": "weak-entropy", "severity_hint": "medium",
+                    "file": rel, "line": _ln(newlines, start),
+                    "description": (f"`{fname}` decides an outcome from block.timestamp / "
+                                    f"prevrandao / blockhash rather than a commit-reveal or "
+                                    f"verifiable source — grindable and influenceable."),
+                    "exploit_question": (f"What does `{fname}`'s outcome unlock, and can an "
+                                         f"actor grind or influence the entropy to win it?"),
+                })
+
+            is_out = bool(VALUE_OUT_RE.search(fname))
+            is_in = bool(VALUE_IN_RE.search(fname))
+            if not (is_out or is_in):
                 continue
-            # grab the function body for body-level guard evidence
-            body = ""
-            start = fm.end() - 1
-            depth, i = 0, start
-            while i < len(text):
-                if text[i] == "{":
-                    depth += 1
-                elif text[i] == "}":
-                    depth -= 1
-                    if depth == 0:
-                        break
-                i += 1
-            body = text[start:i + 1]
-            ln = text.count("\n", 0, fm.start()) + 1
-            has_guard = _has_guard(fmods, body)
-            source_functions.append({
-                "file": rel, "line": ln, "kind": fname,
-                "signature": re.sub(r"\s+", " ", f"function {fname}({fargs}) {fmods}").strip()[:100],
-                "modifiers": fmods.strip()[:80], "guarded": has_guard,
-            })
-        for pat, name in ACCOUNTING_PATTERNS:
-            for m in re.finditer(pat, text):
-                ln = text.count("\n", 0, m.start()) + 1
-                if len(accounting[name]) < 8:
-                    accounting[name].append(f"{rel}:{ln}")
-        for pat, name in GUARD_PATTERNS:
-            for m in re.finditer(pat, text):
-                ln = text.count("\n", 0, m.start()) + 1
-                if len(guards[name]) < 8:
-                    guards[name].append(f"{rel}:{ln}")
 
-    # guard coverage: which value-source functions have NO signature-level guard?
-    unguarded_sources = [sf for sf in source_functions if not sf["guarded"]]
+            if is_out:
+                guard = _has_guard(fmods, body)
+                cei = _cei_state(body)
+                source_functions.append({
+                    "file": rel, "line": _ln(newlines, start), "kind": fname,
+                    "signature": re.sub(r"\s+", " ",
+                                        f"function {fname}({fargs}) {fmods}").strip()[:100],
+                    "modifiers": fmods.strip()[:80],
+                    "guarded": guard or cei == "satisfied",
+                    "controls": ([c for c, on in (("signature-guard", guard),
+                                                  ("cei-ordering", cei == "satisfied"))
+                                  if on]),
+                    "cei": cei,
+                })
+                if cei == "violated":
+                    path_candidates.append({
+                        "path_type": "cei-violation", "severity_hint": "high",
+                        "file": rel, "line": _ln(newlines, start),
+                        "description": (f"`{fname}` sends value before writing the state the "
+                                        f"send should have settled (checks-effects-interactions "
+                                        f"violated). A callee can re-enter on the old state."),
+                        "exploit_question": (f"What does `{fname}` read that a re-entrant call "
+                                             f"can change before the write lands?"),
+                    })
+            if is_in:
+                in_functions.append({
+                    "file": rel, "line": _ln(newlines, start), "kind": fname,
+                    "signature": re.sub(r"\s+", " ",
+                                        f"function {fname}({fargs}) {fmods}").strip()[:100],
+                    "guarded": _has_guard(fmods, body),
+                    "share_inflation": _share_inflation(body),
+                })
+            if is_in and _share_inflation(body):
+                path_candidates.append({
+                    "path_type": "share-inflation", "severity_hint": "high",
+                    "file": rel, "line": _ln(newlines, start),
+                    "description": (f"`{fname}` credits shares from a caller parameter through "
+                                    f"a division, with no dust / dead-shares / zero-shares gate "
+                                    f"in its body — the classic first-deposit inflation shape."),
+                    "exploit_question": (f"Can `{fname}` be made to mint 0 shares for a victim "
+                                         f"(donation/rounding), or mint shares not backed by "
+                                         f"the assets it claims?"),
+                })
 
-    return {
+    stack = {
+        "source_files": nfiles,
+        "solidity_versions": sorted(solidity_versions),
+        "markers": dict(markers),
+        "upgradeable": bool(markers.get("upgradeable/proxy")),
+        "uses_delegatecall": bool(markers.get("delegatecall")),
+        "token_standards": [s for s in ("erc20", "erc721") if markers.get(s)],
+    }
+    flows = {
         "sinks": dict(sinks),
         "sources": dict(sources),
         "accounting": dict(accounting),
         "guards": dict(guards),
         "source_functions": source_functions[:40],
-        "unguarded_sources": unguarded_sources[:25],
+        "unguarded_sources": [sf for sf in source_functions if not sf["guarded"]][:25],
+        "in_functions": in_functions[:40],
+        "path_candidates": path_candidates,
     }
+    return stack, flows
+
+
+def fingerprint_stack(root: Path) -> dict:
+    """Compatibility wrapper — scan_target() does both passes in one read."""
+    return scan_target(root)[0]
+
+
+def map_value_flows(root: Path) -> dict:
+    """Compatibility wrapper — scan_target() does both passes in one read."""
+    return scan_target(root)[1]
 
 
 def trace_exploit_paths(root: Path, flows: dict) -> list:
-    """Candidate exploit paths: value-out reachable without a matching gate,
-    or accounting fed by a parameter rather than a measured delta."""
-    paths = []
-    # 1. unguarded sources = value can leave without an obvious gate
+    """Candidate exploit paths: file-attributed evidence first, then file-level
+    heuristics that cannot name a file (kept, but never counted as attribution)."""
+    paths = list(flows.get("path_candidates", []))
+
+    # unguarded sources = value can leave without an obvious gate or ordering
     for sf in flows.get("unguarded_sources", [])[:12]:
         paths.append({
             "path_type": "unguarded-source",
             "severity_hint": "high",
             "file": sf["file"], "line": sf["line"],
             "description": (f"Value-OUT function `{sf['kind']}` ({sf['signature'][:60]}) has no "
-                            f"access-control/reentrancy/pause modifier in its signature. Trace whether "
-                            f"a check exists in the body or a caller; if not, value leaves ungated."),
+                            f"access-control/reentrancy/pause modifier in its signature and no "
+                            f"provable CEI ordering. Trace whether a check exists in the body "
+                            f"or a caller; if not, value leaves ungated."),
             "exploit_question": (f"Can `{sf['kind']}` be reached by an unintended caller, or with an "
-                                f"amount that exceeds what was deposited? What invariant stops value-out "
-                                f"> value-in here?"),
+                                 f"amount that exceeds what was deposited? What invariant stops "
+                                 f"value-out > value-in here?"),
         })
-    # 2. sinks vs sources imbalance heuristics
+
+    # file-level heuristics (no single file to blame yet)
     n_sink_kinds = len(flows.get("sinks", {}))
     n_source_kinds = len(flows.get("sources", {}))
     if n_source_kinds > n_sink_kinds:
@@ -276,7 +680,6 @@ def trace_exploit_paths(root: Path, flows: dict) -> list:
                             f"matching entry or an invariant."),
             "exploit_question": "For each source, is there a bounded sink or invariant that caps it?",
         })
-    # 3. accounting present => look for parameter-fed accounting
     if flows.get("accounting"):
         paths.append({
             "path_type": "accounting-manipulation",
@@ -293,20 +696,127 @@ def trace_exploit_paths(root: Path, flows: dict) -> list:
     return paths
 
 
+def _selftest() -> int:
+    """Regression lock for the rules the benchmark cannot express.
+
+    The benchmark proves recall on known-vuln fixtures; these assert the
+    PRECISION side — the false-positive classes found on real code (Lido) that
+    a Buggy/Fixed pair does not cover. Each case is a one-line invariant.
+    """
+    cases = []
+
+    def case(name, got, want):
+        cases.append((name, got, want))
+
+    # a comment must never satisfy a check (the oracle fixture's Buggy.sol
+    # literally comments `// no updatedAt / answeredInRound check`)
+    suppressed = ("function price() external view returns (uint256) {"
+                  " (, uint256 p, , , ) = o.latestRoundData(); return p; }"
+                  " // no updatedAt / answeredInRound check")
+    case("comment cannot satisfy oracle check",
+         _oracle_unfreshed(_strip_comments(suppressed)), True)
+    case("validated oracle is not a lead",
+         _oracle_unfreshed(_strip_comments(
+             "function price() view returns (uint256) {"
+             " (, uint256 p, , uint256 u, ) = o.latestRoundData();"
+             " require(u != 0 && block.timestamp - u <= 3600); return p; }")),
+         False)
+
+    # timestamp: deadline is legitimate, grinding is not
+    case("deadline branch is not entropy",
+         _weak_entropy("function f() { if (block.timestamp >= EXP) revert(); }"),
+         False)
+    case("timestamp grind is entropy",
+         _weak_entropy("function f() { if (block.timestamp % 7 == 0) w = s; }"),
+         True)
+    case("stored timestamp decides nothing",
+         _weak_entropy("function f() { x = uint64(block.timestamp); }"),
+         False)
+    case("timestamp as call argument decides nothing",
+         _weak_entropy("function f() { if (a) emit E(uint64(block.timestamp)); }"),
+         False)
+
+    # blockhash: integrity check vs randomness source
+    case("blockhash integrity check is not entropy",
+         _weak_entropy("function f() { if (blockHash == 0 || blockhash(n) != blockHash)"
+                       " revert(); }"),
+         False)
+    case("reduced blockhash is entropy",
+         _weak_entropy("function f() { w = uint(blockhash(n)) % players.length; }"),
+         True)
+
+    # CEI ordering
+    case("call before write violates CEI",
+         _cei_state("uint a = bal[x]; (bool ok,) = msg.sender.call{value: a}(\"\");"
+                    " bal[x] = 0;"),
+         "violated")
+    case("write before call satisfies CEI",
+         _cei_state("uint a = bal[x]; bal[x] = 0;"
+                    " (bool ok,) = msg.sender.call{value: a}(\"\");"),
+         "satisfied")
+
+    # share inflation
+    case("ungated share mint is inflation",
+         _share_inflation("uint m = totalShares == 0 ? a : a * totalShares /"
+                          " address(this).balance; shares[msg.sender] += m;"),
+         True)
+    case("dead-shares gate kills inflation",
+         _share_inflation("require(assets >= DEAD_SHARES); uint m = a * totalShares /"
+                          " address(this).balance; shares[msg.sender] += m;"),
+         False)
+
+    # comment stripper preserves geometry (line numbers depend on it)
+    for sample in ("function f() { /* c\nmulti */ uint x; } // t\n",
+                   'string u = "https://x/y"; // c\n',
+                   "function g() { string s = \"a//b\"; }",
+                   "unterminated /* comment\nstill"):
+        out = _strip_comments(sample)
+        case("strip preserves length/newlines", (len(out), out.count("\n")),
+             (len(sample), sample.count("\n")))
+
+    # a value-OUT declaration (interface) classifies but has no body to analyse
+    fns = list(_iter_functions("interface I { function withdraw(uint) external; }",
+                               _value_moving))
+    case("interface declaration yields no body",
+         [(n, b) for n, _a, _m, b, _s in fns], [])
+
+    # the parser's slow path: nested parens in the argument list
+    fns = list(_iter_functions(
+        "contract C { function f(uint a, function(uint) external cb)"
+        " public returns (uint) { return a; } }", lambda _n: True))
+    case("function-typed params parse",
+         [(n, m.strip(), b) for n, _a, m, b, _s in fns],
+         [("f", "public returns (uint)", "{ return a; }")])
+
+    failed = [(n, g, w) for n, g, w in cases if g != w]
+    for n, g, w in cases:
+        mark = "ok " if g == w else "FAIL"
+        print(f"  [{mark}] {n}" + ("" if g == w else f"  got={g!r} want={w!r}"))
+    print(f"[fingerprint selftest] {len(cases) - len(failed)}/{len(cases)} passed")
+    return 1 if failed else 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="fingerprint", description=__doc__)
-    ap.add_argument("target")
+    ap.add_argument("target", nargs="?", default=None)
     ap.add_argument("--engagement", default=None)
     ap.add_argument("--json", default=None)
+    ap.add_argument("--selftest", action="store_true",
+                    help="assert rule semantics (precision side) and exit")
     args = ap.parse_args(argv)
+
+    if args.selftest:
+        return _selftest()
+
+    if not args.target:
+        ap.error("target is required unless --selftest is given")
 
     root = Path(args.target).expanduser().resolve()
     if not root.is_dir():
         print(f"not a directory: {root}", file=sys.stderr)
         return 2
 
-    stack = fingerprint_stack(root)
-    flows = map_value_flows(root)
+    stack, flows = scan_target(root)
     exploit_paths = trace_exploit_paths(root, flows)
 
     out = {
@@ -324,15 +834,19 @@ def main(argv=None):
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(out, indent=2) + "\n")
 
+    attributed = sum(1 for p in exploit_paths if p.get("file"))
     print(f"[fingerprint] {stack['source_files']} source files | solc {stack['solidity_versions'] or '?'} | "
           f"upgradeable={stack['upgradeable']} delegatecall={stack['uses_delegatecall']}")
     print(f"[fingerprint] value SINKS (in):  {', '.join(flows['sinks'].keys()) or 'none'}")
     print(f"[fingerprint] value SOURCES(out): {', '.join(flows['sources'].keys()) or 'none'}")
     print(f"[fingerprint] accounting: {', '.join(flows['accounting'].keys()) or 'none'}")
-    print(f"[fingerprint] {len(flows['unguarded_sources'])} value-OUT functions with no signature-level guard")
-    print(f"[fingerprint] {len(exploit_paths)} exploit-path hypotheses:")
+    print(f"[fingerprint] {len(flows['unguarded_sources'])} value-OUT functions with no guard "
+          f"and no CEI ordering")
+    print(f"[fingerprint] {len(exploit_paths)} exploit-path hypotheses "
+          f"({attributed} attributed to file:line):")
     for p in exploit_paths:
-        print(f"  [{p['severity_hint']}] {p['path_type']}: {p['description'][:80]}")
+        where = f"{p['file']}:{p['line']}" if p.get("file") else "-"
+        print(f"  [{p['severity_hint']}] {p['path_type']} @ {where}: {p['description'][:70]}")
     print(f"\n[fingerprint] wrote {out_path}")
     print("[fingerprint] feed these into the hunt: unguarded sources + parameter-fed accounting "
           "are where value leaks. The hunter attacks the exits first.")

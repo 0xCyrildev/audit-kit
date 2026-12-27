@@ -45,8 +45,13 @@ fingerprint:
 	python3 $(PIPELINE) fingerprint $(TARGET) --engagement $(ENGAGEMENT)
 
 # Benchmark: ground-truth scoreboard — detectors vs known-vuln fixtures.
-benchmark:
+# Runs the fingerprint precision selftest first: the fixtures prove recall,
+# the selftest locks the false-positive classes the fixtures cannot express.
+benchmark: selftest
 	python3 $(PIPELINE) benchmark
+
+selftest:
+	python3 $(PIPELINE) fingerprint --selftest
 
 # OPPLAN: objective DAG (init/status/dispatch/complete/block/retry/propose).
 opplan-init:

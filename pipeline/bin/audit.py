@@ -165,6 +165,11 @@ def cmd_abstraction(args) -> int:
 
 
 def cmd_fingerprint(args) -> int:
+    if args.selftest:
+        return fingerprint.main(["--selftest"])
+    if not args.target:
+        print("fingerprint needs a target (or --selftest)", file=sys.stderr)
+        return 2
     argv = [args.target]
     if args.engagement:
         argv += ["--engagement", args.engagement]
@@ -311,6 +316,8 @@ def cmd_ledger(args) -> int:
         argv += ["--impact", args.impact]
     if args.observation:
         argv += ["--observation", args.observation]
+    if args.objective:
+        argv += ["--objective", args.objective]
     return ledger.main(argv)
 
 
@@ -392,9 +399,11 @@ def main(argv=None) -> int:
     p.set_defaults(func=cmd_abstraction)
 
     p = sub.add_parser("fingerprint", help="deep codebase study: value/data-flow fingerprint before a hunt")
-    p.add_argument("target")
+    p.add_argument("target", nargs="?", default=None)
     p.add_argument("--engagement", default=None)
     p.add_argument("--json", default=None)
+    p.add_argument("--selftest", action="store_true",
+                   help="assert fingerprint rule semantics (precision side)")
     p.set_defaults(func=cmd_fingerprint)
 
     p = sub.add_parser("benchmark", help="ground-truth scoreboard: detectors vs known-vuln fixture pairs")
@@ -455,6 +464,8 @@ def main(argv=None) -> int:
     p.add_argument("--poc", default=None)
     p.add_argument("--impact", default=None)
     p.add_argument("--observation", default=None)
+    p.add_argument("--objective", default=None,
+                   help="OPPLAN objective id this claim serves")
     p.set_defaults(func=cmd_ledger)
 
     p = sub.add_parser("package", help="zip one engagement")
