@@ -258,7 +258,11 @@ def run(target: Path, out: Path, intensity: str) -> int:
     print(f"[hypotheses] {sum(len(v) for v in hypo['knowledge_classes'].values())} "
           f"knowledge classes pre-loaded as falsifiable hypotheses")
 
-    # 7. Reiteration runbook (dispatches for recon/refute/poc)
+    # 6b. OPPLAN: objective DAG BEFORE the runbook so every dispatch carries
+    # its objective id (stages prepare; the DAG executes)
+    stage_opplan(target, out)
+
+    # 7. Reiteration runbook (dispatches for recon/refute/poc, linked to objectives)
     runbook = stage_runbook(out, max_iterations=20)
     dispatches = runbook.get("dispatches", []) if isinstance(runbook, dict) else []
     print(f"[reiterate] {len(dispatches)} sub-agent dispatches generated")
@@ -280,8 +284,12 @@ def run(target: Path, out: Path, intensity: str) -> int:
         print(f"[abstraction] {ab.get('cooccurrence_files', 0)} files with 2+ co-occurring bug "
               f"classes; top classes: {', '.join(f'{c}({n})' for c, n in top)}")
 
-    # 8. OPPLAN: the objective DAG the execution phase runs on — stages prepare,
-    # the DAG executes (ready leaves only; blocked is never coverage)
+    # 8. OPPLAN sync + status (init happened at 6b; crossref/proofread added
+    #    dispatches since — cover their targets, then print the progress table)
+    import contextlib as _ctx
+    import io as _io
+    with _ctx.redirect_stdout(_io.StringIO()):
+        opplan.main(["sync", str(out)])
     op = stage_opplan(target, out)
     if op:
         import io as _io, contextlib as _ctx

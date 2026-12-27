@@ -43,6 +43,16 @@ def _read_json(p: Path):
         return None
 
 
+def _live_origin_split(runbook: dict) -> dict:
+    """Origin ratio computed from the dispatches themselves — never the stored
+    number, which goes stale the moment crossref/proofread append."""
+    split: dict = {}
+    for d in runbook.get("dispatches", []):
+        o = d.get("origin", "unknown")
+        split[o] = split.get(o, 0) + 1
+    return split or runbook.get("origin_split", {})
+
+
 def _read_jsonl(p: Path) -> list:
     if not p.is_file():
         return []
@@ -179,7 +189,7 @@ def build_state(engagement: Path) -> dict:
         "proofread_hypotheses": len(proofread),
         "fingerprint_exploit_paths": len(fingerprint.get("exploit_paths", [])),
         "runbook_dispatches": len(runbook.get("dispatches", [])),
-        "dispatch_origins": runbook.get("origin_split", {}),
+        "dispatch_origins": _live_origin_split(runbook),
         "opplan": {
             "total": len(objectives),
             "by_status": obj_by_status,

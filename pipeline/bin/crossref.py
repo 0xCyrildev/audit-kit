@@ -37,6 +37,8 @@ import re
 import sys
 from pathlib import Path
 
+import opplan  # noqa: E402  (same dir; objective matching shared with the DAG)
+
 HOME = Path.home()
 
 SKIP_DIRS = {
@@ -339,6 +341,17 @@ def cmd_chain(engagement: Path, max_iterations: int) -> int:
     runbook.setdefault("crossref_leads", [])
     runbook.setdefault("dispatches", [])
 
+    plan = {}
+    op_path = engagement / "opplan.json"
+    if op_path.is_file():
+        try:
+            plan = json.loads(op_path.read_text())
+        except json.JSONDecodeError:
+            pass
+
+    def _linked(target_file):
+        return opplan.find_objective(plan, "file", target_file=target_file or "")
+
     iteration = len(runbook.get("dispatches", []))
     for lead in leads[:max_iterations]:
         iteration += 1
@@ -358,6 +371,8 @@ def cmd_chain(engagement: Path, max_iterations: int) -> int:
             "agent": "offsec-refuter",
             "target": lead["file"],
             "crossref": lead["pattern"],
+            "origin": "differential",
+            "objective": _linked(lead["file"]),
             "prompt": prompt,
             "falsifier": lead["falsifier"],
             "source": "crossref-lead",
@@ -368,9 +383,11 @@ def cmd_chain(engagement: Path, max_iterations: int) -> int:
             "invariant": lead["invariant"],
         })
 
+    opplan.resplit(runbook)
     runbook_path.write_text(json.dumps(runbook, indent=2) + "\n")
     print(f"chained {min(len(leads), max_iterations)} crossref leads into the runbook "
-          f"({len(runbook['dispatches'])} total dispatches) → {runbook_path}")
+          f"({len(runbook['dispatches'])} total dispatches, origin split "
+          f"{runbook['origin_split']}) → {runbook_path}")
     print("Each lead is a differential hypothesis: the guard exists elsewhere in the "
           "target, so its absence here is the falsifiable delta.")
     return 0

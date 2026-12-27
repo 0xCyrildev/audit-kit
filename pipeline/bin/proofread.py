@@ -35,6 +35,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+import opplan  # noqa: E402  (same dir; objective matching shared with the DAG)
+
 
 def _load(engagement: Path, name: str):
     p = engagement / name
@@ -227,12 +229,25 @@ def main(argv=None):
             pass
     runbook.setdefault("dispatches", [])
     runbook.setdefault("proofread_hypotheses", [])
+
+    plan = {}
+    op_path = engagement / "opplan.json"
+    if op_path.is_file():
+        try:
+            plan = json.loads(op_path.read_text())
+        except json.JSONDecodeError:
+            pass
+
     iteration = len(runbook["dispatches"])
     for h in all_new:
         iteration += 1
+        tf = h.get("target_file")
         runbook["dispatches"].append({
             "iteration": iteration, "agent": "offsec-refuter",
-            "target": h.get("target_file"), "deepening": h["deepening_type"],
+            "target": tf, "deepening": h["deepening_type"],
+            "origin": "proofread",
+            "objective": opplan.find_objective(plan, "file",
+                                               target_file=tf or ""),
             "source": h.get("source_id"), "prompt": h["falsifier"],
             "falsifier": h["falsifier"], "source_kind": "proofread",
         })
@@ -240,6 +255,7 @@ def main(argv=None):
             "deepening_type": h["deepening_type"], "source_id": h.get("source_id"),
             "target_file": h.get("target_file"), "title": h["title"],
         })
+    opplan.resplit(runbook)
     rb_path.write_text(json.dumps(runbook, indent=2) + "\n")
 
     print(f"\n[proofread] {len(all_new)} deepened hypotheses -> {out_json}")

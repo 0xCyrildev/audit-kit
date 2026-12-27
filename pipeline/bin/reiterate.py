@@ -36,6 +36,8 @@ import json
 import sys
 from pathlib import Path
 
+import opplan  # noqa: E402  (same dir; objective matching shared with the DAG)
+
 HOME = Path.home()
 PIPELINE = HOME / "audit-kit" / "pipeline" / "bin"
 
@@ -157,6 +159,29 @@ def main(argv=None):
         except json.JSONDecodeError:
             pass
 
+    # Objective ids from the OPPLAN DAG, so every dispatch outcome records
+    # against an objective (dispatches are linked, not parallel universes).
+    plan = {}
+    op_file = engagement / "opplan.json"
+    if op_file.is_file():
+        try:
+            plan = json.loads(op_file.read_text())
+        except json.JSONDecodeError:
+            pass
+
+    def _find_objective(kind: str, key: str, target_file: str = "") -> str | None:
+        return opplan.find_objective(plan, kind, key, target_file)
+
+    def _with_record_hint(prompt: str, oid: str | None) -> str:
+        if not oid:
+            return prompt
+        return (prompt +
+                f"\nLead records the outcome: `audit.py opplan record "
+                f"{engagement} --id {oid} --result PASSED --outcome "
+                f"<finding|no-finding|objective-met> --evidence <path>` or "
+                f"`... --result BLOCKED --why <reason>` (blocked is not "
+                f"coverage).")
+
     runbook = {
         "engagement": str(engagement),
         "max_iterations": args.max_iterations,
@@ -176,20 +201,25 @@ def main(argv=None):
         file_path = t["file"]
         # recon dispatch (each target gets its own surface map)
         iteration += 1
+        map_oid = _find_objective("map", "", file_path)
+        recon_prompt = _dispatch_prompt(
+            "offsec-recon", file_path,
+            {"id": "surface", "title": "surface map",
+             "question": "", "hits": {}}, engagement, iteration)
         runbook["dispatches"].append({
             "iteration": iteration,
             "agent": "offsec-recon",
             "target": file_path,
             "origin": "surface",
-            "prompt": _dispatch_prompt("offsec-recon", file_path,
-                                       {"id": "surface", "title": "surface map",
-                                        "question": "", "hits": {}}, engagement, iteration),
+            "objective": map_oid,
+            "prompt": _with_record_hint(recon_prompt, map_oid),
             "artifact": f"{engagement}/recon/{Path(file_path).stem}.json",
         })
         # refute + poc for each INTERESTING blindspot (different falsifier each)
         for spot in spots[:6]:
             if iteration >= args.max_iterations:
                 break
+            pat_oid = _find_objective("pat", spot["id"])
             iteration += 1
             runbook["dispatches"].append({
                 "iteration": iteration,
@@ -197,8 +227,10 @@ def main(argv=None):
                 "target": file_path,
                 "blindspot": spot["id"],
                 "origin": "pattern",
-                "prompt": _dispatch_prompt("offsec-refuter", file_path, spot,
-                                           engagement, iteration),
+                "objective": pat_oid,
+                "prompt": _with_record_hint(
+                    _dispatch_prompt("offsec-refuter", file_path, spot,
+                                    engagement, iteration), pat_oid),
                 "falsifier": spot["question"],
             })
             iteration += 1
@@ -208,8 +240,10 @@ def main(argv=None):
                 "target": file_path,
                 "blindspot": spot["id"],
                 "origin": "pattern",
-                "prompt": _dispatch_prompt("offsec-poc", file_path, spot,
-                                           engagement, iteration),
+                "objective": pat_oid,
+                "prompt": _with_record_hint(
+                    _dispatch_prompt("offsec-poc", file_path, spot,
+                                    engagement, iteration), pat_oid),
                 "poc_dir": "/tmp/opencode",
             })
 
@@ -224,12 +258,17 @@ def main(argv=None):
         for src in unguarded[:want]:
             iteration += 1
             target_file = str(Path(fp_root) / src.get("file", ""))
+            att_oid = _find_objective(
+                "att", f"{src.get('file')}:{src.get('line')}", target_file)
             runbook["dispatches"].append({
                 "iteration": iteration,
                 "agent": "offsec-refuter",
                 "target": target_file,
                 "origin": "valueflow",
-                "prompt": _narrative_prompt(target_file, src, flows, iteration),
+                "objective": att_oid,
+                "prompt": _with_record_hint(
+                    _narrative_prompt(target_file, src, flows, iteration),
+                    att_oid),
                 "falsifier": "the control condition your own narrative names "
                              "as able to make it impossible",
             })

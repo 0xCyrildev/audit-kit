@@ -22,9 +22,12 @@ audit but staleness rejection is not enforced (one writer).
 Usage:
     opplan init <engagement>                  derive objectives (fingerprint + blindspots)
     opplan status <engagement>                progress table + ready frontier
+    opplan sync <engagement>                  cover dispatch targets the plan misses
     opplan dispatch <engagement> --id ID      fresh-context packet (ready leaves only)
     opplan complete <engagement> --id ID --outcome O --evidence PATH
     opplan block <engagement> --id ID --why REASON [--prereq STATEMENT]
+    opplan record <engagement> --id ID --result PASSED --outcome O --evidence PATH
+                  | --result BLOCKED --why REASON      # dispatch outcome contract
     opplan retry <engagement> --id ID --why REVIEW-NOTE   # orchestrator reviews blocked work
     opplan fact <engagement> --id FID --producer OBJ --evidence PATH --statement S
     opplan revoke <engagement> --fact FID --why REASON
@@ -41,6 +44,56 @@ from pathlib import Path
 STATUSES = ("proposed", "pending", "ready", "active", "completed", "blocked")
 OUTCOMES = ("finding", "no-finding", "objective-met")
 POC_ROOT = "/tmp/opencode"
+
+
+# ------------------------------------------------------- dispatch <-> objective
+def find_objective(plan: dict, kind: str, key: str = "",
+                   target_file: str = "") -> str | None:
+    """Match a runbook dispatch to the objective it serves.
+
+    kind: "map"  - surface-map objective for a file (statement names the file)
+          "pat"  - pattern objective by blindspot id (created_from)
+          "att"  - valueflow attack objective by file:line (created_from)
+          "file" - auto: map first (surface), then att (valueflow) for a file
+    Used by reiterate/crossref/proofread so every dispatch records against the
+    DAG instead of living in a parallel universe.
+    """
+    import re as _re
+    objs = plan.get("objectives", [])
+    if kind == "file":
+        return (find_objective(plan, "map", target_file=target_file)
+                or find_objective(plan, "att", target_file=target_file))
+    for o in objs:
+        cf = o.get("created_from", "")
+        st = o.get("statement", "")
+        if kind == "map" and o["id"].startswith("MAP"):
+            m = _re.search(r"Map the surface of (\S+?):", st)
+            if m and target_file and target_file.endswith(m.group(1)):
+                return o["id"]
+        elif kind == "pat" and cf == f"blindspots {key}":
+            return o["id"]
+        elif kind == "att" and cf.startswith("fingerprint unguarded_sources "):
+            ref = cf[len("fingerprint unguarded_sources "):]  # file:line
+            if key and key == ref:
+                return o["id"]
+            if not key and target_file and target_file.endswith(ref.rsplit(":", 1)[0]):
+                return o["id"]
+    return None
+
+
+def resplit(runbook: dict) -> dict:
+    """Recompute origin_split from the dispatches themselves.
+
+    Every stage that appends to the runbook (reiterate, crossref, proofread)
+    must call this after appending, otherwise the anti-checklist ratio goes
+    stale and checklist degeneration hides behind an old number.
+    """
+    split: dict = {}
+    for d in runbook.get("dispatches", []):
+        o = d.get("origin", "unknown")
+        split[o] = split.get(o, 0) + 1
+    runbook["origin_split"] = split
+    return split
 
 
 # ---------------------------------------------------------------- load/save
@@ -165,6 +218,8 @@ def _derive(eng: Path, plan: dict) -> None:
     Attack objectives (valueflow) depend on a surface-map objective for their
     file and on the auth-model fact it produces — you cannot attack a file
     before its permission model exists. Pattern objectives are coverage floor.
+    Surface-map objectives cover every SELECTED target (targets.json), not
+    just the files that happen to have unguarded sources.
     """
     fp_file = eng / "fingerprint.json"
     fp = {}
@@ -190,14 +245,24 @@ def _derive(eng: Path, plan: dict) -> None:
         seq += 1
         return f"{prefix}-{seq:03d}"
 
-    # surface-map objectives for the files attack objectives will touch
+    # surface-map objectives: every selected target + every attack file
     attack_files = []
-    for src in fp.get("unguarded_sources", [])[:8]:
+    for src in fp.get("unguarded_sources", [])[:10]:   # cap = narrative cap
         f = src.get("file", "")
         if f and f not in attack_files:
             attack_files.append(f)
+    sel_files = []
+    tgt_file = eng / "targets.json"
+    if tgt_file.is_file():
+        try:
+            for t in json.loads(tgt_file.read_text()).get("selected", []):
+                f = t.get("file", "")
+                if f and f not in sel_files:
+                    sel_files.append(f)
+        except json.JSONDecodeError:
+            pass
     map_of = {}
-    for f in attack_files:
+    for f in sel_files + [f for f in attack_files if f not in sel_files]:
         oid = nid("MAP")
         map_of[f] = oid
         plan["objectives"].append({
@@ -211,7 +276,8 @@ def _derive(eng: Path, plan: dict) -> None:
         })
 
     # attack objectives from unguarded value-OUT release points
-    for src in fp.get("unguarded_sources", [])[:6]:
+    # (cap 10 = reiterate's narrative cap, so every valueflow dispatch links)
+    for src in fp.get("unguarded_sources", [])[:10]:
         f = src.get("file", "")
         oid = nid("ATT")
         plan["objectives"].append({
@@ -230,7 +296,8 @@ def _derive(eng: Path, plan: dict) -> None:
         })
 
     # pattern objectives: coverage floor, never the ceiling
-    for b in spots[:5]:
+    # (cap 6 = reiterate's spots[:6], so every pattern dispatch links)
+    for b in spots[:6]:
         oid = nid("PAT")
         files = list(b.get("hits", {}).keys())
         where = Path(files[0]).name if files else "?"
@@ -302,6 +369,94 @@ def cmd_status(args) -> int:
         if o["status"] == "completed":
             print(f"    {o['id']} [{o.get('outcome')}] "
                   f"{', '.join(o.get('evidence', []))[:100]}")
+    return 0
+
+
+def cmd_sync(args) -> int:
+    """Cover dispatch targets the plan does not know yet.
+
+    Crossref and proofread append dispatches against arbitrary files (a
+    differential lead references wherever the guard exists elsewhere; a
+    deepened hypothesis attacks a previous pass's file). Without this those
+    outcomes have nowhere to record and the coverage number lies. Completed
+    objectives are never touched.
+    """
+    eng = Path(args.engagement).expanduser().resolve()
+    plan = _load(eng)
+    import re as _re
+    rb_path = eng / "reiterate-runbook.json"
+    if not rb_path.is_file():
+        print("[opplan] no reiterate-runbook.json — nothing to sync")
+        return 0
+    try:
+        runbook = json.loads(rb_path.read_text())
+    except json.JSONDecodeError:
+        print("[opplan] corrupt reiterate-runbook.json", file=sys.stderr)
+        return 2
+
+    covered = []
+    for o in plan["objectives"]:
+        f = None
+        if o["id"].startswith("MAP"):
+            m = _re.search(r"Map the surface of (\S+?):", o.get("statement", ""))
+            if m:
+                f = m.group(1)
+        elif o["id"].startswith("ATT") and \
+                o.get("created_from", "").startswith("fingerprint unguarded_sources "):
+            f = o["created_from"].rsplit(" ", 1)[1].rsplit(":", 1)[0]
+        if f:
+            covered.append(f)
+
+    def _is_covered(target: str) -> bool:
+        return any(target.endswith(c) or c.endswith(target) for c in covered)
+
+    added = 0
+    seq = len(plan["objectives"])
+    for d in runbook.get("dispatches", []):
+        f = d.get("target")
+        if not f or not isinstance(f, str) or _is_covered(f):
+            continue
+        seq += 1
+        oid = f"MAP-{seq:03d}"
+        covered.append(f)
+        plan["objectives"].append({
+            "id": oid,
+            "statement": f"Map the surface of {f}: entry points, storage "
+                         f"slots, permission model, callers (file:line).",
+            "status": "pending", "outcome": None,
+            "depends_on": [], "any_of": [], "required_facts": [],
+            "evidence": [], "origin": "derived",
+            "created_from": f"runbook sync: dispatch target {f}",
+        })
+        added += 1
+
+    if not added:
+        print(f"[opplan] sync: all {len(runbook.get('dispatches', []))} dispatch "
+              f"targets already covered")
+    else:
+        _recompute(plan)
+        errs = validate(plan)
+        if errs:
+            print("invalid graph: " + "; ".join(errs), file=sys.stderr)
+            return 2
+        _save(eng, plan)
+        print(f"[opplan] sync: +{added} surface-map objectives for uncovered dispatch "
+              f"targets ({len(plan['objectives'])} total)")
+
+    # backfill: dispatches generated before their objective existed now point
+    # at it, so an outcome records against the DAG instead of the void
+    linked = 0
+    for d in runbook.get("dispatches", []):
+        f = d.get("target")
+        if not f or not isinstance(f, str):
+            continue
+        oid = find_objective(plan, "file", target_file=f)
+        if oid and d.get("objective") != oid:
+            d["objective"] = oid
+            linked += 1
+    if linked:
+        rb_path.write_text(json.dumps(runbook, indent=2) + "\n")
+        print(f"[opplan] sync: backfilled objective on {linked} dispatches")
     return 0
 
 
@@ -408,6 +563,27 @@ def cmd_block(args) -> int:
     _save(eng, plan)
     print(f"[opplan] {args.id} BLOCKED (not coverage): {args.why}")
     return 0
+
+
+def cmd_record(args) -> int:
+    """Execution contract: dispatches return PASSED or BLOCKED; the lead records
+    the outcome against the objective. PASSED needs a typed outcome + evidence
+    (finding still gated to a PoC under /tmp/opencode); BLOCKED needs a reason
+    and is never coverage."""
+    if args.result == "PASSED":
+        if not args.outcome or not args.evidence:
+            print("PASSED requires --outcome finding|no-finding|objective-met "
+                  "and --evidence <path>", file=sys.stderr)
+            return 2
+        return cmd_complete(argparse.Namespace(
+            engagement=args.engagement, id=args.id, outcome=args.outcome,
+            evidence=args.evidence, note=args.note))
+    if not args.why:
+        print("BLOCKED requires --why <reason>", file=sys.stderr)
+        return 2
+    return cmd_block(argparse.Namespace(
+        engagement=args.engagement, id=args.id, why=args.why,
+        prereq=args.prereq))
 
 
 def cmd_retry(args) -> int:
@@ -566,6 +742,11 @@ def main(argv=None) -> int:
     p.add_argument("engagement")
     p.set_defaults(func=cmd_status)
 
+    p = sub.add_parser("sync",
+                       help="add surface-map objectives for dispatch targets the plan misses")
+    p.add_argument("engagement")
+    p.set_defaults(func=cmd_sync)
+
     p = sub.add_parser("dispatch")
     p.add_argument("engagement")
     p.add_argument("--id", required=True)
@@ -586,6 +767,17 @@ def main(argv=None) -> int:
     p.add_argument("--prereq", default=None,
                    help="statement for the prerequisite objective to create")
     p.set_defaults(func=cmd_block)
+
+    p = sub.add_parser("record")
+    p.add_argument("engagement")
+    p.add_argument("--id", required=True)
+    p.add_argument("--result", required=True, choices=["PASSED", "BLOCKED"])
+    p.add_argument("--outcome", default=None, choices=OUTCOMES)
+    p.add_argument("--evidence", default=None)
+    p.add_argument("--why", default=None)
+    p.add_argument("--prereq", default=None)
+    p.add_argument("--note", default=None)
+    p.set_defaults(func=cmd_record)
 
     p = sub.add_parser("retry")
     p.add_argument("engagement")
