@@ -35,6 +35,7 @@ import harpe_scout  # noqa: E402
 import hunt as hunt_stage  # noqa: E402
 import lead_agent  # noqa: E402
 import ledger  # noqa: E402
+import proofread  # noqa: E402
 import reiterate  # noqa: E402
 
 HOME = Path.home()
@@ -138,6 +139,15 @@ def cmd_lead(args) -> int:
 
 def cmd_reiterate(args) -> int:
     return reiterate.main([args.engagement, "--max-iterations", str(args.max_iterations)])
+
+
+def cmd_proofread(args) -> int:
+    argv = [args.engagement, "--max-new", str(args.max_new)]
+    if args.depth:
+        argv += ["--depth", str(args.depth)]
+    if args.json:
+        argv += ["--json", args.json]
+    return proofread.main(argv)
 
 
 def cmd_blindspot(args) -> int:
@@ -323,6 +333,13 @@ def main(argv=None) -> int:
     p.add_argument("engagement")
     p.add_argument("--max-iterations", type=int, default=20)
     p.set_defaults(func=cmd_reiterate)
+
+    p = sub.add_parser("proofread", help="self-critique loop: attack prior conclusions to find MORE bugs")
+    p.add_argument("engagement")
+    p.add_argument("--depth", type=int, default=1)
+    p.add_argument("--max-new", type=int, default=25)
+    p.add_argument("--json", default=None)
+    p.set_defaults(func=cmd_proofread)
 
     p = sub.add_parser("harpe-scout", help="select targets from harpe-scout.pxxl.pro")
     p.add_argument("--list", action="store_true", help="list scout targets")

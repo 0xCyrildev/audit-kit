@@ -32,6 +32,10 @@ blindspot:
 reiterate:
 	python3 $(PIPELINE) reiterate $(ENGAGEMENT) --max-iterations 20
 
+# Proofread loop: self-critique that attacks prior conclusions to find MORE bugs.
+proofread:
+	python3 $(PIPELINE) proofread $(ENGAGEMENT) --max-new 25
+
 # Harpe-scout target selection.
 harpe-scout-list:
 	python3 $(PIPELINE) harpe-scout --list

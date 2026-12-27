@@ -32,6 +32,7 @@ sys.path.insert(0, str(HERE))
 import blindspot_detector  # noqa: E402
 import crossref  # noqa: E402
 import lead_agent  # noqa: E402
+import proofread  # noqa: E402
 import reiterate  # noqa: E402
 import route as router  # noqa: E402
 
@@ -142,6 +143,22 @@ def stage_crossref(out: Path, max_iterations: int) -> dict:
     return results
 
 
+def stage_proofread(out: Path, max_new: int) -> dict:
+    """Self-critique pass: attack prior conclusions to surface MORE hypotheses."""
+    import contextlib, io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        proofread.main([str(out), "--max-new", str(max_new)])
+    ph = out / "proofread-hypotheses.json"
+    n = 0
+    if ph.is_file():
+        try:
+            n = len(json.loads(ph.read_text()))
+        except (json.JSONDecodeError, KeyError):
+            pass
+    return {"new_hypotheses": n}
+
+
 def run(target: Path, out: Path, intensity: str) -> int:
     out.mkdir(parents=True, exist_ok=True)
     POC_DIR.mkdir(parents=True, exist_ok=True)
@@ -185,6 +202,11 @@ def run(target: Path, out: Path, intensity: str) -> int:
     xr = stage_crossref(out, max_iterations=20)
     print(f"[crossref] {xr.get('crossref_leads_chained', 0)} differential leads chained "
           f"(guard exists elsewhere in target, absent here = the hypothesis)")
+
+    # 7c. Proofread: self-critique pass that attacks prior conclusions to find MORE bugs
+    pr = stage_proofread(out, max_new=25)
+    print(f"[proofread] {pr.get('new_hypotheses', 0)} deepened hypotheses generated "
+          f"(INVERT/REOPEN/ADJACENT/SIBLING/BOUNDARY/CROSSCUT on the analysis so far)")
 
     # 8. Engine plan per intensity
     engines = INTENSITY_ENGINES.get(intensity, INTENSITY_ENGINES["max"])
