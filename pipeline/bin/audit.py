@@ -29,6 +29,7 @@ import differential  # noqa: E402
 import fingerprint  # noqa: E402
 import formal_stage  # noqa: E402
 import benchmark  # noqa: E402
+import opplan  # noqa: E402
 import package_engagement  # noqa: E402
 import pashov_bundles  # noqa: E402
 import route as router  # noqa: E402
@@ -179,6 +180,11 @@ def cmd_benchmark(args) -> int:
     if args.json:
         argv += ["--json", args.json]
     return benchmark.main(argv)
+
+
+def cmd_opplan(args) -> int:
+    # passthrough: `audit.py opplan status engagements/x` -> `opplan status ...`
+    return opplan.main(args.opplan_argv)
 
 
 def cmd_dashboard(args) -> int:
@@ -395,6 +401,11 @@ def main(argv=None) -> int:
     p.add_argument("--fixtures", default=None)
     p.add_argument("--json", default=None)
     p.set_defaults(func=cmd_benchmark)
+
+    p = sub.add_parser("opplan",
+                       help="objective DAG: init/status/dispatch/complete/block/retry/fact/revoke/propose/commit")
+    p.add_argument("opplan_argv", nargs=argparse.REMAINDER)
+    p.set_defaults(func=cmd_opplan)
 
     p = sub.add_parser("dashboard", help="serve the real-time hunt dashboard + provenance web")
     p.add_argument("--engagement", default=None)

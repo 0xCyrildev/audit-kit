@@ -48,6 +48,12 @@ fingerprint:
 benchmark:
 	python3 $(PIPELINE) benchmark
 
+# OPPLAN: objective DAG (init/status/dispatch/complete/block/retry/propose).
+opplan-init:
+	python3 $(PIPELINE) opplan init $(ENGAGEMENT)
+opplan-status:
+	python3 $(PIPELINE) opplan status $(ENGAGEMENT)
+
 # Dashboard: real-time hunt graph + provenance web (serves on :8777).
 dashboard:
 	python3 $(PIPELINE) dashboard --port $(PORT)

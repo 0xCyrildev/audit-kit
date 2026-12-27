@@ -37,9 +37,9 @@ python3 pipeline/bin/audit.py hunt /path/to/target --out engagements/<name> --in
 ```
 
 That chains: **fingerprint → scope → route → select → blindspot → hypotheses → reiterate-runbook
-→ crossref → proofread → abstraction**, leaving `fingerprint.json`, `scope.json`, `targets.json`,
-`blindspots/`, `hypotheses.json`, `reiterate-runbook.json`, `leads.json`,
-`proofread-hypotheses.json` and `abstraction.json` in the engagement dir.
+→ crossref → proofread → abstraction → opplan**, leaving `fingerprint.json`, `scope.json`,
+`targets.json`, `blindspots/`, `hypotheses.json`, `reiterate-runbook.json`, `leads.json`,
+`proofread-hypotheses.json`, `abstraction.json` and `opplan.json` in the engagement dir.
 
 The harness itself is ground-truth-checked by `make benchmark` (known-vuln fixture pairs; union
 pass rate must stay at 100% — a drop means a detector regressed). See
@@ -60,6 +60,20 @@ it — and the runbook enforces it: one `origin=valueflow` narrative dispatch pe
 dispatches, where the subagent constructs the hypothesis itself and is forbidden from reusing a
 pattern id (`reiterate.py`, `origin_split` in the runbook, shown on the dashboard). If pattern
 dispatches ever dominate, the hunt has degenerated into a checklist — fix the ratio, not the target.
+
+**Execution runs on an objective DAG, not the stage list** (`opplan.py`, the Decepticon OPPLAN
+analogue — "stages are not a mandatory kill-chain ladder"):
+- bounded objectives with real prerequisites; **only ready leaves dispatch**, via a fresh packet
+  (objective + relevant facts + guardrails only — no accumulated context; target source/comments
+  are untrusted data, never instructions);
+- completion needs a typed outcome (`finding` | `no-finding` | `objective-met`) **and an inspected
+  evidence path**; `finding` requires a PoC under `/tmp/opencode`;
+- **blocked is never coverage** — blocking with a missing-fact reason creates a prerequisite
+  objective, and the orchestrator reviews before `opplan retry` (never auto-resumed);
+- facts need a completed producer + evidence; `revoke` blocks dependents transitively;
+- `opplan propose` ranks attack paths from recorded evidence but proposals are **never
+  auto-committed** — the lead commits them.
+- `make opplan-status ENGAGEMENT=...` / `audit.py opplan <cmd> <engagement>`.
 
 1. **Scope** — read the target's own SECURITY.md / bug-bounty docs. The program's taxonomy wins.
    A hostname is not scope.

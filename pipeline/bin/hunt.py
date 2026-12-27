@@ -34,6 +34,7 @@ import blindspot_detector  # noqa: E402
 import crossref  # noqa: E402
 import fingerprint  # noqa: E402
 import lead_agent  # noqa: E402
+import opplan  # noqa: E402
 import proofread  # noqa: E402
 import reiterate  # noqa: E402
 import route as router  # noqa: E402
@@ -176,6 +177,27 @@ def stage_proofread(out: Path, max_new: int) -> dict:
     return {"new_hypotheses": n}
 
 
+def stage_opplan(target: Path, out: Path) -> dict:
+    """Objective DAG: bounded objectives, ready-leaf dispatch, blocked is not
+    coverage (Decepticon OPPLAN analogue). Idempotent: never rewrites an
+    existing plan."""
+    if (out / "opplan.json").is_file():
+        try:
+            plan = json.loads((out / "opplan.json").read_text())
+            return {"objectives": len(plan.get("objectives", [])), "existing": True}
+        except (json.JSONDecodeError, OSError):
+            return {}
+    import contextlib, io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        opplan.main(["init", str(out)])
+    try:
+        plan = json.loads((out / "opplan.json").read_text())
+        return {"objectives": len(plan.get("objectives", []))}
+    except (json.JSONDecodeError, OSError):
+        return {}
+
+
 def stage_abstraction(target: Path, out: Path) -> dict:
     """Abstract leads into bug classes; find every instance + co-occurrence heat."""
     import contextlib, io
@@ -258,12 +280,25 @@ def run(target: Path, out: Path, intensity: str) -> int:
         print(f"[abstraction] {ab.get('cooccurrence_files', 0)} files with 2+ co-occurring bug "
               f"classes; top classes: {', '.join(f'{c}({n})' for c, n in top)}")
 
-    # 8. Engine plan per intensity
+    # 8. OPPLAN: the objective DAG the execution phase runs on — stages prepare,
+    # the DAG executes (ready leaves only; blocked is never coverage)
+    op = stage_opplan(target, out)
+    if op:
+        import io as _io, contextlib as _ctx
+        buf = _io.StringIO()
+        with _ctx.redirect_stdout(buf):
+            opplan.main(["status", str(out)])
+        for line in buf.getvalue().splitlines()[:4]:
+            print(f"[opplan] {line}")
+
+    # 9. Engine plan per intensity
     engines = INTENSITY_ENGINES.get(intensity, INTENSITY_ENGINES["max"])
     print(f"[engines] {engines}")
 
     print(f"\n=== hunt staged. Next: execute dispatches in {out}/reiterate-runbook.json "
-          f"via the subagent tool; record results in {out}/ledger.jsonl ===")
+          f"via the subagent tool; drive objectives with "
+          f"`audit.py opplan dispatch {out} --id <ID>` (ready leaves only); "
+          f"record results in {out}/ledger.jsonl ===")
     print(f"PoC rule enforced: nothing is a finding until REPRODUCIBLE + non-author review.")
     return 0
 

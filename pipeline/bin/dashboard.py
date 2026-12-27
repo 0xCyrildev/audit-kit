@@ -67,6 +67,8 @@ def build_state(engagement: Path) -> dict:
     abstraction = _read_json(engagement / "abstraction.json") or {}
     targets = (_read_json(engagement / "targets.json") or {}).get("selected", [])
     scope = _read_json(engagement / "scope.json") or {}
+    opplan_doc = _read_json(engagement / "opplan.json") or {}
+    objectives = opplan_doc.get("objectives", [])
 
     nodes = []   # {id, label, kind, state?, group}
     edges = []   # {source, target, kind}
@@ -141,6 +143,27 @@ def build_state(engagement: Path) -> dict:
                 fid = node("file:" + f, Path(f).name, "file", group="file")
                 edge(nid, fid, "cites")
 
+    # --- objectives (OPPLAN DAG): progress table + provenance edges ---
+    obj_by_status = {}
+    ready_objs, blocked_objs = [], []
+    for o in objectives:
+        st = o.get("status", "?")
+        obj_by_status[st] = obj_by_status.get(st, 0) + 1
+        nid = node(f"obj:{o['id']}", o["id"], "objective", group="objective")
+        edge(root, nid, "objective")
+        if st == "ready":
+            ready_objs.append(o["id"])
+        if st == "blocked":
+            blocked_objs.append({"id": o["id"],
+                                 "reason": o.get("blocked_reason", "?")})
+        if o.get("status") == "completed" and o.get("outcome") == "finding":
+            # link completed attack objectives to their evidence
+            for ev in o.get("evidence", [])[:2]:
+                eid = node("ev:" + ev, Path(ev).name, "evidence", group="evidence")
+                edge(nid, eid, "evidence")
+        for dep in o.get("depends_on", [])[:4]:
+            edge(f"obj:{dep}", nid, "prerequisite")
+
     # --- stats ---
     state_counts = {s: 0 for s in LADDER}
     for c in ledger:
@@ -157,6 +180,13 @@ def build_state(engagement: Path) -> dict:
         "fingerprint_exploit_paths": len(fingerprint.get("exploit_paths", [])),
         "runbook_dispatches": len(runbook.get("dispatches", [])),
         "dispatch_origins": runbook.get("origin_split", {}),
+        "opplan": {
+            "total": len(objectives),
+            "by_status": obj_by_status,
+            "ready": ready_objs,
+            "blocked": blocked_objs,
+            "revision": opplan_doc.get("revision"),
+        },
         "targets_selected": len(targets),
         "nodes": len(nodes),
         "edges": len(edges),
@@ -211,6 +241,7 @@ HTML = r"""<!DOCTYPE html>
 <div class="wrap">
   <div class="side">
     <div class="card"><h2>Hunt progress</h2><div id="stats"></div></div>
+    <div class="card"><h2>Objectives · OPPLAN</h2><div id="opplan" class="note">—</div></div>
     <div class="card"><h2>Evidence ladder</h2><div class="ladder" id="ladder"></div></div>
     <div class="card"><h2>Scope</h2><div class="note" id="scope">—</div></div>
     <div class="card"><h2>Provenance web</h2>
@@ -232,7 +263,8 @@ HTML = r"""<!DOCTYPE html>
 const STATE_COLOR = {NO_SIGNAL:"#555",WEAK_SIGNAL:"#7a6",INTERESTING:"#ca0",
   LIKELY:"#e80",CONFIRMED:"#0a8",REPRODUCIBLE:"#0cf"};
 const KIND_COLOR = {engagement:"#fff",claim:"#ca0",blindspot:"#88f",crossref:"#f88",
-  fingerprint:"#8f8",proofread:"#fa8",file:"#666",scope:"#aaa",source:"#888"};
+  fingerprint:"#8f8",proofread:"#fa8",file:"#666",scope:"#aaa",source:"#888",
+  objective:"#8ff",evidence:"#f8f"};
 let current = null, timer = null;
 
 function fmt(n){ return (n==null?"—":n); }
@@ -260,6 +292,20 @@ function renderStats(s){
   sc.textContent = s.scope_note || "scope docs present";
   if (s.bounty_urls && s.bounty_urls.length)
     sc.innerHTML += "<br>"+s.bounty_urls.slice(0,3).map(u=>`<a href="${u}">${u}</a>`).join("<br>");
+  const op = s.opplan || {total:0, by_status:{}, ready:[], blocked:[]};
+  if (op.total) {
+    let h = `<div class="stat"><span>objectives</span><span class="n">${op.total}</span></div>`;
+    for (const [st,n] of Object.entries(op.by_status))
+      h += `<div class="stat"><span>${st}</span><span class="n">${n}</span></div>`;
+    if (op.ready.length)
+      h += `<div class="note" style="margin-top:6px">ready: ${op.ready.join(", ")}</div>`;
+    if (op.blocked.length)
+      h += `<div class="note" style="margin-top:6px;color:#ca0">blocked ≠ coverage:<br>` +
+           op.blocked.map(b=>`${b.id}: ${b.reason.slice(0,80)}`).join("<br>") + `</div>`;
+    document.getElementById("opplan").innerHTML = h;
+  } else {
+    document.getElementById("opplan").textContent = "no opplan.json yet";
+  }
 }
 
 // simple force-directed layout
