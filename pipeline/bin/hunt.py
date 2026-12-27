@@ -31,6 +31,7 @@ sys.path.insert(0, str(HERE))
 
 import blindspot_detector  # noqa: E402
 import crossref  # noqa: E402
+import fingerprint  # noqa: E402
 import lead_agent  # noqa: E402
 import proofread  # noqa: E402
 import reiterate  # noqa: E402
@@ -71,6 +72,21 @@ def _route(target: Path) -> dict:
         return json.loads(buf.getvalue())
     except json.JSONDecodeError:
         return {"raw": buf.getvalue()[:400]}
+
+
+def stage_fingerprint(target: Path, out: Path) -> dict:
+    """Pre-hunt deep study: value/data-flow fingerprint (where money enters/leaves)."""
+    import contextlib, io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        fingerprint.main([str(target), "--engagement", str(out)])
+    fp = out / "fingerprint.json"
+    if fp.is_file():
+        try:
+            return json.loads(fp.read_text())
+        except json.JSONDecodeError:
+            pass
+    return {}
 
 
 def stage_scope(target: Path, out: Path) -> dict:
@@ -164,6 +180,15 @@ def run(target: Path, out: Path, intensity: str) -> int:
     POC_DIR.mkdir(parents=True, exist_ok=True)
 
     print(f"=== OFFSEC MODE hunt: {target.name} → {out} ===\n")
+
+    # 0. FINGERPRINT (pre-hunt deep study: how value/data enters and leaves)
+    fp = stage_fingerprint(target, out)
+    if fp:
+        vf = fp.get("value_flows", {})
+        print(f"[fingerprint] sinks(in): {', '.join(vf.get('sinks', {}).keys()) or 'none'} | "
+              f"sources(out): {', '.join(vf.get('sources', {}).keys()) or 'none'} | "
+              f"{len(fp.get('unguarded_sources', []))} unguarded value-OUT fns | "
+              f"{len(fp.get('exploit_paths', []))} exploit-path hypotheses")
 
     # 1. SCOPE
     scope = stage_scope(target, out)

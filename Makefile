@@ -36,6 +36,14 @@ reiterate:
 proofread:
 	python3 $(PIPELINE) proofread $(ENGAGEMENT) --max-new 25
 
+# Abstraction engine: abstract leads into bug classes; find every instance + co-occurrence.
+abstraction:
+	python3 $(PIPELINE) abstraction $(TARGET) --engagement $(ENGAGEMENT)
+
+# Fingerprint: deep codebase study + value/data-flow map BEFORE the hunt.
+fingerprint:
+	python3 $(PIPELINE) fingerprint $(TARGET) --engagement $(ENGAGEMENT)
+
 # Harpe-scout target selection.
 harpe-scout-list:
 	python3 $(PIPELINE) harpe-scout --list

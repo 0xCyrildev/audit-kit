@@ -22,8 +22,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import abstraction  # noqa: E402
 import bundle as bundler  # noqa: E402
 import differential  # noqa: E402
+import fingerprint  # noqa: E402
 import formal_stage  # noqa: E402
 import package_engagement  # noqa: E402
 import pashov_bundles  # noqa: E402
@@ -148,6 +150,24 @@ def cmd_proofread(args) -> int:
     if args.json:
         argv += ["--json", args.json]
     return proofread.main(argv)
+
+
+def cmd_abstraction(args) -> int:
+    argv = [args.target]
+    if args.engagement:
+        argv += ["--engagement", args.engagement]
+    if args.json:
+        argv += ["--json", args.json]
+    return abstraction.main(argv)
+
+
+def cmd_fingerprint(args) -> int:
+    argv = [args.target]
+    if args.engagement:
+        argv += ["--engagement", args.engagement]
+    if args.json:
+        argv += ["--json", args.json]
+    return fingerprint.main(argv)
 
 
 def cmd_blindspot(args) -> int:
@@ -340,6 +360,18 @@ def main(argv=None) -> int:
     p.add_argument("--max-new", type=int, default=25)
     p.add_argument("--json", default=None)
     p.set_defaults(func=cmd_proofread)
+
+    p = sub.add_parser("abstraction", help="abstract leads into bug classes; find every instance + co-occurrence escalation")
+    p.add_argument("target")
+    p.add_argument("--engagement", default=None)
+    p.add_argument("--json", default=None)
+    p.set_defaults(func=cmd_abstraction)
+
+    p = sub.add_parser("fingerprint", help="deep codebase study: value/data-flow fingerprint before a hunt")
+    p.add_argument("target")
+    p.add_argument("--engagement", default=None)
+    p.add_argument("--json", default=None)
+    p.set_defaults(func=cmd_fingerprint)
 
     p = sub.add_parser("harpe-scout", help="select targets from harpe-scout.pxxl.pro")
     p.add_argument("--list", action="store_true", help="list scout targets")
