@@ -52,6 +52,15 @@ If the user has not named a target, **select one from harpe-scout** (see below) 
 The orchestrator stages the work; YOU execute the hypothesis loop and keep the ledger honest.
 Read `OFFSEC_MODE.md` for the full procedure. The short form:
 
+**The stages are a coverage floor and an evidence discipline — not the hunt.** Pattern-derived
+hypotheses (blindspots, knowledge classes) guarantee the mundane is never missed; they all enter
+as `NO_SIGNAL`. The hunt itself is adversarial reasoning about **this target's value flows** —
+where money enters, how it is accounted, which invariant must hold, what attacker sequence breaks
+it — and the runbook enforces it: one `origin=valueflow` narrative dispatch per three mechanical
+dispatches, where the subagent constructs the hypothesis itself and is forbidden from reusing a
+pattern id (`reiterate.py`, `origin_split` in the runbook, shown on the dashboard). If pattern
+dispatches ever dominate, the hunt has degenerated into a checklist — fix the ratio, not the target.
+
 1. **Scope** — read the target's own SECURITY.md / bug-bounty docs. The program's taxonomy wins.
    A hostname is not scope.
 2. **Select** — the top-12 value targets are in `targets.json`. These are hypotheses, not coverage.

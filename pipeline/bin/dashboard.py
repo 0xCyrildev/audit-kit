@@ -156,6 +156,7 @@ def build_state(engagement: Path) -> dict:
         "proofread_hypotheses": len(proofread),
         "fingerprint_exploit_paths": len(fingerprint.get("exploit_paths", [])),
         "runbook_dispatches": len(runbook.get("dispatches", [])),
+        "dispatch_origins": runbook.get("origin_split", {}),
         "targets_selected": len(targets),
         "nodes": len(nodes),
         "edges": len(edges),
@@ -241,7 +242,8 @@ function renderStats(s){
     ["Claims", s.claims], ["Blindspots (interesting)", s.blindspots_interesting],
     ["Crossref leads", s.crossref_leads], ["Proofread hypotheses", s.proofread_hypotheses],
     ["Fingerprint exploit paths", s.fingerprint_exploit_paths],
-    ["Runbook dispatches", s.runbook_dispatches], ["Targets selected", s.targets_selected],
+    ["Runbook dispatches", s.runbook_dispatches],
+    ["… of which valueflow narratives", (s.dispatch_origins && s.dispatch_origins.valueflow) || 0], ["Targets selected", s.targets_selected],
     ["Graph nodes / edges", s.nodes+" / "+s.edges],
   ];
   document.getElementById("stats").innerHTML =
