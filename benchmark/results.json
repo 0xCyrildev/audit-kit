@@ -1,0 +1,82 @@
+{
+  "fixtures": "/home/zeroxcyril/audit-kit/benchmark/fixtures",
+  "rows": [
+    {
+      "fixture": "access-control",
+      "verdicts": {
+        "blindspot": "MISS",
+        "fingerprint": "PASS"
+      }
+    },
+    {
+      "fixture": "delegatecall-injection",
+      "verdicts": {
+        "blindspot": "PASS",
+        "fingerprint": "PASS"
+      }
+    },
+    {
+      "fixture": "missing-slippage",
+      "verdicts": {
+        "blindspot": "MISS",
+        "fingerprint": "PASS"
+      }
+    },
+    {
+      "fixture": "oracle-staleness",
+      "verdicts": {
+        "blindspot": "PASS",
+        "fingerprint": "MISS"
+      }
+    },
+    {
+      "fixture": "reentrancy",
+      "verdicts": {
+        "blindspot": "PASS",
+        "fingerprint": "FP"
+      }
+    },
+    {
+      "fixture": "share-inflation",
+      "verdicts": {
+        "blindspot": "PASS",
+        "fingerprint": "MISS"
+      }
+    },
+    {
+      "fixture": "timestamp-randomness",
+      "verdicts": {
+        "blindspot": "PASS",
+        "fingerprint": "MISS"
+      }
+    },
+    {
+      "fixture": "tx-origin-auth",
+      "verdicts": {
+        "blindspot": "PASS",
+        "fingerprint": "PASS"
+      }
+    }
+  ],
+  "by_detector": {
+    "blindspot": {
+      "PASS": 6,
+      "MISS": 2,
+      "FP": 0,
+      "total": 8,
+      "recall": 0.75,
+      "precision": 1.0,
+      "pass_rate": 0.75
+    },
+    "fingerprint": {
+      "PASS": 4,
+      "MISS": 3,
+      "FP": 1,
+      "total": 8,
+      "recall": 0.571,
+      "precision": 0.8,
+      "pass_rate": 0.5
+    }
+  },
+  "union_pass_rate": 1.0
+}

@@ -135,6 +135,34 @@ def fingerprint_stack(root: Path) -> dict:
     }
 
 
+def _has_guard(mods: str, body: str) -> bool:
+    """Guard evidence for a value-moving function.
+
+    Signature modifiers are the strongest evidence; body-level checks count too
+    when they bind the CALLER correctly (msg.sender, not tx.origin), pin an
+    authority (owner/impl/admin/role), or enforce a caller-supplied floor
+    (minOut / dust / dead-shares). A require on tx.origin is deliberately NOT
+    guard evidence — that is the phishing hole itself.
+    """
+    if re.search(r"onlyOwner|onlyRole|onlyAdmin|onlyOperator|onlyExecutor|"
+                 r"nonReentrant|whenResumed|whenNotPaused|_checkResumed|"
+                 r"whenDepositsNotPaused|_auth|only\w+", mods):
+        return True
+    if not re.search(r"\brequire\s*\(|\brevert\b|\bif\s*\(", body):
+        return False
+    if re.search(r"(require|if)\s*\([^)]*msg\.sender", body, re.I):
+        return True
+    if "tx.origin" in body:
+        return False   # tx.origin auth is the bug, not the guard
+    if re.search(r"(require|if)\s*\([^)]*\b(owner|impl|admin|role|governor|"
+                 r"guardian|master|controller)\b", body, re.I):
+        return True
+    if re.search(r"(require|if)\s*\([^)]*(\bmin\b|minOut|minAmount|MIN_|"
+                 r"DEAD|dead|dust)", body):
+        return True
+    return False
+
+
 def map_value_flows(root: Path) -> dict:
     """Find sinks, sources, accounting, and guards across the target."""
     sinks = defaultdict(list)    # pattern-name -> [file:line]
@@ -168,16 +196,27 @@ def map_value_flows(root: Path) -> dict:
             fname, fargs, fmods = fm.group(1), fm.group(2), fm.group(3)
             # only value-moving function names
             if not re.search(r"(withdraw|burn|claim|redeem|payout|exit|settle|send|"
-                             r"transfer|execute|repay|borrow|unstake|unwrap)", fname, re.I):
+                             r"transfer|execute|repay|borrow|unstake|unwrap|swap)",
+                             fname, re.I):
                 continue
             # skip view/pure — they don't move value in state
             if re.search(r"\b(view|pure)\b", fmods):
                 continue
+            # grab the function body for body-level guard evidence
+            body = ""
+            start = fm.end() - 1
+            depth, i = 0, start
+            while i < len(text):
+                if text[i] == "{":
+                    depth += 1
+                elif text[i] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                i += 1
+            body = text[start:i + 1]
             ln = text.count("\n", 0, fm.start()) + 1
-            has_guard = bool(re.search(
-                r"onlyOwner|onlyRole|onlyAdmin|onlyOperator|onlyExecutor|nonReentrant|"
-                r"whenResumed|whenNotPaused|_checkResumed|whenDepositsNotPaused|"
-                r"_auth|msg\.sender|only\w+", fmods))
+            has_guard = _has_guard(fmods, body)
             source_functions.append({
                 "file": rel, "line": ln, "kind": fname,
                 "signature": re.sub(r"\s+", " ", f"function {fname}({fargs}) {fmods}").strip()[:100],

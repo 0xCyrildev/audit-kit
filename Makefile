@@ -44,6 +44,10 @@ abstraction:
 fingerprint:
 	python3 $(PIPELINE) fingerprint $(TARGET) --engagement $(ENGAGEMENT)
 
+# Benchmark: ground-truth scoreboard — detectors vs known-vuln fixtures.
+benchmark:
+	python3 $(PIPELINE) benchmark
+
 # Dashboard: real-time hunt graph + provenance web (serves on :8777).
 dashboard:
 	python3 $(PIPELINE) dashboard --port $(PORT)

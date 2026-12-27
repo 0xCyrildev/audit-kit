@@ -66,8 +66,8 @@ BLINDSPOTS = [
     {
         "id": "BS-05",
         "title": "Permissionless functions with refillable budgets",
-        "grep": [r"function inject\(", r"function commit\(", r"function commitMany\(",
-                 r"maxClassify", r"classifyBallots", r"function classify\("],
+        "grep": [r"classifyBallots", r"maxClassify", r"function classify\(",
+                 r"function commitMany\("],
         "question": "Can a permissionless function be called repeatedly to "
                     "exhaust a budget, starve a queue, or force a revert that "
                     "blocks a dependent path?",
@@ -190,6 +190,156 @@ BLINDSPOTS = [
     },
 ]
 
+# Structural blindspots: function-scoped checks that need ORDERING or context,
+# which line-greps cannot see. Derived from the root-cause classes in knowledge/
+# (DeFiHackLabs + audit-findings) - never from a single target's identifiers -
+# so they generalize. Each is a falsifiable question, not a verdict.
+STRUCTURAL = [
+    {
+        "id": "BS-17",
+        "title": "External value call before state effect (CEI violation)",
+        "kind": "cei",
+        "question": "The function reads a balance/slot, sends value, then "
+                    "writes that slot. Can the receiver re-enter between the "
+                    "send and the write and double-spend the same balance?",
+    },
+    {
+        "id": "BS-18",
+        "title": "tx.origin used for authorization",
+        "kind": "txorigin",
+        "question": "Does any path authenticate with tx.origin? Can a "
+                    "phishing contract the owner legitimately interacts with "
+                    "act as the owner here?",
+    },
+    {
+        "id": "BS-19",
+        "title": "Oracle round data read without staleness/validity check",
+        "kind": "oracle",
+        "question": "Is updatedAt/answeredInRound/staleness checked before "
+                    "this price settles value? What happens on a frozen or "
+                    "incomplete round?",
+    },
+    {
+        "id": "BS-20",
+        "title": "block.timestamp used as an outcome or entropy source",
+        "kind": "timestamp",
+        "question": "Can the outcome be ground (block.timestamp % n) or "
+                    "influenced by the producer? Is the result predictable "
+                    "before the transaction lands?",
+    },
+    {
+        "id": "BS-21",
+        "title": "First-deposit zero-branch share mint without a floor",
+        "kind": "inflation",
+        "question": "On totalSupply == 0 the mint is 1:1 with no minimum - "
+                    "can a 1-wei donation inflate share price so the next "
+                    "deposit rounds down to zero shares?",
+    },
+    {
+        "id": "BS-22",
+        "title": "delegatecall to a non-immutable target",
+        "kind": "delegatecall",
+        "question": "Is the delegatecall target pinned to an audited "
+                    "implementation? What storage can a caller-controlled "
+                    "target overwrite in this contract's layout?",
+    },
+]
+
+
+def _iter_files(root: Path):
+    for path in root.rglob("*"):
+        if path.is_dir():
+            continue
+        if set(path.relative_to(root).parts) & SKIP_DIRS:
+            continue
+        if path.suffix not in EXTENSIONS:
+            continue
+        yield path
+
+
+def _functions(text: str):
+    """Yield (name, body, first_line) for each function definition."""
+    for m in re.finditer(r"function\s+(\w+)\s*\([^)]*\)[^{;]*\{", text):
+        start = m.end() - 1          # the opening brace
+        depth, i = 0, start
+        while i < len(text):
+            if text[i] == "{":
+                depth += 1
+            elif text[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            i += 1
+        yield m.group(1), text[start:i + 1], text.count("\n", 0, m.start()) + 1
+
+
+def _strip_comments(text: str) -> str:
+    """Blank out comments (preserving line numbers) — structural checks must
+    read code, not prose like '// no updatedAt check'."""
+    text = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)),
+                  text, flags=re.S)
+    return re.sub(r"//[^\n]*", "", text)
+
+
+def _structural_hit(kind: str, fname: str, body: str, line0: int) -> list:
+    """Return [(line, snippet, note)] for one structural check on one function."""
+    out = []
+    lines = body.splitlines()
+
+    if kind == "cei":
+        call_i = next((i for i, l in enumerate(lines)
+                       if re.search(r"\.call\{value|\.transfer\(|\.send\(", l)), None)
+        if call_i is not None:
+            # only flag when the SAME slot read before the call is written after it
+            before = set(re.findall(r"\w+\s*\[[^\]]*\]", "\n".join(lines[:call_i])))
+            for j in range(call_i + 1, len(lines)):
+                m = re.search(r"(\w+\s*\[[^\]]*\])\s*=", lines[j])
+                if m and m.group(1) in before:
+                    out.append((line0 + j, lines[j].strip(),
+                                f"{fname}: state write AFTER value call"))
+                    break
+
+    elif kind == "txorigin":
+        for i, l in enumerate(lines):
+            if re.search(r"\btx\.origin\b", l):
+                out.append((line0 + i, l.strip(), f"{fname}: tx.origin auth"))
+                break
+
+    elif kind == "oracle":
+        if re.search(r"latestRoundData|getRoundData", body) and not re.search(
+                r"updatedAt|answeredInRound|stale|roundId", body, re.I):
+            i = next(i for i, l in enumerate(lines)
+                     if re.search(r"latestRoundData|getRoundData", l))
+            out.append((line0 + i, lines[i].strip(),
+                        f"{fname}: oracle read without staleness check"))
+
+    elif kind == "timestamp":
+        m = re.search(r"block\.timestamp\s*[%*]|encodePacked\([^)]*block\.timestamp",
+                      body)
+        if m:
+            i = body[:m.start()].count("\n")
+            out.append((line0 + i, lines[i].strip() if i < len(lines) else "",
+                        f"{fname}: block.timestamp as outcome/entropy"))
+
+    elif kind == "inflation":
+        if re.search(r"(totalShares|totalSupply|_totalSupply)\s*==\s*0", body) \
+                and not re.search(r"require\([^)]*(DEAD|dead|dust|\bmin\b|MINS|"
+                                  r"MIN_|minted\s*>\s*0)", body, re.I):
+            i = next(i for i, l in enumerate(lines)
+                     if re.search(r"(totalShares|totalSupply|_totalSupply)\s*==\s*0", l))
+            out.append((line0 + i, lines[i].strip(),
+                        f"{fname}: zero-branch mint without share floor"))
+
+    elif kind == "delegatecall":
+        if re.search(r"\.delegatecall\(", body) and not re.search(
+                r"require\([^)]*(impl|implementation|whitelist|allowed|trusted)",
+                body, re.I):
+            i = next(i for i, l in enumerate(lines) if ".delegatecall(" in l)
+            out.append((line0 + i, lines[i].strip(),
+                        f"{fname}: delegatecall to non-pinned target"))
+
+    return out
+
 
 def _scan_file(path: Path):
     """Return list of (line_no, line_text, pattern) hits."""
@@ -228,13 +378,7 @@ def main(argv=None):
     total_hits = 0
     for bs in BLINDSPOTS:
         file_hits = {}
-        for path in root.rglob("*"):
-            if path.is_dir():
-                continue
-            if set(path.relative_to(root).parts) & SKIP_DIRS:
-                continue
-            if path.suffix not in EXTENSIONS:
-                continue
+        for path in _iter_files(root):
             hits = _scan_file(path)
             if hits:
                 file_hits[str(path)] = hits[:8]  # cap per file
@@ -250,8 +394,33 @@ def main(argv=None):
         }
         results["blindspots"].append(entry)
 
+    # structural (function-scoped) checks: ordering + context a line-grep misses
+    struct_hits = {bs["id"]: {} for bs in STRUCTURAL}
+    for path in _iter_files(root):
+        try:
+            text = path.read_text(errors="replace")
+        except OSError:
+            continue
+        for fname, body, line0 in _functions(_strip_comments(text)):
+            for bs in STRUCTURAL:
+                for h in _structural_hit(bs["kind"], fname, body, line0):
+                    struct_hits[bs["id"]].setdefault(str(path), []).append(h)
+                    total_hits += 1
+    for bs in STRUCTURAL:
+        file_hits = {f: hs[:8] for f, hs in struct_hits[bs["id"]].items()}
+        results["blindspots"].append({
+            "id": bs["id"],
+            "title": bs["title"],
+            "question": bs["question"],
+            "hits": file_hits,
+            "state": "INTERESTING" if file_hits else "NO_SIGNAL",
+            "note": "structural code shape (function-scoped); must be "
+                    "falsified with a PoC under /tmp/opencode before "
+                    "anything is reported.",
+        })
+
     results["summary"] = {
-        "blindspots_checked": len(BLINDSPOTS),
+        "blindspots_checked": len(results["blindspots"]),
         "blindspots_with_code_shape": sum(
             1 for b in results["blindspots"] if b["state"] == "INTERESTING"),
         "total_grep_hits": total_hits,
@@ -260,11 +429,13 @@ def main(argv=None):
     print(json.dumps(results, indent=2))
     if out:
         (out / "blindspots.json").write_text(json.dumps(results, indent=2) + "\n")
-        print(f"written {out / 'blindspots.json'}")
+        print(f"written {out / 'blindspots.json'}", file=sys.stderr)
+    # human-readable lines go to stderr: stdout is the machine-readable JSON
     print(f"\n{results['summary']['blindspots_with_code_shape']}/"
           f"{results['summary']['blindspots_checked']} blindspots have a code "
-          f"shape in the target ({total_hits} grep hits).")
-    print("None of these are findings: each needs a PoC under /tmp/opencode.")
+          f"shape in the target ({total_hits} grep hits).", file=sys.stderr)
+    print("None of these are findings: each needs a PoC under /tmp/opencode.",
+          file=sys.stderr)
     return 0
 
 
