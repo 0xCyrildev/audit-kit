@@ -111,9 +111,34 @@ The PoC gate is enforced by `ledger.py`: `CONFIRMED`/`REPRODUCIBLE` require a
 
 `make benchmark` is the scoreboard: 8 known-vuln Buggy/Fixed fixture pairs,
 per-detector recall/precision, union coverage (currently 8/8). It runs
-`fingerprint --selftest` first — 17 precision assertions that lock the
+`fingerprint --selftest` first — 30 precision assertions that lock the
 false-positive classes a fixture pair cannot express (deadline checks,
 blockhash integrity checks, comments that would otherwise satisfy a guard).
+
+## Incident replay (recall measurement against real exploits)
+
+`make replay` measures the detector against 947 historical exploit PoCs from
+DefiHackLabs, instead of the 8 hand-written fixtures:
+
+```bash
+make replay-index    # parse README ground truth -> incidents.json (cached)
+make replay-fetch    # fetch each incident's verified source (Sourcify, then Etherscan)
+make replay          # scan the VULNERABLE source, score against EXPECTED path types
+```
+
+Ground truth is two-tier: Tier A = protocols named in `knowledge/defihacklabs.md`,
+Tier B = deterministic keyword rules over the README incident description (the
+matched keyword is stored as evidence). Only bug classes the fingerprint can
+express count toward recall; incidents whose source cannot be verified are
+excluded from the denominator. Results land in `benchmark/replay-results.json`
+(committed); fetched sources cache under `~/.cache/audit-kit/replay/` (outside
+the repo). Re-run `replay index` after any edit to `EXPECTED` in `replay.py` —
+the index caches it.
+
+Current: class-level recall 75/77 = 97% (2 misses are source-coverage, not
+detector gaps). The gap history is itself a finding-generator: each miss was
+either a detector gap fixed with a selftest (interprocedural CEI, spot-price
+oracle, two-step entropy grind) or an unverifiable source excluded by rule.
 
 ## Integrated tools
 104 tools surveyed (2026-12-26); the best 11 integrated into `tools/`, renamed.

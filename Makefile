@@ -4,7 +4,7 @@ OUT ?= engagements/example
 ENGAGEMENT ?= engagements/example
 PIPELINE := pipeline/bin/audit.py
 
-.PHONY: status plan run lead blindspot reiterate harpe-scout knowledge formal differential package
+.PHONY: status plan run lead blindspot reiterate harpe-scout knowledge formal differential package replay replay-index replay-fetch
 
 status:
 	python3 $(PIPELINE) status
@@ -58,6 +58,16 @@ opplan-init:
 	python3 $(PIPELINE) opplan init $(ENGAGEMENT)
 opplan-status:
 	python3 $(PIPELINE) opplan status $(ENGAGEMENT)
+
+# Incident replay: real DeFiHackLabs hacks as detector ground truth.
+# index+run are offline; fetch is the only network step (Sourcify first,
+# Etherscan keyless MCP as fallback — re-run fetch after its 12h cap resets).
+replay-index:
+	python3 $(PIPELINE) replay index
+replay-fetch:
+	python3 $(PIPELINE) replay fetch
+replay:
+	python3 $(PIPELINE) replay run
 
 # Dashboard: real-time hunt graph + provenance web (serves on :8777).
 dashboard:

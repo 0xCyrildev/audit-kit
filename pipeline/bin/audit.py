@@ -30,6 +30,7 @@ import fingerprint  # noqa: E402
 import formal_stage  # noqa: E402
 import benchmark  # noqa: E402
 import opplan  # noqa: E402
+import replay  # noqa: E402
 import package_engagement  # noqa: E402
 import pashov_bundles  # noqa: E402
 import route as router  # noqa: E402
@@ -190,6 +191,11 @@ def cmd_benchmark(args) -> int:
 def cmd_opplan(args) -> int:
     # passthrough: `audit.py opplan status engagements/x` -> `opplan status ...`
     return opplan.main(args.opplan_argv)
+
+
+def cmd_replay(args) -> int:
+    # passthrough: `audit.py replay run` -> `replay run ...`
+    return replay.main(args.replay_argv)
 
 
 def cmd_dashboard(args) -> int:
@@ -415,6 +421,12 @@ def main(argv=None) -> int:
                        help="objective DAG: init/status/dispatch/complete/block/retry/fact/revoke/propose/commit")
     p.add_argument("opplan_argv", nargs=argparse.REMAINDER)
     p.set_defaults(func=cmd_opplan)
+
+    p = sub.add_parser("replay",
+                       help="incident replay: real DeFiHackLabs hacks as ground truth "
+                            "(index/fetch/run/score)")
+    p.add_argument("replay_argv", nargs=argparse.REMAINDER)
+    p.set_defaults(func=cmd_replay)
 
     p = sub.add_parser("dashboard", help="serve the real-time hunt dashboard + provenance web")
     p.add_argument("--engagement", default=None)

@@ -1,0 +1,2517 @@
+{
+  "generated_by": "replay.py run",
+  "lab": "/tmp/opencode/DefiHackLabs",
+  "stats": {
+    "in_scope": 205,
+    "unfetched": 120,
+    "empty_source": 0,
+    "unverifiable": 8,
+    "scanned": 77,
+    "hit": 75,
+    "hit_attributed": 34,
+    "concordant": 1,
+    "concordance_na": 72,
+    "out_of_scope": 742
+  },
+  "per_class": {
+    "reentrancy-cei": {
+      "n": 18,
+      "hit": 18
+    },
+    "flashloan-economic": {
+      "n": 14,
+      "hit": 14
+    },
+    "oracle-manipulation": {
+      "n": 47,
+      "hit": 44
+    },
+    "weak-entropy": {
+      "n": 1,
+      "hit": 1
+    },
+    "balance-desync": {
+      "n": 5,
+      "hit": 5
+    },
+    "share-inflation": {
+      "n": 1,
+      "hit": 1
+    }
+  },
+  "results": [
+    {
+      "id": "201810-spankchain",
+      "name": "SpankChain",
+      "exp": "src/test/2018-10/SpankChain_exp.sol",
+      "labels": [
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "unguarded-source"
+      ],
+      "attributed_types": [
+        "unguarded-source"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Reentrancy"
+    },
+    {
+      "id": "202105-burgerswap",
+      "name": "BurgerSwap",
+      "exp": "src/test/2021-05/BurgerSwap_exp.sol",
+      "labels": [
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "unguarded-source"
+      ],
+      "attributed_types": [
+        "unguarded-source"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Mathematical flaw + Reentrancy"
+    },
+    {
+      "id": "202105-julswap",
+      "name": "JulSwap",
+      "exp": "src/test/2021-05/JulSwap_exp.sol",
+      "labels": [
+        "flashloan-economic"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Flash Loan"
+    },
+    {
+      "id": "202111-ploutoz",
+      "name": "Ploutoz",
+      "exp": "src/test/2021-11/Ploutoz_exp.sol",
+      "labels": [
+        "flashloan-economic"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Flash Loan"
+    },
+    {
+      "id": "202208-egdfinance",
+      "name": "EGD_Finance",
+      "exp": "src/test/2022-08/EGD_Finance_exp.sol",
+      "labels": [
+        "oracle-manipulation",
+        "flashloan-economic"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "source-sink-imbalance",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "cei-violation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 8,
+      "description": "flashloans  price manipulation"
+    },
+    {
+      "id": "202209-bxh",
+      "name": "BXH",
+      "exp": "src/test/2022-09/BXH_exp.sol",
+      "labels": [
+        "oracle-manipulation",
+        "flashloan-economic"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "source-sink-imbalance",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "cei-violation",
+        "source-sink-imbalance",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "flashloan  price oracle manipulation"
+    },
+    {
+      "id": "202210-atk",
+      "name": "ATK",
+      "exp": "src/test/2022-10/ATK_exp.sol",
+      "labels": [
+        "flashloan-economic"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "FlashLoan manipulate price"
+    },
+    {
+      "id": "202210-eflevervault",
+      "name": "EFLeverVault",
+      "exp": "src/test/2022-10/EFLeverVault_exp.sol",
+      "labels": [
+        "flashloan-economic"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Verify flashLoan Callback"
+    },
+    {
+      "id": "202210-market",
+      "name": "Market",
+      "exp": "src/test/2022-10/Market_exp.sol",
+      "labels": [
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "unguarded-source"
+      ],
+      "attributed_types": [
+        "unguarded-source"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 14,
+      "description": "Read-only Reentrancy"
+    },
+    {
+      "id": "202212-dfs",
+      "name": "DFS",
+      "exp": "src/test/2022-12/DFS_exp.sol",
+      "labels": [
+        "flashloan-economic"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "insufficient validation  flashloan"
+    },
+    {
+      "id": "202212-jay",
+      "name": "JAY",
+      "exp": "src/test/2022-12/JAY_exp.sol",
+      "labels": [
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "unguarded-source"
+      ],
+      "attributed_types": [
+        "unguarded-source"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "insufficient validation  reentrancy"
+    },
+    {
+      "id": "202305-erc20tokenbank",
+      "name": "ERC20TokenBank",
+      "exp": "src/test/2023-05/ERC20TokenBank_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202305-lw",
+      "name": "LW",
+      "exp": "src/test/2023-05/LW_exp.sol",
+      "labels": [
+        "oracle-manipulation",
+        "flashloan-economic"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "source-sink-imbalance",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "FlashLoan Price Manipulation"
+    },
+    {
+      "id": "202306-ddcoin",
+      "name": "DDCoin",
+      "exp": "src/test/2023-06/DDCoin_exp.sol",
+      "labels": [
+        "flashloan-economic"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "emitted": [
+        "accounting-manipulation"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Flashloan attack and smart contract vulnerability"
+    },
+    {
+      "id": "202307-arcadiafi",
+      "name": "ArcadiaFi",
+      "exp": "src/test/2023-07/ArcadiaFi_exp.sol",
+      "labels": [
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "cei-violation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "attributed_types": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 3,
+      "description": "Reentrancy"
+    },
+    {
+      "id": "202307-lusd",
+      "name": "LUSD",
+      "exp": "src/test/2023-07/LUSD_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 18,
+      "description": "Price manipulation attack"
+    },
+    {
+      "id": "202308-earningfram",
+      "name": "EarningFram",
+      "exp": "src/test/2023-08/EarningFram_exp.sol",
+      "labels": [
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "unguarded-source"
+      ],
+      "attributed_types": [
+        "unguarded-source"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 14,
+      "description": "Reentrancy"
+    },
+    {
+      "id": "202309-wax",
+      "name": "WAX",
+      "exp": "src/test/2023-09/WAX_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [
+        "burnForEth"
+      ],
+      "concordant": true,
+      "source_files": 9,
+      "description": "burnForEth pays ETH at the pair's spot price"
+    },
+    {
+      "id": "202309-xsdwethpool",
+      "name": "XSDWETHpool",
+      "exp": "src/test/2023-09/XSDWETHpool_exp.sol",
+      "labels": [
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "source-sink-imbalance",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "unguarded-source"
+      ],
+      "attributed_types": [
+        "unguarded-source"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 35,
+      "description": "Reentrancy"
+    },
+    {
+      "id": "202309-uniclynft",
+      "name": "uniclyNFT",
+      "exp": "src/test/2023-09/uniclyNFT_exp.sol",
+      "labels": [
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "unguarded-source"
+      ],
+      "attributed_types": [
+        "unguarded-source"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Reentrancy"
+    },
+    {
+      "id": "202310-bh",
+      "name": "BH",
+      "exp": "src/test/2023-10/BH_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Price manipulation"
+    },
+    {
+      "id": "202311-carolprotocol",
+      "name": "CAROLProtocol",
+      "exp": "src/test/2023-11/CAROLProtocol_exp.sol",
+      "labels": [
+        "oracle-manipulation",
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "cei-violation",
+        "oracle-unfreshed",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "attributed_types": [
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Price Manipulation Via Reentrancy"
+    },
+    {
+      "id": "202312-bct",
+      "name": "BCT",
+      "exp": "src/test/2023-12/BCT_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202312-bob",
+      "name": "Bob",
+      "exp": "src/test/2023-12/Bob_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202312-goodcompound",
+      "name": "GoodCompound",
+      "exp": "src/test/2023-12/GoodCompound_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202312-mamo",
+      "name": "MAMO",
+      "exp": "src/test/2023-12/MAMO_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202312-nfttrader",
+      "name": "NFTTrader",
+      "exp": "src/test/2023-12/NFTTrader_exp.sol",
+      "labels": [
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "attributed_types": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 9,
+      "description": "Reentrancy"
+    },
+    {
+      "id": "202402-compounduni",
+      "name": "CompoundUni",
+      "exp": "src/test/2024-02/CompoundUni_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [],
+      "hit_types": [],
+      "attributed_types": [],
+      "hit": false,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 5,
+      "description": "Oracle bad price"
+    },
+    {
+      "id": "202402-minerbsc",
+      "name": "MINER_bsc",
+      "exp": "src/test/2024-02/MINER_bsc_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "price manipulation"
+    },
+    {
+      "id": "202402-ruggedart",
+      "name": "RuggedArt",
+      "exp": "src/test/2024-02/RuggedArt_exp.sol",
+      "labels": [
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "unguarded-source"
+      ],
+      "attributed_types": [
+        "unguarded-source"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "reentrancy"
+    },
+    {
+      "id": "202404-fil314",
+      "name": "FIL314",
+      "exp": "src/test/2024-04/FIL314_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Insufficient Validation And Price Manipulation"
+    },
+    {
+      "id": "202404-sumermoney",
+      "name": "SumerMoney",
+      "exp": "src/test/2024-04/SumerMoney_exp.sol",
+      "labels": [
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "unguarded-source"
+      ],
+      "attributed_types": [
+        "unguarded-source"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 15,
+      "description": "Reentrancy"
+    },
+    {
+      "id": "202404-z123",
+      "name": "Z123",
+      "exp": "src/test/2024-04/Z123_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "price manipulation"
+    },
+    {
+      "id": "202405-saturn",
+      "name": "SATURN",
+      "exp": "src/test/2024-05/SATURN_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 8,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202408-ompxcontract",
+      "name": "OMPxContract",
+      "exp": "src/test/2024-08/OMPxContract_exp.sol",
+      "labels": [
+        "flashloan-economic"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "flashloan"
+    },
+    {
+      "id": "202409-caterpillarcoincut",
+      "name": "Caterpillar_Coin_CUT",
+      "exp": "src/test/2024-09/Caterpillar_Coin_CUT_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 2,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202409-hanatoken",
+      "name": "HANAToken",
+      "exp": "src/test/2024-09/HANAToken_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202410-morphoblue",
+      "name": "MorphoBlue",
+      "exp": "src/test/2024-10/MorphoBlue_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 9,
+      "description": "Overpriced Asset in Oracle"
+    },
+    {
+      "id": "202412-bizness",
+      "name": "Bizness",
+      "exp": "src/test/2024-12/Bizness_exp.sol",
+      "labels": [
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "cei-violation",
+        "source-sink-imbalance"
+      ],
+      "hit_types": [
+        "cei-violation"
+      ],
+      "attributed_types": [
+        "cei-violation"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 3,
+      "description": "Reentrancy"
+    },
+    {
+      "id": "202412-cloberdex",
+      "name": "CloberDEX",
+      "exp": "src/test/2024-12/CloberDEX_exp.sol",
+      "labels": [
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "unguarded-source"
+      ],
+      "attributed_types": [
+        "unguarded-source"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 22,
+      "description": "Reentrancy"
+    },
+    {
+      "id": "202501-roulettepotv2",
+      "name": "RoulettePotV2",
+      "exp": "src/test/2025-01/RoulettePotV2_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 8,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202502-invistech",
+      "name": "INVISTECH",
+      "exp": "src/test/2025-02/INVISTECH_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Pair Tax Price Manipulation"
+    },
+    {
+      "id": "202502-scorch",
+      "name": "Scorch",
+      "exp": "src/test/2025-02/Scorch_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Price Oracle Manipulation"
+    },
+    {
+      "id": "202503-bbxtoken",
+      "name": "BBXToken",
+      "exp": "src/test/2025-03/BBXToken_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202504-lifeprotocol",
+      "name": "Lifeprotocol",
+      "exp": "src/test/2025-04/Lifeprotocol_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202505-dogealliance",
+      "name": "DogeAlliance",
+      "exp": "src/test/2025-05/DogeAlliance_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 2,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202505-mbutoken",
+      "name": "MBUToken",
+      "exp": "src/test/2025-05/MBUToken_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 8,
+      "description": "Price Manipulation not confirmed"
+    },
+    {
+      "id": "202506-basepricepool",
+      "name": "BasePricePool",
+      "exp": "src/test/2025-06/BasePricePool_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202506-fixedtokenbswap",
+      "name": "FixedTokenBSwap",
+      "exp": "src/test/2025-06/FixedTokenBSwap_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 28,
+      "description": "Price Oracle Manipulation"
+    },
+    {
+      "id": "202506-gradientmakerpool",
+      "name": "GradientMakerPool",
+      "exp": "src/test/2025-06/GradientMakerPool_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "cei-violation",
+        "source-sink-imbalance",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 7,
+      "description": "Price Oracle Manipulation"
+    },
+    {
+      "id": "202506-holdsafe",
+      "name": "HoldSafe",
+      "exp": "src/test/2025-06/HoldSafe_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "cei-violation",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202506-resupplyfi",
+      "name": "ResupplyFi",
+      "exp": "src/test/2025-06/ResupplyFi_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 8,
+      "description": "Share price manipulation"
+    },
+    {
+      "id": "202507-strategyllamalendconvex",
+      "name": "StrategyLlamaLendConvex",
+      "exp": "src/test/2025-07/StrategyLlamaLendConvex_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 2,
+      "description": "Share Price Manipulation"
+    },
+    {
+      "id": "202508-pdz",
+      "name": "PDZ",
+      "exp": "src/test/2025-08/PDZ_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202508-presalev5",
+      "name": "PresaleV5",
+      "exp": "src/test/2025-08/PresaleV5_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "cei-violation",
+        "oracle-unfreshed",
+        "source-sink-imbalance",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 25,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202508-yuliai",
+      "name": "YuliAI",
+      "exp": "src/test/2025-08/YuliAI_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 9,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202509-ngp",
+      "name": "NGP",
+      "exp": "src/test/2025-09/NGP_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 10,
+      "description": "Price Manipulation"
+    },
+    {
+      "id": "202603-atmblindbox",
+      "name": "ATMBlindBox",
+      "exp": "src/test/2026-03/ATMBlindBox_exp.sol",
+      "labels": [
+        "weak-entropy"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "weak-entropy"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "spot-price-oracle",
+        "unguarded-source",
+        "weak-entropy"
+      ],
+      "hit_types": [
+        "weak-entropy"
+      ],
+      "attributed_types": [
+        "weak-entropy"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 13,
+      "description": "Weak Randomness / Predictable RNG"
+    },
+    {
+      "id": "202603-whalebitoraclemanipulation",
+      "name": "WhalebitOracleManipulation",
+      "exp": "src/test/2026-03/WhalebitOracleManipulation_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "unguarded-source"
+      ],
+      "hit_types": [],
+      "attributed_types": [],
+      "hit": false,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 12,
+      "description": "Algebra spot-price oracle manipulation"
+    },
+    {
+      "id": "202605-elevatefi",
+      "name": "ElevateFi",
+      "exp": "src/test/2026-05/ElevateFi_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "cei-violation",
+        "source-sink-imbalance",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Reserve Price Manipulation"
+    },
+    {
+      "id": "202605-joeagent",
+      "name": "JoeAgent",
+      "exp": "src/test/2026-05/JoeAgent_exp.sol",
+      "labels": [
+        "reentrancy-cei",
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "A",
+        "B"
+      ],
+      "expected": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "attributed_types": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 44,
+      "description": "reentrancy in removeliquidityviacontract"
+    },
+    {
+      "id": "202605-ysdao",
+      "name": "YSDAO",
+      "exp": "src/test/2026-05/YSDAO_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 10,
+      "description": "Price Manipulation and Tax Bypass"
+    },
+    {
+      "id": "202606-cookfinanceissuance",
+      "name": "CookFinanceIssuance",
+      "exp": "src/test/2026-06/CookFinanceIssuance_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Price Oracle Manipulation"
+    },
+    {
+      "id": "202606-dlmc",
+      "name": "DLMC",
+      "exp": "src/test/2026-06/DLMC_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "unguarded-source",
+        "weak-entropy"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 10,
+      "description": "Reserve-derived livePrice manipulation"
+    },
+    {
+      "id": "202606-whale",
+      "name": "WHALE",
+      "exp": "src/test/2026-06/WHALE_exp.sol",
+      "labels": [
+        "balance-desync",
+        "balance-desync"
+      ],
+      "tiers": [
+        "A",
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 8,
+      "description": "Transfer Accounting Reserve Desync"
+    },
+    {
+      "id": "202607-edelxstock",
+      "name": "edel-xstock",
+      "exp": "src/test/2026-07/edel-xstock_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "oracle-unfreshed"
+      ],
+      "hit_types": [
+        "oracle-unfreshed"
+      ],
+      "attributed_types": [
+        "oracle-unfreshed"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 3,
+      "description": "price oracle manipulation"
+    },
+    {
+      "id": "202608-arrakisguni",
+      "name": "ArrakisGUNI",
+      "exp": "src/test/2026-08/ArrakisGUNI_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 15,
+      "description": "Uniswap V3 spot-price manipulation of vault mint/burn"
+    },
+    {
+      "id": "202610-alpscon",
+      "name": "AlpsCon",
+      "exp": "src/test/2026-10/AlpsCon_exp.sol",
+      "labels": [
+        "balance-desync"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "emitted": [
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "source-sink-imbalance"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [
+        "claimServiceResults",
+        "migrate"
+      ],
+      "concordant": false,
+      "source_files": 21,
+      "description": "AlpsCon AI Trade Hub still trusts the canonical Hardhat default account 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 on its onlyVerified whitelist, and that account's private key is public, so the attacker uses an EIP-7702 authorization signe"
+    },
+    {
+      "id": "202610-crowdringcircle",
+      "name": "CrowdRingCircle",
+      "exp": "src/test/2026-10/CrowdRingCircle_exp.sol",
+      "labels": [
+        "balance-desync"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 24,
+      "description": "sell-destroy path burns CRC out of the pair on any non-exempt sell, collapsing the reserve so a follow-up swap drains the pool's USDT"
+    },
+    {
+      "id": "202610-kolanhook",
+      "name": "KolanHook",
+      "exp": "src/test/2026-10/KolanHook_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "cei-violation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [
+        "_closeWindow",
+        "accept"
+      ],
+      "concordant": false,
+      "source_files": 3,
+      "description": "KolanHook settles its escrowed ETH buy-windows at the same Uniswap v4 pool's instantaneous spot price with no TWAP or bound and accept() is ungated once a window has expired, so the attacker flash-borrows 6.7 WETH from Balancer, swaps it to"
+    },
+    {
+      "id": "202610-x7finance",
+      "name": "X7Finance",
+      "exp": "src/test/2026-10/X7Finance_exp.sol",
+      "labels": [
+        "flashloan-economic",
+        "flashloan-economic",
+        "nft-logic"
+      ],
+      "tiers": [
+        "A",
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "cei-violation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [
+        "claimRewards"
+      ],
+      "concordant": false,
+      "source_files": 1,
+      "description": "X7Pioneer's claimRewards() adds the unaccounted ETH balance delta into totalRewards on every call but only refreshes lastETHBalance when claimable is non-zero, so calling it with an empty tokenIds array re-counts the same donated delta each"
+    },
+    {
+      "id": "202612-bitcat",
+      "name": "BitCat",
+      "exp": "src/test/2026-12/BitCat_exp.sol",
+      "labels": [
+        "oracle-manipulation"
+      ],
+      "tiers": [
+        "A"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "spot-price-oracle",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "spot-price-oracle"
+      ],
+      "attributed_types": [
+        "spot-price-oracle"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Reward LP paid by LP balance at payout time through zero-amount transfers"
+    },
+    {
+      "id": "202612-flashstake",
+      "name": "Flashstake",
+      "exp": "src/test/2026-12/Flashstake_exp.sol",
+      "labels": [
+        "balance-desync"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 1,
+      "description": "Liquidity withdrawal paid from the real balance zeroes the stored reserve so any stake drains the pool"
+    },
+    {
+      "id": "202612-lo0p",
+      "name": "Lo0p",
+      "exp": "src/test/2026-12/Lo0p_exp.sol",
+      "labels": [
+        "oracle-manipulation",
+        "flashloan-economic",
+        "access-control"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "oracle-unfreshed",
+        "source-sink-imbalance",
+        "spot-price-oracle"
+      ],
+      "emitted": [
+        "cei-violation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "source-sink-imbalance"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [
+        "afterSwap",
+        "borrow",
+        "getSlot0",
+        "liquidate"
+      ],
+      "concordant": false,
+      "source_files": 3,
+      "description": "lo0p is a lending AMM built as a Uniswap v4 hook (LendingHookV2) that lends ETH out of its own LOOP/ETH pool. borrow() values LOOP collateral at the pool instant getSlot0 spot price and lends 40% of that value, guarded only by a same-block "
+    },
+    {
+      "id": "202612-nestedfinance",
+      "name": "NestedFinance",
+      "exp": "src/test/2026-12/NestedFinance_exp.sol",
+      "labels": [
+        "share-inflation"
+      ],
+      "tiers": [
+        "B"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "share-inflation"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 7,
+      "description": "Tokens sent directly to the FeeSplitter inflate the payout of newly issued shares"
+    },
+    {
+      "id": "202612-positionexchange",
+      "name": "PositionExchange",
+      "exp": "src/test/2026-12/PositionExchange_exp.sol",
+      "labels": [
+        "flashloan-economic"
+      ],
+      "tiers": [
+        "A"
+      ],
+      "expected": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "source-sink-imbalance",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "accounting-manipulation",
+        "source-sink-imbalance"
+      ],
+      "attributed_types": [],
+      "hit": true,
+      "hit_attributed": false,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 36,
+      "description": "Order book refunds a filled buy order left marked as resting across a bitmap word boundary"
+    },
+    {
+      "id": "202612-rootnftstaking",
+      "name": "RootNFTStaking",
+      "exp": "src/test/2026-12/RootNFTStaking_exp.sol",
+      "labels": [
+        "reentrancy-cei",
+        "nft-logic",
+        "reentrancy-cei"
+      ],
+      "tiers": [
+        "A",
+        "B"
+      ],
+      "expected": [
+        "cei-violation",
+        "unguarded-source"
+      ],
+      "emitted": [
+        "accounting-manipulation",
+        "unguarded-source"
+      ],
+      "hit_types": [
+        "unguarded-source"
+      ],
+      "attributed_types": [
+        "unguarded-source"
+      ],
+      "hit": true,
+      "hit_attributed": true,
+      "named_functions": [],
+      "concordant": null,
+      "source_files": 20,
+      "description": "Reentrancy in withdraw repeats a reward inflated by sending in WBNB"
+    }
+  ]
+}

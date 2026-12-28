@@ -113,16 +113,55 @@ def _value_moving(name: str) -> bool:
 # external value-call shapes (the "interaction" half of CEI)
 EXT_VALUE_CALL_RE = re.compile(r"\.call\{\s*value|\.transfer\s*\(|\.send\s*\(|"
                                r"safeTransferETH|sendValue")
+# text-level gate: files without any of these cannot contain an interaction,
+# so the interprocedural sender pre-pass is skipped for them (.transfer is
+# the dot-prefix superset of `.transfer (` — the spaced variant matches the
+# regex but would miss a paren-suffixed needle)
+EXT_VALUE_NEEDLES = (".call{", ".transfer", ".send(", "safeTransferETH",
+                     "sendValue")
 # first state write in a body (the "effects" half) — mapping element write,
 # compound assign, or zeroing
 STATE_WRITE_RE = re.compile(r"\]\s*(\+=|-=|=)|\b\w+\s*=\s*0\b")
+# frame-local declarations: a write to a memory/calldata binding is not a
+# contract state write and cannot be the "effect" half of CEI
+# (Bizness createLock: `_whitelist[0] = _token` precedes `_feeHandler(...)` —
+#  a memory write, while `locks[_id] = ...` after the call is the real effect)
+_MEM_DECL_RE = re.compile(r"\b(?:memory|calldata)\s+(\w+)\b")
 
 # oracle reads and the tokens that prove the read was validated
 ORACLE_READ_RE = re.compile(r"latestRoundData|latestAnswer|getRoundData|"
                             r"latestRound\b|consult\s*\(", re.I)
+# freshness PROOFS only. `price > 0` was here and hid a real incident
+# (edel-xstock: AaveOracle's `if (price > 0)` is a zero-answer sanity check —
+# a stale price is still > 0, so it must never suppress the hit). Removed on
+# replay evidence; a suppressor has to be strict, never generous.
 ORACLE_CHECK_RE = re.compile(r"updatedAt|answeredInRound|staleness|STALE|maxAge|"
-                             r"freshness|FRESH|roundId|price\s*>\s*0|"
+                             r"freshness|FRESH|roundId|"
                              r"block\.timestamp\s*-", re.I)
+
+# Spot-AMM price reads (knowledge class 1: price from a source that can move
+# in the same block). Evidence from incident replay: HoldSafe prices staking
+# amounts from `router.getAmountsOut` inside getUSDTFromTokenAmount /
+# getTokenAmountFromUSDT — valuation, not execution. The pool-execution verbs
+# are skipped by name because quote-then-swap is their NORMAL pattern.
+SPOT_READ_RE = re.compile(r"\.\s*(?:getAmountsOut|getReserves|slot0)\s*\(")
+POOL_OP_RE = re.compile(
+    r"swap|liquidity|quote|flash|collect|join|exit|provide|rebalance|route"
+    r"|^sync$|^skim$|^mint$|^burn$", re.I)
+SPOT_NEEDLES = ("getAmountsOut", "getReserves", "slot0")
+
+
+def _spot_price(fname: str, body: str) -> bool:
+    """Is this function pricing a decision from DEX spot state?
+
+    A spot read inside swap/mint/liquidity plumbing is the pool doing its
+    job; the same read in a valuation/conversion/decision function is the
+    class-1 oracle shape — one flash-loan block moves the outcome unless a
+    TWAP window or deviation bound is enforced.
+    """
+    if POOL_OP_RE.search(fname):
+        return False
+    return bool(SPOT_READ_RE.search(body))
 
 # randomness sources that must never decide an outcome
 WEAK_ENTROPY_RE = re.compile(r"block\.prevrandao|blockhash\s*\(|\bdifficulty\b")
@@ -263,6 +302,39 @@ def _ln(newlines: list, pos: int) -> int:
     return bisect.bisect_right(newlines, pos) + 1
 
 
+def _cei_participants(text: str) -> tuple:
+    """(senders, callers) for interprocedural CEI, in one header walk.
+
+    senders: functions whose definition contains an external value call.
+    callers: functions whose definition contains a call site of a sender —
+    the value call may live one frame down (Bizness createLock calls
+    _feeHandler, which does the .call{value:}, and only then writes locks[_id]).
+
+    The definition is approximated as [header_start, next_header_start):
+    Solidity cannot nest functions, so the slice ends where the next one
+    begins. Only called when the file contains an EXT_VALUE needle, so files
+    with no value call never pay for the walk. Both sets widen `want` — a
+    caller's body is exactly what the CEI ordering check needs, whatever its
+    name says about value movement.
+    """
+    heads = [(m.start(), m.group(1)) for m in
+             re.finditer(r"\bfunction\s+(\w+)\s*\(", text)]
+    slices = []
+    senders = set()
+    for i, (pos, name) in enumerate(heads):
+        end = heads[i + 1][0] if i + 1 < len(heads) else len(text)
+        sl = text[pos:end]
+        slices.append((name, sl))
+        if EXT_VALUE_CALL_RE.search(sl):
+            senders.add(name)
+    if not senders:
+        return senders, set()
+    sender_re = re.compile(r"\b(?:%s)\s*\(" %
+                           "|".join(sorted(map(re.escape, senders))))
+    callers = {name for name, sl in slices if sender_re.search(sl)}
+    return senders, callers
+
+
 def _iter_functions(text: str, want_body=None):
     """Yield (name, args, mods, body, start_offset) for every function DEFINITION.
 
@@ -346,19 +418,51 @@ def _has_guard(mods: str, body: str) -> bool:
     return False
 
 
-def _cei_state(body: str) -> str:
+def _first_state_write(body: str, args: str = ""):
+    """First CONTRACT-state write in a body, or None.
+
+    Frame-local writes are not effects: a write to a memory/calldata-declared
+    binding (`_whitelist[0] = t`) settles nothing a re-entrant call can read,
+    so it must not be mistaken for the "effects" half of CEI — nor mask the
+    real state write that follows the interaction (Bizness createLock).
+    """
+    mem = set(_MEM_DECL_RE.findall(args)) | set(_MEM_DECL_RE.findall(body))
+    for m in STATE_WRITE_RE.finditer(body):
+        if m.group(0)[0] == "]":
+            # element write: base identifier sits before the '['
+            bm = re.search(r"(\w+)\s*\[[^\[\]]*$", body[:m.start()])
+            base = bm.group(1) if bm else None
+        else:
+            base = re.match(r"\w+", m.group(0)).group(0)
+        if base and base in mem:
+            continue
+        return m
+    return None
+
+
+def _cei_state(body: str, sender_re=None, args: str = "") -> str:
     """Interaction-vs-effects ordering for a body that sends value.
 
-    Returns "violated" (external value call precedes the first state write),
-    "satisfied" (effects written first), or "n/a" (no value call / no write).
+    Returns "violated" (an external value call — direct, or via a same-file
+    sender function — precedes the first contract-state write), "satisfied"
+    (effects written first), or "n/a" (no interaction / no state write).
     Ordering is a control: a CEI-satisfied function is not an unguarded source,
     and a violated one is its own exploit path.
+
+    `sender_re` matches call sites of functions in the same file whose bodies
+    hold the value call: the interaction may live one frame down (Bizness
+    createLock calls _feeHandler, which does the .call{value:}, then writes
+    locks[_id]).
     """
     call = EXT_VALUE_CALL_RE.search(body)
+    if sender_re is not None:
+        m = sender_re.search(body)
+        if m and (call is None or m.start() < call.start()):
+            call = m
     if not call:
         return "n/a"
-    write = STATE_WRITE_RE.search(body)
-    if not write:
+    write = _first_state_write(body, args)
+    if write is None:
         return "n/a"
     return "violated" if call.start() < write.start() else "satisfied"
 
@@ -393,6 +497,29 @@ _ENTROPY_ARITH_RE = re.compile(r"[%*/]")
 _TS_BRANCH_RE = re.compile(r"\bif\s*\(|\?")
 _TS_OCCURRENCE_RE = re.compile(r"block\.timestamp")
 _DEADLINE_OPS_RE = re.compile(r"[<>]")
+_ENTROPY_ASSIGN_RE = re.compile(r"([A-Za-z_]\w*)\s*=(?!=)")
+
+
+def _entropy_var_flow(body: str, pos: int) -> bool:
+    """Two-step grind: entropy assigned to a var, reduced LATER.
+
+    Found by incident replay: ATMBlindBox's LotteryV2 does
+    `seed = blockhash(n)` in one statement and `uint(seed) % totalTickets`
+    in another — the statement-local rule saw no arithmetic next to the
+    entropy token and stayed silent on a textbook RNG. Var-flow: if the
+    statement carrying the entropy token assigns a variable, and that
+    variable is later divided/multiplied/modulo'd in this body, it is a
+    grind. Only blockhash/prevrandao/difficulty get this treatment — a
+    timestamp var used in arithmetic (fee = amount * t / DAY) is routine
+    math, not an outcome.
+    """
+    s, e = _statement_bounds(body, pos)
+    m = _ENTROPY_ASSIGN_RE.search(body[s:e])
+    if not m:
+        return False                    # integrity check or bare expression
+    var = re.escape(m.group(1))
+    return bool(re.search(rf"\b{var}\b[^;]{{0,80}}[%*/]|[%*/][^;]{{0,80}}\b{var}\b",
+                          body))
 
 
 def _weak_entropy(body: str) -> bool:
@@ -418,6 +545,8 @@ def _weak_entropy(body: str) -> bool:
         s, e = _statement_bounds(body, m.start())
         if _ENTROPY_ARITH_RE.search(body[s:e]):
             return True
+        if _entropy_var_flow(body, m.start()):
+            return True              # two-step: seed = blockhash(..); seed % n
     for m in _TS_OCCURRENCE_RE.finditer(body):
         s, e = _statement_bounds(body, m.start())
         stmt = body[s:e]
@@ -511,8 +640,29 @@ def scan_target(root: Path) -> tuple[dict, dict]:
         has_oracle = _any_in(text, ORACLE_NEEDLES)
         has_entropy = _any_in(text, ENTROPY_NEEDLES)
         has_ts = _any_in(text, TS_NEEDLES)
-        want = (lambda _n: True) if (has_oracle or has_entropy or has_ts) \
-            else _value_moving
+        has_spot = _any_in(text, SPOT_NEEDLES)
+        # Interprocedural CEI sender map: functions in THIS file whose body
+        # performs the value call, plus the functions that call them. A call
+        # site of a sender is the interaction even when .call{value} lives one
+        # frame down (Bizness createLock -> _feeHandler). Gated on the needle:
+        # no value call in the file => no senders => no walk. Both sets widen
+        # `want` below — a caller's body is what the ordering check needs,
+        # whatever its name says about value movement.
+        senders, cei_callers = (_cei_participants(text)
+                                if _any_in(text, EXT_VALUE_NEEDLES)
+                                else (set(), set()))
+        sender_re = (re.compile(r"\b(?:%s)\s*\(" %
+                                "|".join(sorted(map(re.escape, senders))))
+                     if senders else None)
+        if has_oracle or has_entropy or has_ts or has_spot:
+            want = lambda _n: True
+        elif cei_callers:
+            # every sender is its own caller (its header matches the call
+            # pattern), so this set covers both — extract exactly the bodies
+            # the ordering check needs, nothing else
+            want = lambda _n: (_n in cei_callers or _value_moving(_n))
+        else:
+            want = _value_moving
 
         # --- per-function analysis ---
         for fname, fargs, fmods, body, start in _iter_functions(text, want):
@@ -551,6 +701,23 @@ def scan_target(root: Path) -> tuple[dict, dict]:
                                          f"or zero round from settling value?"),
                 })
 
+            # Spot-AMM pricing outside pool execution (runs before the view
+            # cut: valuation getters are usually view).
+            if _spot_price(fname, body):
+                path_candidates.append({
+                    "path_type": "spot-price-oracle", "severity_hint": "high",
+                    "file": rel, "line": _ln(newlines, start),
+                    "description": (f"`{fname}` reads DEX spot state (getReserves/slot0/"
+                                    f"getAmountsOut) for a value decision outside a "
+                                    f"pool-execution path — spot can be moved in the same "
+                                    f"block unless a TWAP window or deviation bound "
+                                    f"intervenes."),
+                    "exploit_question": (f"What bounds the price `{fname}` uses — TWAP "
+                                         f"window, deviation check, Chainlink fallback? "
+                                         f"Can one block of spot movement change its "
+                                         f"outcome?"),
+                })
+
             if view:
                 continue      # a view function cannot move value or write an outcome
 
@@ -569,12 +736,29 @@ def scan_target(root: Path) -> tuple[dict, dict]:
 
             is_out = bool(VALUE_OUT_RE.search(fname))
             is_in = bool(VALUE_IN_RE.search(fname))
+
+            # CEI is name-independent: createLock/splitLock match no value
+            # verb, yet an interaction that precedes the state write is a
+            # reentrancy path regardless of what the function is called — and
+            # the interaction may live one frame down in a same-file sender
+            # (_feeHandler does the .call{value:} the caller then settles after).
+            cei = _cei_state(body, sender_re, fargs)
+            if cei == "violated":
+                path_candidates.append({
+                    "path_type": "cei-violation", "severity_hint": "high",
+                    "file": rel, "line": _ln(newlines, start),
+                    "description": (f"`{fname}` sends value before writing the state the "
+                                    f"send should have settled (checks-effects-interactions "
+                                    f"violated). A callee can re-enter on the old state."),
+                    "exploit_question": (f"What does `{fname}` read that a re-entrant call "
+                                         f"can change before the write lands?"),
+                })
+
             if not (is_out or is_in):
                 continue
 
             if is_out:
                 guard = _has_guard(fmods, body)
-                cei = _cei_state(body)
                 source_functions.append({
                     "file": rel, "line": _ln(newlines, start), "kind": fname,
                     "signature": re.sub(r"\s+", " ",
@@ -586,16 +770,6 @@ def scan_target(root: Path) -> tuple[dict, dict]:
                                   if on]),
                     "cei": cei,
                 })
-                if cei == "violated":
-                    path_candidates.append({
-                        "path_type": "cei-violation", "severity_hint": "high",
-                        "file": rel, "line": _ln(newlines, start),
-                        "description": (f"`{fname}` sends value before writing the state the "
-                                        f"send should have settled (checks-effects-interactions "
-                                        f"violated). A callee can re-enter on the old state."),
-                        "exploit_question": (f"What does `{fname}` read that a re-entrant call "
-                                             f"can change before the write lands?"),
-                    })
             if is_in:
                 in_functions.append({
                     "file": rel, "line": _ln(newlines, start), "kind": fname,
@@ -721,6 +895,25 @@ def _selftest() -> int:
              " (, uint256 p, , uint256 u, ) = o.latestRoundData();"
              " require(u != 0 && block.timestamp - u <= 3600); return p; }")),
          False)
+    case("zero-answer sanity check is not freshness (replay: edel-xstock)",
+         _oracle_unfreshed(_strip_comments(
+             "function getAssetPrice(address a) view returns (uint256) {"
+             " uint256 price = feed.latestAnswer();"
+             " if (price > 0) { return uint256(price); } return 0; }")),
+         True)
+
+    # spot-AMM pricing: valuation reads flag, pool execution does not
+    case("valuation fn pricing from getAmountsOut is spot (replay: HoldSafe)",
+         _spot_price("getTokenAmountFromUSDT",
+                     "uint[] memory a = router.getAmountsOut(v, path);"),
+         True)
+    case("swap fn quoting reserves is pool execution, not a lead",
+         _spot_price("swapExactTokensForTokens",
+                     "(uint112 r0, uint112 r1, ) = pair.getReserves();"),
+         False)
+    case("price getter reading slot0 is spot",
+         _spot_price("getPrice", "(, uint160 p, , , , , ) = pool.slot0();"),
+         True)
 
     # timestamp: deadline is legitimate, grinding is not
     case("deadline branch is not entropy",
@@ -744,6 +937,14 @@ def _selftest() -> int:
     case("reduced blockhash is entropy",
          _weak_entropy("function f() { w = uint(blockhash(n)) % players.length; }"),
          True)
+    case("two-step blockhash grind is entropy (replay: ATMBlindBox)",
+         _weak_entropy("function f() { bytes32 s = blockhash(n);"
+                       " w = uint(s) % players.length; }"),
+         True)
+    case("stored-but-never-reduced entropy is not entropy",
+         _weak_entropy("function f() { bytes32 s = blockhash(n);"
+                       " if (s != expected) revert(); }"),
+         False)
 
     # CEI ordering
     case("call before write violates CEI",
@@ -754,6 +955,36 @@ def _selftest() -> int:
          _cei_state("uint a = bal[x]; bal[x] = 0;"
                     " (bool ok,) = msg.sender.call{value: a}(\"\");"),
          "satisfied")
+
+    # interprocedural CEI: the value call lives one frame down in a same-file
+    # sender (Bizness createLock -> _feeHandler -> .call{value:})
+    _fee_re = re.compile(r"\b_feeHandler\s*\(")
+    case("sender called before state write violates CEI",
+         _cei_state("address[] memory w = new address[](2); w[0] = t;"
+                    " _feeHandler(w); locks[id] = L();",
+                    _fee_re),
+         "violated")
+    case("state write before sender call satisfies CEI",
+         _cei_state("locks[id] = L(); _feeHandler(w);", _fee_re),
+         "satisfied")
+    case("no sender call and no direct call is n/a",
+         _cei_state("locks[id] = L(); other(w);", _fee_re),
+         "n/a")
+    # a memory write is not an effect: it must not mask the real state write
+    # that follows the interaction (three gates hid Bizness)
+    case("memory write before call is not an effect",
+         _cei_state("uint[] memory m; m[0] = 1;"
+                    " (bool ok,) = msg.sender.call{value: 1}(\"\");"
+                    " bal[x] = 0;"),
+         "violated")
+    case("memory-only writes leave CEI n/a",
+         _cei_state("uint[] memory m; m[0] = 1;"
+                    " (bool ok,) = msg.sender.call{value: 1}(\"\");"),
+         "n/a")
+    case("calldata write is not an effect either",
+         _cei_state("uint[] calldata c; c[0] = 1; _feeHandler(c); bal[x] = 0;",
+                    _fee_re),
+         "violated")
 
     # share inflation
     case("ungated share mint is inflation",
